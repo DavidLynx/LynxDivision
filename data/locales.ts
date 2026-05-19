@@ -1,0 +1,41 @@
+export const locales = ["es", "en"] as const;
+
+export type Locale = (typeof locales)[number];
+
+export type Localized<T = string> = Record<Locale, T>;
+
+export const defaultLocale: Locale = "es";
+
+export const localeNames: Localized = {
+  es: "Español",
+  en: "English",
+};
+
+export const statusLabels = {
+  live: {
+    es: "En vivo",
+    en: "Live",
+  },
+  prototype: {
+    es: "Prototipo",
+    en: "Prototype",
+  },
+  "in-progress": {
+    es: "En proceso",
+    en: "In progress",
+  },
+  "coming-soon": {
+    es: "Próximamente",
+    en: "Coming soon",
+  },
+  concept: {
+    es: "Concepto",
+    en: "Concept",
+  },
+  "needs-polish": {
+    es: "Necesita mejora",
+    en: "Needs polish",
+  },
+} as const;
+
+export type ProjectStatus = keyof typeof statusLabels;

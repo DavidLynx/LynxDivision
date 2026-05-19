@@ -1,0 +1,267 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import type { Locale } from "@/data/locales";
+import { services, type Service } from "@/data/services";
+import { siteCopy } from "@/data/site";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import {
+  editorialTransition,
+  fadeUp,
+  quickTransition,
+  staggerContainer,
+  viewportOnce,
+} from "@/lib/motion";
+
+type ServicesSectionProps = {
+  locale: Locale;
+};
+
+export function ServicesSection({ locale }: ServicesSectionProps) {
+  const reduceMotion = useReducedMotion();
+  const [selectedServiceId, setSelectedServiceId] = useState(
+    services[0]?.slug ?? "",
+  );
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const detailRef = useRef<HTMLElement>(null);
+  const selectedService =
+    services.find((service) => service.slug === selectedServiceId) ?? services[0];
+
+  useEffect(() => {
+    if (!hasInteracted || !detailRef.current) {
+      return;
+    }
+
+    detailRef.current.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }, [hasInteracted, reduceMotion, selectedServiceId]);
+
+  return (
+    <section className="border-t border-border px-5 py-24 md:px-8" id="services">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          description={siteCopy.sections.services.description[locale]}
+          eyebrow={siteCopy.sections.services.eyebrow[locale]}
+          locale={locale}
+          title={siteCopy.sections.services.title[locale]}
+        />
+        <motion.div
+          className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+          initial={reduceMotion ? "visible" : "hidden"}
+          transition={editorialTransition}
+          variants={staggerContainer}
+          viewport={viewportOnce}
+          whileInView="visible"
+        >
+          {services.map((service) => (
+            <ServiceCard
+              isSelected={selectedServiceId === service.slug}
+              key={service.slug}
+              locale={locale}
+              onSelect={() => {
+                setSelectedServiceId(service.slug);
+                setHasInteracted(true);
+              }}
+              reduceMotion={reduceMotion}
+              service={service}
+            />
+          ))}
+        </motion.div>
+
+        {selectedService ? (
+          <motion.aside
+            aria-live="polite"
+            className="relative mt-8 rounded-[1.5rem] border border-accent/70 bg-surface/80 p-5 shadow-2xl shadow-black/20 md:p-7"
+            id="selected-service-detail"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            key={selectedService.slug}
+            ref={detailRef}
+            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            transition={editorialTransition}
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -top-8 left-8 h-8 w-px bg-gradient-to-b from-accent to-transparent"
+            />
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                {locale === "es" ? "Servicio seleccionado" : "Selected service"}
+              </span>
+              <span className="rounded-full border border-accent/60 px-3 py-1 text-xs text-muted-strong">
+                {selectedService.title[locale]}
+              </span>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                  {selectedService.category[locale]}
+                </p>
+                <h3 className="mt-4 text-2xl font-semibold leading-tight">
+                  {selectedService.title[locale]}
+                </h3>
+                <p className="mt-4 text-sm leading-6 text-muted">
+                  {selectedService.details.what[locale]}
+                </p>
+                <p className="mt-4 rounded-2xl border border-border bg-background/50 p-4 text-sm leading-6 text-muted-strong">
+                  {selectedService.details.usefulWhen[locale]}
+                </p>
+              </div>
+
+              <div className="grid gap-4">
+                <dl className="grid gap-4 md:grid-cols-2">
+                  <div className="rounded-2xl border border-border bg-background/50 p-4">
+                    <dt className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-accent">
+                      {locale === "es" ? "Para quien" : "Who it is for"}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-6 text-muted-strong">
+                      {selectedService.details.forWhom[locale]}
+                    </dd>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-background/50 p-4">
+                    <dt className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-accent">
+                      {locale === "es" ? "CTA recomendado" : "Recommended CTA"}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-6 text-muted-strong">
+                      {selectedService.cta[locale]}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="grid gap-4 md:grid-cols-2">
+                  <ServiceList
+                    items={selectedService.details.includes[locale]}
+                    title={locale === "es" ? "Puede incluir" : "Can include"}
+                  />
+                  <ServiceList
+                    items={selectedService.details.deliverables[locale]}
+                    title={locale === "es" ? "Entregables" : "Deliverables"}
+                  />
+                </div>
+
+                <a
+                  aria-label={
+                    locale === "es"
+                      ? `Hablar por WhatsApp sobre ${selectedService.title[locale]}`
+                      : `Contact on WhatsApp about ${selectedService.title[locale]}`
+                  }
+                  className="inline-flex min-h-12 w-fit items-center gap-3 rounded-full border border-[#57d99b]/70 bg-background/80 px-5 text-sm font-semibold text-foreground shadow-[0_0_28px_rgba(87,217,155,0.08)] transition hover:border-accent hover:bg-surface hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  href={getServiceWhatsappHref(selectedService, locale)}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full bg-[#57d99b]"
+                  />
+                  {locale === "es" ? "Hablar por WhatsApp" : "Contact on WhatsApp"}
+                </a>
+              </div>
+            </div>
+          </motion.aside>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+type ServiceCardProps = {
+  isSelected: boolean;
+  locale: Locale;
+  onSelect: () => void;
+  reduceMotion: boolean | null;
+  service: Service;
+};
+
+function ServiceCard({
+  isSelected,
+  locale,
+  onSelect,
+  reduceMotion,
+  service,
+}: ServiceCardProps) {
+  return (
+    <motion.article
+      className="group relative overflow-hidden rounded-[1.25rem] border border-border bg-surface/60 p-5 transition duration-300 hover:border-accent hover:bg-surface data-[open=true]:border-accent data-[open=true]:bg-surface data-[open=true]:shadow-[0_0_32px_rgba(231,215,184,0.08)] md:p-6"
+      data-open={isSelected}
+      transition={quickTransition}
+      variants={fadeUp}
+      whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+    >
+      <motion.div
+        animate={reduceMotion ? undefined : { rotate: isSelected ? 45 : 0 }}
+        className="absolute right-5 top-5 font-mono text-4xl text-foreground/5 transition group-hover:text-accent/20"
+        transition={quickTransition}
+      >
+        +
+      </motion.div>
+      {isSelected ? (
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-x-5 bottom-0 h-px bg-accent"
+          layoutId="selected-service-underline"
+          transition={quickTransition}
+        />
+      ) : null}
+      <button
+        aria-controls="selected-service-detail"
+        aria-pressed={isSelected}
+        className="w-full rounded-xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        onClick={onSelect}
+        type="button"
+      >
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+          {service.category[locale]}
+        </p>
+        <h3 className="mt-5 max-w-[88%] text-xl font-semibold leading-tight">
+          {service.title[locale]}
+        </h3>
+        <p className="mt-4 text-sm leading-6 text-muted">
+          {service.description[locale]}
+        </p>
+        <span className="mt-5 inline-flex text-sm font-semibold text-muted-strong underline-offset-4 group-hover:text-accent group-hover:underline">
+          {isSelected
+            ? locale === "es"
+              ? "Seleccionado - ver abajo"
+              : "Selected - see below"
+            : locale === "es"
+              ? "Ver detalles"
+              : "View details"}
+        </span>
+      </button>
+    </motion.article>
+  );
+}
+
+type ServiceListProps = {
+  items: string[];
+  title: string;
+};
+
+function ServiceList({ items, title }: ServiceListProps) {
+  return (
+    <div className="rounded-2xl border border-border bg-background/50 p-4">
+      <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+        {title}
+      </p>
+      <ul className="mt-3 grid gap-2 text-sm text-muted-strong">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function getServiceWhatsappHref(service: Service, locale: Locale) {
+  const serviceName = service.title[locale];
+  const message =
+    locale === "es"
+      ? `Hola, quiero hablar sobre el servicio de ${serviceName} para mi marca/proyecto.`
+      : `Hi, I would like to ask about the ${serviceName} service for my brand/project.`;
+
+  return `https://wa.me/573054087778?text=${encodeURIComponent(message)}`;
+}
