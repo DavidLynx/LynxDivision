@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Locale } from "@/data/locales";
 import { statusLabels } from "@/data/locales";
@@ -16,13 +17,13 @@ type LogoSystemCardProps = {
 export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-  const isLynxLogo = item.slug === "lynx-visual-division";
+  const isLynxLogo = item.slug === "lynx-division";
   const isCommentraLogo = item.slug === "commentra";
   const isTasarasasLogo = item.slug === "tasarasas";
 
   return (
     <motion.article
-      className="group rounded-[1.25rem] border border-border bg-background/50 p-5 transition duration-300 hover:border-[color:var(--logo-accent)] hover:bg-surface data-[open=true]:border-[color:var(--logo-accent)] data-[open=true]:bg-surface md:p-6"
+      className="group rounded-[0.85rem] border border-border bg-surface/80 p-5 transition duration-300 hover:border-[color:var(--logo-accent)] hover:bg-surface data-[open=true]:border-[color:var(--logo-accent)] data-[open=true]:bg-surface md:p-6"
       data-open={isOpen}
       style={{ "--logo-accent": item.accent } as CSSProperties}
       transition={quickTransition}
@@ -41,16 +42,18 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
             transition={quickTransition}
           >
             {item.markSrc ? (
-              <img
+              <Image
                 alt=""
                 className={
                   isLynxLogo
-                    ? "max-h-[68%] max-w-[68%] -translate-y-1 object-contain brightness-0 invert"
+                    ? "max-h-[68%] max-w-[68%] -translate-y-1 object-contain"
                     : isTasarasasLogo
                       ? "max-h-full max-w-full rounded-full object-cover"
                     : "max-h-full max-w-full object-contain"
                 }
+                height={64}
                 src={item.markSrc}
+                width={64}
               />
             ) : (
               item.mark
@@ -60,7 +63,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
             {statusLabels[item.status][locale]}
           </span>
         </div>
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[color:var(--logo-accent)]">
+        <p className="font-mono text-xs uppercase text-muted-strong">
           {item.type[locale]}
         </p>
         <h3 className="mt-3 text-xl font-semibold leading-tight text-foreground">
@@ -89,7 +92,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
             <p className="text-sm leading-6 text-muted">{item.concept[locale]}</p>
             <dl className="grid gap-3 text-sm">
               <div>
-                <dt className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[color:var(--logo-accent)]">
+                <dt className="font-mono text-[0.65rem] uppercase text-muted-strong">
                   {locale === "es" ? "Uso" : "Usage"}
                 </dt>
                 <dd className="mt-1 leading-6 text-muted-strong">
@@ -97,7 +100,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[color:var(--logo-accent)]">
+                <dt className="font-mono text-[0.65rem] uppercase text-muted-strong">
                   {locale === "es" ? "Relacion del sistema" : "System relation"}
                 </dt>
                 <dd className="mt-1 leading-6 text-muted-strong">
@@ -107,26 +110,28 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
             </dl>
             <div className="grid gap-3">
               <motion.div
-                className="rounded-2xl border border-border bg-black/20 p-4"
+                className="rounded-xl border border-border bg-background/60 p-4"
                 initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 transition={quickTransition}
               >
-                <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+                <p className="mb-3 font-mono text-[0.65rem] uppercase text-muted">
                   {locale === "es" ? "Icono / marca" : "Icon / mark"}
                 </p>
                 <div className="grid min-h-24 place-items-center rounded-xl border border-border bg-background/70 p-4">
                   {item.markSrc ? (
-                    <img
+                    <Image
                       alt=""
                       className={
                         isLynxLogo
-                          ? "max-h-14 max-w-[72%] -translate-y-1 object-contain brightness-0 invert"
+                          ? "max-h-14 max-w-[72%] -translate-y-1 object-contain"
                           : isTasarasasLogo
                             ? "max-h-16 max-w-16 rounded-full object-cover"
                           : "max-h-16 max-w-full object-contain"
                       }
+                      height={72}
                       src={item.markSrc}
+                      width={72}
                     />
                   ) : (
                     <span className="font-mono text-2xl font-semibold">
@@ -138,12 +143,12 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
 
               {item.wordmarkSrc || item.logoSrc ? (
                 <motion.div
-                  className="rounded-2xl border border-border bg-black/20 p-4"
+                  className="rounded-xl border border-border bg-background/60 p-4"
                   initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                   animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                   transition={{ ...quickTransition, delay: 0.04 }}
                 >
-                  <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+                  <p className="mb-3 font-mono text-[0.65rem] uppercase text-muted">
                     {item.wordmarkSrc
                       ? locale === "es"
                         ? "Wordmark / texto"
@@ -153,23 +158,25 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
                         : "Complete logo"}
                   </p>
                   <div className="grid min-h-24 place-items-center rounded-xl border border-border bg-background/70 p-4">
-                    <img
+                    <Image
                       alt={item.assetAlt ?? ""}
                       className={
                         isLynxLogo
-                          ? "max-h-14 max-w-full object-contain brightness-0 invert"
+                          ? "max-h-14 max-w-full object-contain"
                           : isCommentraLogo
                             ? "max-h-20 max-w-full object-contain"
                           : "max-h-14 max-w-full object-contain"
                       }
+                      height={96}
                       src={item.wordmarkSrc ?? item.logoSrc ?? ""}
+                      width={240}
                     />
                   </div>
                 </motion.div>
               ) : null}
             </div>
-            <p className="rounded-2xl border border-border bg-background/60 p-4 text-sm leading-6 text-muted">
-              <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[color:var(--logo-accent)]">
+            <p className="rounded-xl border border-border bg-background/60 p-4 text-sm leading-6 text-muted">
+              <span className="font-mono text-[0.65rem] uppercase text-muted-strong">
                 {locale === "es" ? "Motion futuro" : "Future motion"}
               </span>
               <span className="mt-2 block">{item.motionPotential[locale]}</span>

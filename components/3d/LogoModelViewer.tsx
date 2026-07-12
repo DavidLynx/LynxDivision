@@ -43,7 +43,7 @@ const copy: Record<Locale, ViewerCopy> = {
 function LoadingState({ locale }: { locale: Locale }) {
   return (
     <Html center>
-      <div className="rounded-full border border-white/15 bg-black/70 px-4 py-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-white/70">
+      <div className="rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(0,0,0,0.7)] px-4 py-2 font-mono text-[0.65rem] uppercase text-[rgba(255,255,255,0.7)]">
         {copy[locale].loading}
       </div>
     </Html>

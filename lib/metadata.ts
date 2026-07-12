@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import type { Locale } from "@/data/locales";
+import { brand, siteUrl } from "@/data/site";
+
+export type MetadataPage = "home" | "services" | "pricing" | "work" | "about" | "identity" | "contact";
+
+const pages = {
+  home: {
+    path: { es: "/es", en: "/en" },
+    title: { es: "Lynx Division | Diseño web, ecommerce y aplicaciones", en: "Lynx Division | Websites, ecommerce and web applications" },
+    description: { es: "Estudio web y de software para websites, ecommerce, aplicaciones web y productos digitales en Colombia y mercados internacionales.", en: "Web and software studio building websites, ecommerce, web applications and digital products for Colombian and international businesses." },
+  },
+  services: {
+    path: { es: "/es/servicios", en: "/en/services" },
+    title: { es: "Servicios web y de software", en: "Web and software services" },
+    description: { es: "Websites, ecommerce, aplicaciones web y productos digitales con alcances claros y módulos adaptados al proyecto.", en: "Websites, ecommerce, web applications and digital products with clear scopes and project-specific modules." },
+  },
+  pricing: {
+    path: { es: "/es/precios", en: "/en/pricing" },
+    title: { es: "Precios para websites, ecommerce y apps", en: "Pricing for websites, ecommerce and apps" },
+    description: { es: "Precios desde en COP para Colombia y en USD para proyectos internacionales, con alcances y mantenimiento definidos.", en: "Starting prices in COP for Colombia and USD for international projects, with defined scopes and maintenance." },
+  },
+  work: {
+    path: { es: "/es/proyectos", en: "/en/work" },
+    title: { es: "Portfolio de proyectos web y productos digitales", en: "Web and digital product portfolio" },
+    description: { es: "Proyectos publicados, productos propios y conceptos de industria construidos por Lynx Division.", en: "Live projects, studio products and industry concepts built by Lynx Division." },
+  },
+  about: {
+    path: { es: "/es/nosotros", en: "/en/about" },
+    title: { es: "Nosotros y proceso de trabajo", en: "About the studio and our process" },
+    description: { es: "Conozca el enfoque de Lynx Division para definir, diseñar, desarrollar, probar y lanzar productos digitales.", en: "Learn how Lynx Division defines, designs, builds, tests and launches digital products." },
+  },
+  identity: {
+    path: { es: "/es/identidad", en: "/en/identity" },
+    title: { es: "Identidad de Lynx Division", en: "Lynx Division identity" },
+    description: { es: "La historia del nombre Lynx y un sistema visual construido alrededor de visión, precisión y movimiento.", en: "The story behind Lynx and a visual system built around vision, precision and movement." },
+  },
+  contact: {
+    path: { es: "/es/contacto", en: "/en/contact" },
+    title: { es: "Contacto y solicitud de propuesta", en: "Contact and project inquiry" },
+    description: { es: "Comparta su proyecto con Lynx Division y reciba una primera orientación sobre alcance, tiempos y siguiente paso.", en: "Share your project with Lynx Division and get initial guidance on scope, timing and next steps." },
+  },
+} as const;
+
+export function buildMetadata(locale: Locale, page: MetadataPage): Metadata {
+  const current = pages[page];
+  const url = `${siteUrl}${current.path[locale]}`;
+
+  return {
+    title:
+      page === "home"
+        ? { absolute: current.title[locale] }
+        : current.title[locale],
+    description: current.description[locale],
+    alternates: {
+      canonical: url,
+      languages: {
+        "es-CO": `${siteUrl}${current.path.es}`,
+        "en-US": `${siteUrl}${current.path.en}`,
+        "x-default": `${siteUrl}${current.path.en}`,
+      },
+    },
+    openGraph: {
+      title: current.title[locale],
+      description: current.description[locale],
+      url,
+      siteName: brand.name,
+      locale: locale === "es" ? "es_CO" : "en_US",
+      type: "website",
+      images: [{ url: "/assets/logos/Lynx/android-chrome-512x512.png", width: 512, height: 512, alt: "Lynx Division" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: current.title[locale],
+      description: current.description[locale],
+      images: ["/assets/logos/Lynx/android-chrome-512x512.png"],
+    },
+  };
+}

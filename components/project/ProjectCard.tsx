@@ -29,7 +29,7 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
   return (
     <motion.article
       animate="rest"
-      className="group relative flex min-h-full overflow-hidden flex-col justify-between rounded-[1.35rem] border border-border bg-surface/70 p-4 transition duration-300 hover:-translate-y-1 hover:border-[color:var(--card-accent)] hover:bg-surface md:p-5"
+      className="group relative flex min-h-full overflow-hidden flex-col justify-between rounded-[1rem] border border-border bg-surface/88 p-4 shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-1 hover:border-[color:var(--card-accent)] hover:bg-surface md:p-5"
       initial="rest"
       style={{ "--card-accent": project.accent } as CSSProperties}
       transition={quickTransition}
@@ -87,12 +87,14 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
           </motion.div>
           <div className="project-preview-cover absolute inset-0 z-10 grid place-items-center bg-[radial-gradient(circle_at_50%_20%,color-mix(in_srgb,var(--card-accent)_20%,transparent),transparent_46%),#0a0a0a] p-5">
             <div className="grid gap-3 text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-2xl border border-border bg-surface p-2 font-mono text-sm font-semibold text-foreground">
+              <span className="mx-auto grid size-14 place-items-center rounded-2xl border border-[rgba(255,255,255,0.25)] bg-[color:#fff] p-2 font-mono text-sm font-semibold text-ink">
                 {project.logoSrc ? (
-                  <img
+                  <Image
                     alt=""
                     className="max-h-full max-w-full object-contain"
+                    height={56}
                     src={project.logoSrc}
+                    width={56}
                   />
                 ) : (
                   project.title
@@ -102,19 +104,19 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
                     .slice(0, 3)
                 )}
               </span>
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-muted-strong">
+              <span className="font-mono text-[0.68rem] uppercase text-muted-strong">
                 {hasPreview
                   ? locale === "es"
-                    ? "Hover para ver"
-                    : "Hover to reveal"
+                    ? "Caso visual"
+                    : "Visual case"
                   : locale === "es"
-                    ? "Preview pendiente"
-                    : "Preview pending"}
+                    ? "Ver caso"
+                    : "View case"}
               </span>
             </div>
           </div>
           <div className="project-preview-meta absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-3 bg-gradient-to-t from-background/92 via-background/45 to-transparent p-3">
-            <span className="rounded-full border border-white/15 bg-background/70 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-foreground backdrop-blur">
+            <span className="rounded-full border border-[rgba(255,255,255,0.15)] bg-background/70 px-3 py-1 text-[0.68rem] font-semibold uppercase text-foreground backdrop-blur">
               {locale === "es" ? "Vista previa" : "Preview"}
             </span>
             <span className="rounded-full border border-[color:var(--card-accent)] bg-background/70 px-3 py-1 text-[0.68rem] font-semibold text-foreground backdrop-blur">
@@ -125,7 +127,7 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
 
         <div className="mb-5 flex items-start justify-between gap-4">
           <motion.div
-            className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border bg-background p-2 font-mono text-sm font-semibold text-foreground"
+            className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border bg-[color:#fff] p-2 font-mono text-sm font-semibold text-ink"
             aria-hidden="true"
             variants={
               reduceMotion
@@ -134,10 +136,12 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
             }
           >
             {project.logoSrc ? (
-              <img
+              <Image
                 alt=""
                 className="max-h-full max-w-full object-contain"
+                height={48}
                 src={project.logoSrc}
+                width={48}
               />
             ) : (
               project.title
@@ -156,7 +160,7 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
             <span
               className={
                 index === 0
-                  ? "font-mono text-xs uppercase tracking-[0.22em] text-[color:var(--card-accent)]"
+                  ? "font-mono text-xs uppercase text-[color:var(--card-accent)]"
                   : "rounded-full border border-border px-2.5 py-1 text-[0.7rem] text-muted"
               }
               key={category}
@@ -165,7 +169,7 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
             </span>
           ))}
         </div>
-        <h3 className="text-2xl font-semibold leading-[1.02] tracking-[-0.02em] text-foreground md:text-[1.7rem]">
+        <h3 className="text-2xl font-semibold leading-[1.02] text-foreground md:text-[1.7rem]">
           {project.title}
         </h3>
         <p className="mt-4 text-sm leading-6 text-muted">
@@ -179,7 +183,7 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
               : { rest: { x: 0 }, hover: { x: 3 } }
           }
         >
-          <span className="mb-1 block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[color:var(--card-accent)]">
+          <span className="mb-1 block font-mono text-[0.65rem] uppercase text-[color:var(--card-accent)]">
             {locale === "es" ? "Capacidad" : "Capability"}
           </span>
           {project.impact[locale]}
@@ -198,20 +202,20 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
             onClick={() => onPreview(project)}
             type="button"
           >
-            {locale === "es" ? "Ver preview" : "View preview"}
+            {locale === "es" ? "Ver detalles" : "View details"}
           </button>
           {project.liveUrl ? (
             <a
               className="inline-flex min-h-10 items-center rounded-full border border-[color:var(--card-accent)] px-4 font-semibold text-foreground transition hover:bg-[color:var(--card-accent)] hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--card-accent)]"
               href={project.liveUrl}
-              rel="noreferrer"
+              rel="noopener noreferrer"
               target="_blank"
             >
-              {locale === "es" ? "Ver en vivo" : "View live"}
+              {project.ctaLabel?.[locale] ?? (locale === "es" ? "Ver proyecto" : "View project")}
             </a>
           ) : (
-            <span className="text-muted">
-              {locale === "es" ? "URL pendiente" : "URL pending"}
+            <span className="inline-flex min-h-10 items-center text-sm text-muted">
+              {statusLabels[project.status][locale]}
             </span>
           )}
         </div>

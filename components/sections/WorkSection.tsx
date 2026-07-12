@@ -1,40 +1,52 @@
+"use client";
+
+import { useState } from "react";
 import type { Locale } from "@/data/locales";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import { siteCopy } from "@/data/site";
 import { ProjectGrid } from "@/components/project/ProjectGrid";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
-type WorkSectionProps = {
-  locale: Locale;
-};
+type WorkFilter = "all" | "project" | "concept";
 
-export function WorkSection({ locale }: WorkSectionProps) {
-  const webAppOrder = [
-    "dark-wallet",
-    "life-xp",
-    "qr-studio-generator",
-    "commentra",
-    "my-astrology-app",
-    "neon-dice",
-  ];
-  const websiteOrder = [
-    "tasarasas",
-    "nido-canino",
-    "sales-radar",
-    "divinitas",
-    "placeholder-website-1",
-    "placeholder-website-2",
-  ];
+const projectSlugs = [
+  "astropunk",
+  "nido-canino",
+  "tasarasas",
+  "dark-wallet",
+  "life-xp",
+  "qr-studio-generator",
+  "commentra",
+  "neon-dice",
+  "sales-radar",
+  "my-astrology-app",
+  "cafe-leonor",
+];
+
+const conceptSlugs = [
+  "patapaso",
+  "ritual-de-tinta",
+  "aureo-asesoria",
+  "brewflow",
+  "luna-vera",
+  "sonrisa-norte",
+  "pulsedesk",
+  "nebula-forge",
+];
+
+export function WorkSection({ locale }: { locale: Locale }) {
+  const [filter, setFilter] = useState<WorkFilter>("all");
   const bySlug = new Map(projects.map((project) => [project.slug, project]));
-  const webApps = webAppOrder
-    .map((slug) => bySlug.get(slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project));
-  const websites = websiteOrder
-    .map((slug) => bySlug.get(slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project));
+  const realProjects = projectSlugs.map((slug) => bySlug.get(slug)).filter((project): project is NonNullable<typeof project> => Boolean(project));
+  const concepts = conceptSlugs.map((slug) => bySlug.get(slug)).filter((project): project is NonNullable<typeof project> => Boolean(project));
+  const filters: Array<{ id: WorkFilter; es: string; en: string }> = [
+    { id: "all", es: "Todo", en: "All" },
+    { id: "project", es: "Proyectos", en: "Projects" },
+    { id: "concept", es: "Conceptos", en: "Concepts" },
+  ];
 
   return (
-    <section className="border-t border-border px-5 py-24 md:px-8" id="work">
+    <section className="section-dark border-t border-border px-5 py-24 md:px-8" id="work">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           description={siteCopy.sections.work.description[locale]}
@@ -42,47 +54,54 @@ export function WorkSection({ locale }: WorkSectionProps) {
           locale={locale}
           title={siteCopy.sections.work.title[locale]}
         />
-        <div className="space-y-16">
-          <div>
-            <div className="mb-6 flex flex-col gap-3 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-accent">
-                  {siteCopy.groups.websites.kicker[locale]}
-                </p>
-                <h3 className="mt-2 text-2xl font-semibold">
-                  {siteCopy.groups.websites.title[locale]}
-                </h3>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-                  {siteCopy.groups.websites.description[locale]}
-                </p>
-              </div>
-              <span className="font-mono text-xs text-muted">
-                {String(websites.length).padStart(2, "0")}
-              </span>
-            </div>
-            <ProjectGrid locale={locale} projects={websites} />
-          </div>
-          <div>
-            <div className="mb-6 flex flex-col gap-3 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-accent">
-                  {siteCopy.groups.webApps.kicker[locale]}
-                </p>
-                <h3 className="mt-2 text-2xl font-semibold">
-                  {siteCopy.groups.webApps.title[locale]}
-                </h3>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-                  {siteCopy.groups.webApps.description[locale]}
-                </p>
-              </div>
-              <span className="font-mono text-xs text-muted">
-                {String(webApps.length).padStart(2, "0")}
-              </span>
-            </div>
-            <ProjectGrid locale={locale} projects={webApps} />
-          </div>
+
+        <div aria-label={locale === "es" ? "Filtrar portfolio" : "Filter portfolio"} className="mb-12 flex flex-wrap gap-2" role="group">
+          {filters.map((item) => (
+            <button
+              aria-pressed={filter === item.id}
+              className="min-h-11 rounded-full border border-border px-5 text-sm font-semibold text-muted-strong transition hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              key={item.id}
+              onClick={() => setFilter(item.id)}
+              type="button"
+            >
+              {item[locale]}
+            </button>
+          ))}
         </div>
+
+        {filter !== "concept" ? (
+          <PortfolioGroup
+            description={locale === "es" ? "Productos, sitios y sistemas construidos por Lynx. Algunos son proyectos propios o prototipos publicados; las etiquetas aclaran su estado." : "Products, websites and systems built by Lynx. Some are studio products or live prototypes; labels make their status clear."}
+            locale={locale}
+            projects={realProjects}
+            title={locale === "es" ? "Proyectos construidos" : "Built projects"}
+          />
+        ) : null}
+
+        {filter !== "project" ? (
+          <PortfolioGroup
+            description={locale === "es" ? "Ocho propuestas visuales para sectores concretos. Demuestran alcance y direccion de producto; no se presentan como clientes contratados." : "Eight visual proposals for specific industries. They demonstrate product direction and scope; they are not presented as commissioned clients."}
+            locale={locale}
+            projects={concepts}
+            title={locale === "es" ? "Conceptos y soluciones de muestra" : "Concepts and sample solutions"}
+          />
+        ) : null}
       </div>
     </section>
+  );
+}
+
+function PortfolioGroup({ description, locale, projects, title }: { description: string; locale: Locale; projects: Project[]; title: string }) {
+  return (
+    <div className="mb-20 last:mb-0">
+      <div className="mb-7 flex flex-col gap-3 border-b border-border pb-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h3 className="text-3xl font-semibold md:text-5xl">{title}</h3>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-muted">{description}</p>
+        </div>
+        <span className="font-mono text-xs text-muted">{String(projects.length).padStart(2, "0")}</span>
+      </div>
+      <ProjectGrid locale={locale} projects={projects} />
+    </div>
   );
 }

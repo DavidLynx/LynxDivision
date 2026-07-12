@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import type { Locale } from "@/data/locales";
-import { siteCopy } from "@/data/site";
+import { brand, siteCopy } from "@/data/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Button } from "@/components/ui/Button";
 import {
-  editorialTransition,
   fadeUp,
   quickTransition,
   staggerContainer,
@@ -42,6 +43,26 @@ export function AboutSection({ locale }: AboutSectionProps) {
           locale={locale}
           title={siteCopy.sections.about.title[locale]}
         />
+        <div className="mb-10 grid gap-8 border-y border-border py-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <Image
+            alt="Lynx Division"
+            className="h-auto w-full max-w-sm object-contain"
+            height={154}
+            src={brand.logos.full}
+            width={400}
+          />
+          <div>
+          <p className="max-w-3xl text-2xl font-semibold leading-tight text-foreground md:text-4xl">
+            {locale === "es"
+              ? "Un estudio independiente que reúne estrategia, dirección visual y desarrollo en un mismo proceso."
+              : "An independent studio bringing strategy, visual direction and development into one process."}
+          </p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
+            {locale === "es" ? "Trabajamos como equipo, con un alcance visible y decisiones documentadas. Las herramientas de IA aceleran investigación y producción; la dirección y la responsabilidad final permanecen en Lynx." : "We work as a studio team, with visible scope and documented decisions. AI tools accelerate research and production; direction and final responsibility remain with Lynx."}
+          </p>
+          <div className="mt-6"><Button href={locale === "es" ? "/es/identidad" : "/en/identity"} variant="secondary">{locale === "es" ? "Conocer la identidad" : "Discover the identity"}</Button></div>
+          </div>
+        </div>
         <motion.div
           className="grid gap-4 md:grid-cols-3"
           initial={reduceMotion ? "visible" : "hidden"}
@@ -51,7 +72,7 @@ export function AboutSection({ locale }: AboutSectionProps) {
         >
           {principles.map((principle, index) => (
             <motion.div
-              className="rounded-[1.25rem] border border-border bg-background/50 p-5 text-sm leading-6 text-muted-strong transition hover:border-accent hover:bg-surface md:p-6"
+              className="rounded-[0.85rem] border border-border bg-surface/80 p-5 text-sm leading-6 text-muted-strong transition hover:border-accent hover:bg-surface md:p-6"
               key={principle.en}
               transition={quickTransition}
               variants={fadeUp}

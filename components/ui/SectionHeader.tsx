@@ -29,7 +29,7 @@ export function SectionHeader({
       whileInView="visible"
     >
       <motion.p
-        className="font-mono text-xs uppercase tracking-[0.28em] text-accent"
+        className="eyebrow-rule font-mono text-xs uppercase text-accent"
         transition={editorialTransition}
         variants={fadeUp}
       >
@@ -37,7 +37,7 @@ export function SectionHeader({
       </motion.p>
       <div>
         <motion.h2
-          className="max-w-4xl text-4xl font-semibold leading-[0.98] tracking-[-0.035em] text-balance text-foreground md:text-6xl"
+          className="max-w-4xl text-4xl font-semibold leading-[0.98] text-balance text-foreground md:text-6xl"
           lang={locale}
           transition={editorialTransition}
           variants={fadeUp}

@@ -1,51 +1,64 @@
 import type { Localized } from "./locales";
 
 export type NavigationItem = {
-  href: string;
+  key: string;
+  href: Localized;
   label: Localized;
 };
 
 export const navigationItems: NavigationItem[] = [
   {
-    href: "#work",
+    key: "home",
+    href: { es: "/es", en: "/en" },
     label: {
-      es: "Proyectos",
-      en: "Work",
+      es: "Inicio",
+      en: "Home",
     },
   },
   {
-    href: "#logos",
-    label: {
-      es: "Identidad",
-      en: "Identity",
-    },
-  },
-  {
-    href: "#services",
+    key: "services",
+    href: { es: "/es/servicios", en: "/en/services" },
     label: {
       es: "Servicios",
       en: "Services",
     },
   },
   {
-    href: "#process",
+    key: "pricing",
+    href: { es: "/es/precios", en: "/en/pricing" },
     label: {
-      es: "Proceso",
-      en: "Process",
+      es: "Precios",
+      en: "Pricing",
     },
   },
   {
-    href: "#about",
+    key: "work",
+    href: { es: "/es/proyectos", en: "/en/work" },
     label: {
-      es: "Acerca de",
+      es: "Proyectos",
+      en: "Work",
+    },
+  },
+  {
+    key: "about",
+    href: { es: "/es/nosotros", en: "/en/about" },
+    label: {
+      es: "Nosotros",
       en: "About",
     },
   },
   {
-    href: "#contact",
+    key: "contact",
+    href: { es: "/es/contacto", en: "/en/contact" },
     label: {
       es: "Contacto",
       en: "Contact",
     },
   },
 ];
+
+export const identityLink: NavigationItem = {
+  key: "identity",
+  href: { es: "/es/identidad", en: "/en/identity" },
+  label: { es: "Identidad", en: "Identity" },
+};

@@ -2,43 +2,59 @@ import type { Locale, Localized } from "./locales";
 
 export const siteUrl = "https://lynxvisualdivision.com";
 
+export const brand = {
+  name: "Lynx Division",
+  descriptor: {
+    es: "Estudio web y de software",
+    en: "Web & Software Studio",
+  },
+  tagline: {
+    es: "Visión enfocada. Soluciones precisas.",
+    en: "Focused vision. Precise solutions.",
+  },
+  pillars: ["Design", "Code", "Impact"],
+  logos: {
+    full: "/assets/logos/Lynx/LYNX%20FINAL-completo.svg",
+    icon: "/assets/logos/Lynx/LYNX%20FINAL-icon.svg",
+    wordmark: "/assets/logos/Lynx/LYNX%20FINAL-woodmark.svg",
+  },
+};
+
 export const seo: Record<Locale, { title: string; description: string }> = {
   es: {
-    title:
-      "Lynx Visual Division — Sitios web premium, identidad visual y productos digitales asistidos con IA",
+    title: "Lynx Division - Páginas web, tiendas online y herramientas digitales",
     description:
-      "Estudio bilingue de diseño visual y desarrollo web asistido con IA, especializado en sitios web premium, identidad visual, landing pages, catalogos y productos digitales para marcas en crecimiento.",
+      "Lynx Division es un estudio web y de software que diseña y desarrolla páginas web, tiendas online, portafolios, herramientas digitales y MVPs para negocios en Colombia e internacional.",
   },
   en: {
-    title:
-      "Lynx Visual Division — Premium Websites, Visual Identity and AI-Assisted Digital Products",
+    title: "Lynx Division - Websites, Online Stores and Digital Tools",
     description:
-      "A bilingual visual design and AI-assisted web studio creating premium websites, visual identities, landing pages, catalogs, and digital products for growing brands.",
+      "Lynx Division is a web and software studio designing and building websites, online stores, portfolios, digital tools and SaaS MVPs for Colombian and international businesses.",
   },
 };
 
 export const siteCopy = {
-  brand: "Lynx Visual Division",
+  brand: brand.name,
   eyebrow: {
-    es: "Experiencias digitales a medida",
-    en: "Custom digital experiences",
+    es: brand.descriptor.es,
+    en: brand.descriptor.en,
   },
   hero: {
     title: {
-      es: "Experiencias digitales con identidad visual, interaccion y proposito.",
-      en: "Digital experiences built with visual identity, interaction, and purpose.",
+      es: "Páginas web y productos digitales construidos para funcionar.",
+      en: "Websites and digital products built to work.",
     },
     description: {
-      es: "Lynx Visual Division ayuda a creadores y marcas en crecimiento a convertir una presencia digital dispersa en sitios web, herramientas interactivas e identidades construidas a la medida.",
-      en: "Lynx Visual Division helps creators and growing brands turn scattered digital presence into sharp websites, interactive tools, and identity systems built around what they actually need.",
+      es: "Diseñamos y desarrollamos sitios, tiendas y aplicaciones adaptadas a la forma en que su negocio vende, trabaja y crece.",
+      en: "We design and build websites, stores and applications around the way your business sells, operates and grows.",
     },
     primaryCta: {
-      es: "Ver proyectos",
-      en: "View work",
+      es: "Explorar proyectos",
+      en: "View our work",
     },
     secondaryCta: {
-      es: "Iniciar un proyecto",
-      en: "Start a project",
+      es: "Solicitar una propuesta",
+      en: "Request a proposal",
     },
   },
   sections: {
@@ -48,12 +64,12 @@ export const siteCopy = {
         en: "Selected work",
       },
       title: {
-        es: "Un showroom de capacidades: identidad, producto, utilidad y presencia digital.",
-        en: "A capability showroom: identity, product, utility, and digital presence.",
+        es: "Proyectos reales, productos propios y conceptos de industria.",
+        en: "Real projects, studio products and industry concepts.",
       },
       description: {
-        es: "Cada pieza muestra una forma distinta de resolver una necesidad: desde una landing directa hasta una interfaz mas experimental.",
-        en: "Each piece shows a different way to solve a need: from a direct landing page to a more experimental interface.",
+        es: "Cada caso explica qué es, a quién sirve y qué capacidades demuestra. Los demos se identifican con claridad.",
+        en: "Each case explains what it is, who it serves and what it demonstrates. Demos are clearly identified.",
       },
     },
     services: {
@@ -62,26 +78,40 @@ export const siteCopy = {
         en: "Services",
       },
       title: {
-        es: "Servicios claros para marcas que no necesitan la misma solucion que todos.",
-        en: "Clear services for brands that do not need the same solution as everyone else.",
+        es: "Websites, ecommerce, aplicaciones web y productos digitales.",
+        en: "Websites, ecommerce, web applications and digital products.",
       },
       description: {
-        es: "La complejidad se ajusta al problema: identidad, sitio, herramienta, auditoria o experiencia visual cuando realmente suma.",
-        en: "Complexity follows the problem: identity, website, tool, audit, or visual experience when it truly adds value.",
+        es: "Se parte de una solución base y se agregan las funciones que el proyecto necesita.",
+        en: "Each project starts with a base solution and adds the features it needs.",
+      },
+    },
+    pricing: {
+      eyebrow: {
+        es: "Precios",
+        en: "Pricing",
+      },
+      title: {
+        es: "Dos mercados, dos estructuras: Colombia en COP e internacional en USD.",
+        en: "Two markets, two structures: Colombia in COP and international in USD.",
+      },
+      description: {
+        es: "Los precios son valores desde. Colombia no se calcula como conversión automática desde USD; las equivalencias internacionales son orientativas.",
+        en: "Prices are starting points. Colombia is not calculated as an automatic USD conversion; international equivalents are indicative.",
       },
     },
     logos: {
       eyebrow: {
-        es: "Sistemas de identidad",
-        en: "Identity systems",
+        es: "Identidad",
+        en: "Identity",
       },
       title: {
-        es: "Sistemas de logo preparados para interfaz, movimiento y uso real.",
-        en: "Logo systems prepared for interface, motion, and real use.",
+        es: "Sistemas de marca preparados para web, favicon, producto y uso digital real.",
+        en: "Brand systems prepared for websites, favicons, products and real digital use.",
       },
       description: {
-        es: "Icono, wordmark y direccion visual se presentan como piezas de un sistema, no como archivos aislados.",
-        en: "Icon, wordmark, and visual direction are presented as parts of a system, not isolated files.",
+        es: "Los logos se muestran como assets reales y sistemas aplicables, no como decoración recreada en CSS.",
+        en: "Logos are shown as real assets and applicable systems, not as CSS-recreated decoration.",
       },
     },
     process: {
@@ -90,26 +120,40 @@ export const siteCopy = {
         en: "Process",
       },
       title: {
-        es: "Primero la necesidad. Despues el nivel correcto de experiencia.",
-        en: "The need comes first. Then the right level of experience.",
+        es: "Una metodología por fases para definir, construir, probar, lanzar y evolucionar.",
+        en: "A phased method to define, build, test, launch and evolve.",
       },
       description: {
-        es: "No todo necesita una app compleja. El proceso define que construir, cuanto movimiento usar y donde la IA acelera sin quitar criterio.",
-        en: "Not everything needs a complex app. The process defines what to build, how much motion to use, and where AI can accelerate without replacing judgment.",
+        es: "El alcance se define antes de construir. La IA acelera partes del flujo, pero la dirección, el criterio y la calidad final siguen siendo humanos.",
+        en: "Scope is defined before building. AI accelerates parts of the workflow, but direction, judgment and final quality remain human-led.",
+      },
+    },
+    technology: {
+      eyebrow: {
+        es: "Tecnología",
+        en: "Technology",
+      },
+      title: {
+        es: "Tecnología explicada sin jerga y elegida según el alcance real.",
+        en: "Technology explained without jargon and chosen around the real scope.",
+      },
+      description: {
+        es: "Lynx usa stacks modernos cuando aportan valor, sin agregar backend, auth o bases de datos si el proyecto no lo necesita.",
+        en: "Lynx uses modern stacks when they add value, without adding backend, auth or databases when the project does not need them.",
       },
     },
     about: {
       eyebrow: {
-        es: "Acerca de",
-        en: "About",
+        es: "El estudio",
+        en: "The studio",
       },
       title: {
-        es: "Un estudio visual para marcas que necesitan presencia, criterio y ejecucion digital.",
-        en: "A visual studio for brands that need presence, judgment, and digital execution.",
+        es: "Trabajo directo, alcance claro y decisiones con criterio.",
+        en: "Direct collaboration, clear scope and considered decisions.",
       },
       description: {
-        es: "Lynx Visual Division combina direccion visual, UI/UX y frontend para convertir ideas, marcas y productos en experiencias digitales claras. La IA se integra como parte del proceso profesional: investigacion, exploracion, prototipado, QA y documentacion, siempre con criterio humano sobre estrategia, gusto, accesibilidad y rendimiento.",
-        en: "Lynx Visual Division combines visual direction, UI/UX, and frontend implementation to turn ideas, brands, and products into clear digital experiences. AI is integrated as part of a professional workflow: research, exploration, prototyping, QA, and documentation, always guided by human judgment across strategy, taste, accessibility, and performance.",
+        es: "Lynx Division integra estrategia, dirección visual y desarrollo en un proceso único, con comunicación clara y entregables definidos desde el inicio.",
+        en: "Lynx Division brings strategy, visual direction and development into one process, with clear communication and defined deliverables from the start.",
       },
     },
     contact: {
@@ -118,28 +162,28 @@ export const siteCopy = {
         en: "Contact",
       },
       title: {
-        es: "Cuéntame que necesita moverse.",
-        en: "Tell me what needs to move.",
+        es: "Cuente qué necesita construir o mejorar.",
+        en: "Tell us what you need to build or improve.",
       },
       description: {
-        es: "Puede ser una web mas clara, una identidad mas fuerte, una herramienta interna o una auditoria honesta. La primera respuesta ayuda a ordenar alcance, prioridad y siguiente paso.",
-        en: "It can be a clearer website, a stronger identity, an internal tool, or an honest audit. The first reply helps organize scope, priority, and the next step.",
+        es: "Puede ser una web más clara, una tienda online, un portafolio, una herramienta interna o una auditoría honesta. La primera respuesta ayuda a ordenar alcance, prioridad y siguiente paso.",
+        en: "It can be a clearer website, an online store, a portfolio, an internal tool or an honest audit. The first reply helps organize scope, priority and next step.",
       },
     },
   },
   groups: {
     webApps: {
       kicker: {
-        es: "Productos interactivos",
-        en: "Interactive products",
+        es: "Productos y herramientas",
+        en: "Products and tools",
       },
       title: {
-        es: "Web apps y MVPs SaaS",
-        en: "Web apps and SaaS MVPs",
+        es: "Web apps, MVPs y sistemas interactivos",
+        en: "Web apps, MVPs and interactive systems",
       },
       description: {
-        es: "Herramientas, dashboards y prototipos de producto pensados para validar una experiencia clara antes de agregar complejidad innecesaria.",
-        en: "Tools, dashboards, and product prototypes designed to validate a clear experience before adding unnecessary complexity.",
+        es: "Herramientas, dashboards y prototipos pensados para validar una experiencia clara antes de agregar complejidad innecesaria.",
+        en: "Tools, dashboards and prototypes designed to validate a clear experience before adding unnecessary complexity.",
       },
     },
     websites: {
@@ -148,12 +192,12 @@ export const siteCopy = {
         en: "Digital presence",
       },
       title: {
-        es: "Sitios web y experiencias de marca",
-        en: "Websites and brand experiences",
+        es: "Websites, portafolios, ecommerce y catálogos",
+        en: "Websites, portfolios, ecommerce and catalogs",
       },
       description: {
-        es: "Piezas web enfocadas en identidad, claridad comercial y una primera impresion solida para marcas, servicios y conceptos en crecimiento.",
-        en: "Web pieces focused on identity, commercial clarity, and a stronger first impression for growing brands, services, and concepts.",
+        es: "Piezas web enfocadas en claridad comercial, identidad, responsive real y una primera impresión confiable.",
+        en: "Web pieces focused on commercial clarity, identity, real responsiveness and a trustworthy first impression.",
       },
     },
   },
@@ -165,22 +209,22 @@ export const siteCopy = {
     },
     options: [
       {
-        es: "Iniciar un proyecto",
-        en: "Start a project",
+        es: "Iniciar un proyecto web",
+        en: "Start a web project",
       },
       {
-        es: "Solicitar una auditoria web",
-        en: "Request a website audit",
+        es: "Solicitar una auditoría",
+        en: "Request an audit",
       },
       {
-        es: "Preguntar por una renovacion de marca",
-        en: "Ask about a brand refresh",
+        es: "Preguntar por una herramienta o MVP",
+        en: "Ask about a tool or MVP",
       },
     ] satisfies Localized[],
   },
   footer: {
-    es: "Estudio bilingue de experiencias digitales, identidad visual y frontend asistido con IA.",
-    en: "Bilingual studio for digital experiences, visual identity, and AI-assisted frontend.",
+    es: "Lynx Division - Estudio web y de software para sitios, tiendas, herramientas digitales y MVPs.",
+    en: "Lynx Division - Web and software studio for websites, stores, digital tools and MVPs.",
   },
 };
 
@@ -190,62 +234,72 @@ export const processSteps: Array<{
 }> = [
   {
     label: {
-      es: "Entender la necesidad",
-      en: "Understand the need",
+      es: "Descubrir",
+      en: "Discover",
     },
     description: {
-      es: "Separar lo urgente, lo util y lo decorativo antes de decidir que construir.",
-      en: "Separate what is urgent, useful, and decorative before deciding what to build.",
+      es: "Entender negocio, audiencia, objetivo, presupuesto, materiales y restricciones.",
+      en: "Understand business, audience, objective, budget, materials and constraints.",
     },
   },
   {
     label: {
-      es: "Definir la experiencia",
-      en: "Define the experience",
+      es: "Definir",
+      en: "Define",
     },
     description: {
-      es: "Elegir si el proyecto necesita claridad, conversion, exploracion o una capa interactiva.",
-      en: "Choose whether the project needs clarity, conversion, exploration, or an interactive layer.",
+      es: "Definir alcance, páginas, funciones, datos, idiomas, exclusiones y entregables.",
+      en: "Define scope, pages, features, data, languages, exclusions and deliverables.",
     },
   },
   {
     label: {
-      es: "Diseñar el sistema",
-      en: "Design the system",
+      es: "Diseñar",
+      en: "Design",
     },
     description: {
-      es: "Crear jerarquia, identidad, componentes y ritmo visual con personalidad controlada.",
-      en: "Create hierarchy, identity, components, and visual rhythm with controlled personality.",
+      es: "Crear dirección visual, jerarquía, UI, responsive y prototipos cuando aporten valor.",
+      en: "Create visual direction, hierarchy, UI, responsive behavior and prototypes when useful.",
     },
   },
   {
     label: {
-      es: "Construir el producto",
-      en: "Build the product",
+      es: "Construir",
+      en: "Build",
     },
     description: {
-      es: "Implementar frontend responsive, accesible y mantenible con apoyo de IA donde acelera.",
-      en: "Implement responsive, accessible, maintainable frontend with AI support where it helps.",
+      es: "Desarrollar frontend, datos, integraciones, componentes y estados necesarios.",
+      en: "Build frontend, data, integrations, components and required states.",
     },
   },
   {
     label: {
-      es: "Revisar y refinar",
-      en: "Review and refine",
+      es: "Probar",
+      en: "Test",
     },
     description: {
-      es: "Probar contenido, UX, accesibilidad, rendimiento y coherencia antes de publicar.",
-      en: "Test content, UX, accessibility, performance, and coherence before launch.",
+      es: "Validar responsive, links, formularios, rendimiento, accesibilidad y SEO tecnico.",
+      en: "Validate responsive behavior, links, forms, performance, accessibility and technical SEO.",
     },
   },
   {
     label: {
-      es: "Lanzar y evolucionar",
-      en: "Launch and evolve",
+      es: "Lanzar",
+      en: "Launch",
     },
     description: {
-      es: "Publicar con base solida y dejar espacio para iteracion, motion o nuevas capas.",
-      en: "Launch on a solid base and leave room for iteration, motion, or new layers.",
+      es: "Publicar, configurar dominio, revisar analitica, entregar y documentar.",
+      en: "Publish, configure domain, review analytics, hand off and document.",
+    },
+  },
+  {
+    label: {
+      es: "Evolucionar",
+      en: "Grow",
+    },
+    description: {
+      es: "Evolucionar con mantenimiento, contenido, SEO, automatizaciones o nuevas fases.",
+      en: "Evolve through maintenance, content, SEO, automations or new phases.",
     },
   },
 ];

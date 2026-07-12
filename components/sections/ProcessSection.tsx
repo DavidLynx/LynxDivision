@@ -5,7 +5,6 @@ import type { Locale } from "@/data/locales";
 import { processSteps, siteCopy } from "@/data/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
-  editorialTransition,
   fadeUp,
   quickTransition,
   staggerContainer,
@@ -20,7 +19,7 @@ export function ProcessSection({ locale }: ProcessSectionProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="border-t border-border px-5 py-24 md:px-8" id="process">
+    <section className="border-t border-border bg-surface px-5 py-24 md:px-8" id="process">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           description={siteCopy.sections.process.description[locale]}
@@ -29,7 +28,7 @@ export function ProcessSection({ locale }: ProcessSectionProps) {
           title={siteCopy.sections.process.title[locale]}
         />
         <motion.div
-          className="grid gap-3 md:grid-cols-2 xl:grid-cols-6"
+          className="grid gap-0 border-y border-border md:grid-cols-2 xl:grid-cols-7"
           initial={reduceMotion ? "visible" : "hidden"}
           variants={staggerContainer}
           viewport={viewportOnce}
@@ -37,7 +36,7 @@ export function ProcessSection({ locale }: ProcessSectionProps) {
         >
           {processSteps.map((step, index) => (
             <motion.article
-              className="group rounded-[1.25rem] border border-border bg-surface/50 p-5 transition hover:-translate-y-1 hover:border-accent hover:bg-surface"
+              className="group border-b border-border p-5 transition hover:bg-accent-soft md:border-r xl:border-b-0"
               key={step.label.en}
               transition={quickTransition}
               variants={fadeUp}

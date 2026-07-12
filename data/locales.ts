@@ -29,8 +29,12 @@ export const statusLabels = {
     en: "Coming soon",
   },
   concept: {
-    es: "Concepto",
-    en: "Concept",
+    es: "Proyecto conceptual",
+    en: "Concept project",
+  },
+  "brand-project": {
+    es: "Proyecto de marca",
+    en: "Brand project",
   },
   "needs-polish": {
     es: "Necesita mejora",

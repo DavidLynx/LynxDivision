@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import type { Locale } from "@/data/locales";
-import { siteCopy } from "@/data/site";
+import { brand, siteCopy } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { editorialTransition, fadeUp, staggerContainer } from "@/lib/motion";
 
@@ -12,60 +13,42 @@ type HeroSectionProps = {
 
 export function HeroSection({ locale }: HeroSectionProps) {
   const reduceMotion = useReducedMotion();
-  const focusItems = [
-    {
-      es: "Identidad",
-      en: "Identity",
-    },
-    {
-      es: "Web / App",
-      en: "Web / App",
-    },
-    {
-      es: "Interaccion",
-      en: "Interaction",
-    },
-    {
-      es: "IA aplicada",
-      en: "Applied AI",
-    },
-  ];
+  const focusItems = brand.pillars;
 
   return (
-    <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.28fr_0.72fr] lg:items-end">
+    <section
+      className="mx-auto grid min-h-[78svh] max-w-7xl gap-10 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[1.12fr_0.88fr] lg:items-end"
+      id="home"
+    >
       <motion.div
         animate="visible"
-        className="motion-ready-hero"
+        className="motion-ready-hero min-w-0"
         initial={reduceMotion ? "visible" : "hidden"}
         variants={staggerContainer}
       >
         <motion.div
-          className="mb-14 flex flex-col items-start gap-5 sm:flex-row sm:items-center md:mb-16"
+          className="mb-9 flex flex-col items-start gap-5 md:mb-10"
           transition={editorialTransition}
           variants={fadeUp}
         >
-          <span className="grid size-28 place-items-center md:size-40">
-            <img
-              alt=""
-              className="max-h-full max-w-full -translate-y-1 object-contain brightness-0 invert"
-              src="/assets/logos/Lynx/Lynx%20visua%20logo-icon.svg"
-            />
-          </span>
-          <img
-            alt="Lynx Visual Division"
-            className="h-auto w-full max-w-[18rem] object-contain brightness-0 invert sm:max-w-[24rem] md:max-w-[31rem]"
-            src="/assets/logos/Lynx/Lynx%20visua%20logo-wordmark.svg"
+          <Image
+            alt="Lynx Division"
+            className="h-auto w-full max-w-[15rem] object-contain sm:max-w-[20rem] md:max-w-[22rem] lg:max-w-[23rem]"
+            height={216}
+            priority
+            src={brand.logos.full}
+            width={560}
           />
         </motion.div>
         <motion.p
-          className="mb-6 font-mono text-xs uppercase tracking-[0.32em] text-accent"
+          className="eyebrow-rule mb-6 font-mono text-xs uppercase text-accent"
           transition={editorialTransition}
           variants={fadeUp}
         >
           {siteCopy.eyebrow[locale]}
         </motion.p>
         <motion.h1
-          className="max-w-5xl text-5xl font-semibold leading-[0.96] text-foreground md:text-7xl lg:text-[5.35rem]"
+          className="max-w-4xl text-[2.35rem] font-semibold leading-[0.98] text-foreground sm:text-5xl md:text-[3.45rem] lg:text-[3.75rem]"
           transition={editorialTransition}
           variants={fadeUp}
         >
@@ -78,45 +61,52 @@ export function HeroSection({ locale }: HeroSectionProps) {
         >
           {siteCopy.hero.description[locale]}
         </motion.p>
+        <motion.p
+          className="mt-5 font-mono text-xs uppercase text-muted-strong"
+          transition={editorialTransition}
+          variants={fadeUp}
+        >
+          {brand.tagline[locale]}
+        </motion.p>
         <motion.div
           className="mt-10 flex flex-col gap-3 sm:flex-row"
           transition={editorialTransition}
           variants={fadeUp}
         >
-          <Button href="#work">{siteCopy.hero.primaryCta[locale]}</Button>
-          <Button href="#contact" variant="secondary">
+          <Button href={locale === "es" ? "/es/proyectos" : "/en/work"}>{siteCopy.hero.primaryCta[locale]}</Button>
+          <Button href={locale === "es" ? "/es/contacto" : "/en/contact"} variant="secondary">
             {siteCopy.hero.secondaryCta[locale]}
           </Button>
         </motion.div>
       </motion.div>
       <motion.aside
         animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-        className="rounded-[1.5rem] border border-border bg-surface/70 p-6 shadow-2xl shadow-black/20 motion-ready-signal-panel"
+        className="motion-ready-signal-panel border-l border-border pl-6 lg:pl-8"
         initial={reduceMotion ? false : { opacity: 0, x: 18 }}
         transition={{ ...editorialTransition, delay: 0.18 }}
       >
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
-          {locale === "es" ? "Division visual" : "Visual division"}
+        <p className="font-mono text-xs uppercase text-accent">
+          {brand.descriptor[locale]}
         </p>
-        <div className="mt-8 grid grid-cols-2 gap-3 text-sm text-muted-strong">
+        <div className="mt-8 grid gap-3 text-sm text-muted-strong sm:grid-cols-3 lg:grid-cols-1">
           {focusItems.map((item, index) => (
             <motion.span
-              className="min-h-24 rounded-2xl border border-border bg-background/50 p-4 transition hover:border-accent hover:text-foreground"
-              key={item.en}
+              className="min-h-20 border-b border-border py-4 transition hover:text-foreground"
+              key={item}
               whileHover={reduceMotion ? undefined : { y: -3 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
               <span className="block font-mono text-xs text-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="mt-5 block">{item[locale]}</span>
+              <span className="mt-3 block text-xl font-semibold">{item}</span>
             </motion.span>
           ))}
         </div>
         <p className="mt-6 border-t border-border pt-5 text-sm leading-6 text-muted">
           {locale === "es"
-            ? "La forma cambia segun la necesidad: landing, identidad, herramienta o experiencia."
-            : "The shape changes with the need: landing, identity, tool, or experience."}
+            ? "La forma cambia según la necesidad: página web, tienda, portal, herramienta o MVP."
+            : "The shape changes with the need: website, store, portal, tool or MVP."}
         </p>
       </motion.aside>
     </section>
