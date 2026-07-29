@@ -4,7 +4,7 @@ import { ProjectGrid } from "@/components/project/ProjectGrid";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
-const featuredSlugs = ["astropunk", "nido-canino", "tasarasas", "dark-wallet", "patapaso", "aureo-asesoria", "brewflow", "pulsedesk"];
+const featuredSlugs = ["nido-canino", "astropunk", "tasarasas", "dark-wallet", "patapaso", "aureo-asesoria", "brewflow", "pulsedesk"];
 
 export function HomeWorkSection({ locale }: { locale: Locale }) {
   const bySlug = new Map(projects.map((project) => [project.slug, project]));

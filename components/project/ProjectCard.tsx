@@ -87,22 +87,14 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
           </motion.div>
           <div className="project-preview-cover absolute inset-0 z-10 grid place-items-center bg-[radial-gradient(circle_at_50%_20%,color-mix(in_srgb,var(--card-accent)_20%,transparent),transparent_46%),#0a0a0a] p-5">
             <div className="grid gap-3 text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-2xl border border-[rgba(255,255,255,0.25)] bg-[color:#fff] p-2 font-mono text-sm font-semibold text-ink">
-                {project.logoSrc ? (
-                  <Image
-                    alt=""
-                    className="max-h-full max-w-full object-contain"
-                    height={56}
-                    src={project.logoSrc}
-                    width={56}
-                  />
-                ) : (
-                  project.title
-                    .split(" ")
-                    .map((word) => word[0])
-                    .join("")
-                    .slice(0, 3)
-                )}
+              <span
+                className={
+                  project.slug === "tasarasas" || project.slug === "cafe-leonor" || project.slug === "astropunk"
+                    ? "mx-auto grid size-14 place-items-center overflow-hidden rounded-[1.1rem] border border-white/15 bg-[#050505] p-2 font-mono text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.28)]"
+                    : "mx-auto grid size-14 place-items-center rounded-2xl border border-[rgba(255,255,255,0.25)] bg-[color:#fff] p-2 font-mono text-sm font-semibold text-ink"
+                }
+              >
+                <ProjectMark project={project} />
               </span>
               <span className="font-mono text-[0.68rem] uppercase text-muted-strong">
                 {hasPreview
@@ -127,7 +119,11 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
 
         <div className="mb-5 flex items-start justify-between gap-4">
           <motion.div
-            className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border bg-[color:#fff] p-2 font-mono text-sm font-semibold text-ink"
+            className={
+              project.slug === "tasarasas" || project.slug === "cafe-leonor" || project.slug === "astropunk"
+                ? "grid size-12 shrink-0 place-items-center overflow-hidden rounded-[1rem] border border-white/15 bg-[#050505] p-2 font-mono text-sm font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.2)]"
+                : "grid size-12 shrink-0 place-items-center rounded-2xl border border-border bg-[color:#fff] p-2 font-mono text-sm font-semibold text-ink"
+            }
             aria-hidden="true"
             variants={
               reduceMotion
@@ -135,21 +131,7 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
                 : { rest: { rotate: 0, y: 0 }, hover: { rotate: -2, y: -2 } }
             }
           >
-            {project.logoSrc ? (
-              <Image
-                alt=""
-                className="max-h-full max-w-full object-contain"
-                height={48}
-                src={project.logoSrc}
-                width={48}
-              />
-            ) : (
-              project.title
-                .split(" ")
-                .map((word) => word[0])
-                .join("")
-                .slice(0, 3)
-            )}
+            <ProjectMark project={project} />
           </motion.div>
           <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-strong">
             {statusLabels[project.status][locale]}
@@ -222,4 +204,50 @@ export function ProjectCard({ project, locale, onPreview }: ProjectCardProps) {
       </div>
     </motion.article>
   );
+}
+
+function ProjectMark({ project }: { project: Project }) {
+  if (project.slug === "astropunk") {
+    return (
+      <span className="text-center font-sans text-[0.46rem] font-black tracking-[0.08em] text-white">
+        ASTROPUNK
+      </span>
+    );
+  }
+
+  if (project.slug === "cafe-leonor" && project.logoSrc) {
+    return (
+      <span className="relative block size-full overflow-hidden rounded-[0.72rem] bg-[#050505]">
+        <Image
+          alt=""
+          className="object-cover object-[50%_24%] scale-[1.55] translate-y-[18%]"
+          fill
+          sizes="56px"
+          src={project.logoSrc}
+        />
+      </span>
+    );
+  }
+
+  if (project.logoSrc) {
+    return (
+      <Image
+        alt=""
+        className={
+          project.slug === "tasarasas"
+            ? "max-h-full max-w-full rounded-[0.72rem] object-contain"
+            : "max-h-full max-w-full object-contain"
+        }
+        height={56}
+        src={project.logoSrc}
+        width={56}
+      />
+    );
+  }
+
+  return project.title
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 3);
 }

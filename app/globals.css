@@ -113,9 +113,8 @@ a {
 }
 
 .project-preview-trigger {
-  height: 12rem;
+  height: 18rem;
   transition:
-    height 520ms ease,
     border-color 300ms ease,
     background-color 300ms ease;
 }
@@ -160,7 +159,7 @@ a {
 .project-preview-trigger[data-preview-open="true"],
 .project-preview-trigger:hover,
 .project-preview-trigger:focus-visible {
-  height: 18rem;
+  border-color: var(--card-accent);
 }
 
 .project-preview-trigger[data-preview-open="true"] .project-preview-media,
@@ -185,13 +184,23 @@ a {
 
 @media (min-width: 768px) {
   .project-preview-trigger {
-    height: 13rem;
+    height: 20rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-preview-media {
+    opacity: 1;
+    transform: none;
   }
 
-  .project-preview-trigger[data-preview-open="true"],
-  .project-preview-trigger:hover,
-  .project-preview-trigger:focus-visible {
-    height: 20rem;
+  .project-preview-cover {
+    opacity: 0;
+    transform: none;
+  }
+
+  .project-preview-meta {
+    opacity: 1;
   }
 }
 

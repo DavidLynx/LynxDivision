@@ -367,7 +367,7 @@ export const logoSystems: LogoSystem[] = [
   },
   {
     slug: "tasarasas",
-    name: "Tasarasas",
+    name: "Tazara",
     concept: {
       es: "Identidad textil con simbolo adaptable, potencial editorial y flexibilidad para marca de moda/producto.",
       en: "Textile-inspired identity with adaptable symbol, editorial potential, and flexibility for fashion/product branding.",
@@ -397,7 +397,7 @@ export const logoSystems: LogoSystem[] = [
     logoSrc: null,
     markSrc: "/assets/logos/tasarasas/favicon.ico",
     wordmarkSrc: "/assets/logos/cafelionor/tasara_logo_blanco.png",
-    assetAlt: "Tasarasas textile identity system",
+    assetAlt: "Tazara textile identity system",
     accent: "#fb7185",
     animationReady: false,
     has3d: false,

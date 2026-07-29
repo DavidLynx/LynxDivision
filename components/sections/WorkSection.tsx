@@ -10,8 +10,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 type WorkFilter = "all" | "project" | "concept";
 
 const projectSlugs = [
-  "astropunk",
   "nido-canino",
+  "astropunk",
   "tasarasas",
   "dark-wallet",
   "life-xp",

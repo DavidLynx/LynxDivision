@@ -456,16 +456,16 @@ export const projects: Project[] = [
   },
   {
     slug: "cafe-leonor",
-    title: "Cafe Leonor",
+    title: "Café Leonor",
     group: "website",
     category: {
-      es: ["Sitio web", "Cafe", "Marca local"],
-      en: ["Website", "Cafe", "Local Brand"],
+      es: ["Sitio web", "Café", "Marca local"],
+      en: ["Website", "Coffee", "Local Brand"],
     },
     status: "brand-project",
     description: {
-      es: "Identidad digital para una marca de cafe local, pensada para presentar su historia, productos y puntos de contacto con claridad.",
-      en: "Digital identity for a local coffee brand, designed to present its story, products and contact points clearly.",
+      es: "Sitio web para una marca de café local, pensado para presentar su historia, productos y puntos de contacto con claridad.",
+      en: "A website for a local coffee brand, designed to present its story, products and contact points clearly.",
     },
     impact: {
       es: "Marca local, presencia comercial, catalogo de productos y una base preparada para busqueda local.",
@@ -476,12 +476,12 @@ export const projects: Project[] = [
       en: "The system organizes identity, offer and content for a local brand without losing its craft character.",
     },
     tags: {
-      es: ["Cafe", "Local", "Catalogo"],
-      en: ["Cafe", "Local", "Catalog"],
+      es: ["Café", "Local", "Catálogo"],
+      en: ["Coffee", "Local", "Catalog"],
     },
     accent: "#d6a461",
     logoSrc: "/assets/logos/cafelionor/cafe_leonor_logo.png",
-    logoAlt: "Cafe Leonor logo",
+    logoAlt: "Símbolo de Café Leonor",
     coverImage: null,
     previewImage: null,
     galleryImages: [],
@@ -495,7 +495,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tasarasas",
-    title: "Tasarasas",
+    title: "Tazara",
     group: "website",
     category: {
       es: ["Sitio web", "Marca", "Proyecto de negocio"],
@@ -520,14 +520,14 @@ export const projects: Project[] = [
     },
     accent: "#fb7185",
     logoSrc: "/assets/logos/tasarasas/favicon.ico",
-    logoAlt: "Tasarasas textile symbol",
+    logoAlt: "Símbolo textil de Tazara",
     coverImage: "/assets/projects/tasara.png",
     previewImage: "/assets/projects/tasara.png",
     galleryImages: ["/assets/projects/tasara.png"],
     mobileImage: null,
     imageAlt: {
-      es: "Captura de Tasarasas con una direccion visual textil y editorial.",
-      en: "Screenshot of Tasarasas with textile and editorial visual direction.",
+      es: "Captura de Tazara con una dirección visual textil y editorial.",
+      en: "Screenshot of Tazara with textile and editorial visual direction.",
     },
     liveUrl: "https://www.tasarasas.com",
     repoUrl: null,
@@ -657,7 +657,7 @@ export const projects: Project[] = [
   },
   {
     slug: "patapaso",
-    title: "PataPaso",
+    title: "PawStep",
     group: "website",
     category: {
       es: ["Ecommerce", "Moda con proposito", "Concepto de industria"],
@@ -665,7 +665,7 @@ export const projects: Project[] = [
     },
     status: "concept",
     description: {
-      es: "Una tienda online de calzado que une catalogo, contenido de marca, impacto social y adopcion animal.",
+      es: "Una tienda online de calzado que une catálogo, contenido de marca, impacto social y adopción animal.",
       en: "An online footwear store combining product discovery, brand stories, social impact and animal adoption.",
     },
     impact: {
@@ -673,10 +673,10 @@ export const projects: Project[] = [
       en: "Shows how a store can sell products and communicate a cause in one experience.",
     },
     story: {
-      es: "Propuesta conceptual para marcas de moda o comercios con proposito que necesitan una experiencia editorial ademas del catalogo.",
+      es: "Propuesta conceptual para marcas de moda o comercios con propósito que necesitan una experiencia editorial además del catálogo.",
       en: "A concept for fashion brands and purpose-led retailers that need an editorial experience alongside the catalog.",
     },
-    tags: { es: ["Shopify", "Catalogo", "Impacto social"], en: ["Shopify", "Catalog", "Social impact"] },
+    tags: { es: ["Shopify", "Catálogo", "Impacto social"], en: ["Shopify", "Catalog", "Social impact"] },
     accent: "#d95f3c",
     logoSrc: null,
     logoAlt: null,
@@ -684,7 +684,7 @@ export const projects: Project[] = [
     previewImage: "/assets/projects/patapaso.webp",
     galleryImages: ["/assets/projects/patapaso.webp", "/assets/projects/pawStep.webp"],
     mobileImage: null,
-    imageAlt: { es: "Concepto de ecommerce PataPaso para calzado con causa animal.", en: "PataPaso ecommerce concept for footwear with an animal welfare mission." },
+    imageAlt: { es: "Concepto de ecommerce PawStep para calzado con causa animal.", en: "PawStep ecommerce concept for footwear with an animal welfare mission." },
     liveUrl: null,
     repoUrl: null,
     featured: true,
@@ -693,7 +693,7 @@ export const projects: Project[] = [
     collection: "concept",
     audience: { es: "Marcas de moda, tiendas sostenibles y negocios que apoyan fundaciones.", en: "Fashion brands, sustainable stores and businesses supporting charities." },
     objective: { es: "Vender productos mientras la marca hace visible su historia y su impacto.", en: "Sell products while making the brand story and impact visible." },
-    capabilities: { es: ["Catalogo y colecciones", "Carrito y pagos", "Promociones", "Adopciones y donaciones", "Newsletter"], en: ["Catalog and collections", "Cart and payments", "Promotions", "Adoption and donations", "Newsletter"] },
+    capabilities: { es: ["Catálogo y colecciones", "Carrito y pagos", "Promociones", "Adopciones y donaciones", "Newsletter"], en: ["Catalog and collections", "Cart and payments", "Promotions", "Adoption and donations", "Newsletter"] },
     relatedService: { es: "Ecommerce", en: "Ecommerce" },
     language: "ES/EN",
   },
