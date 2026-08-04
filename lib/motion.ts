@@ -4,12 +4,13 @@ export const viewportOnce = {
 };
 
 export const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
+  // Content stays readable even when animation frames are throttled or disabled.
+  hidden: { opacity: 1, y: 10 },
   visible: { opacity: 1, y: 0 },
 };
 
 export const revealSoft = {
-  hidden: { opacity: 0, scale: 0.98 },
+  hidden: { opacity: 1, scale: 0.99 },
   visible: { opacity: 1, scale: 1 },
 };
 

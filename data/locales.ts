@@ -24,6 +24,10 @@ export const statusLabels = {
     es: "En proceso",
     en: "In progress",
   },
+  "studio-product": {
+    es: "Producto propio · Plataforma operativa",
+    en: "Studio product · Operations platform",
+  },
   "coming-soon": {
     es: "Próximamente",
     en: "Coming soon",

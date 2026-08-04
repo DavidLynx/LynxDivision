@@ -4,7 +4,16 @@ import { ProjectGrid } from "@/components/project/ProjectGrid";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
-const featuredSlugs = ["nido-canino", "astropunk", "tasarasas", "dark-wallet", "patapaso", "aureo-asesoria", "brewflow", "pulsedesk"];
+const featuredSlugs = [
+  "business-os",
+  "tasarasas",
+  "ritual-de-tinta",
+  "nido-canino",
+  "patapaso",
+  "aureo-asesoria",
+  "sonrisa-norte",
+  "astropunk",
+];
 
 export function HomeWorkSection({ locale }: { locale: Locale }) {
   const bySlug = new Map(projects.map((project) => [project.slug, project]));
@@ -14,14 +23,14 @@ export function HomeWorkSection({ locale }: { locale: Locale }) {
     <section className="section-dark border-t border-border px-5 py-24 md:px-8" id="work">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          description={locale === "es" ? "Productos publicados, marcas reales y conceptos que muestran el rango de trabajo sin presentar demos como clientes." : "Live products, real brands and concepts that show the range of work without presenting demos as clients."}
+          description={locale === "es" ? "Desde una web que genera confianza hasta una plataforma que conecta clientes, empleados y procesos. Cada caso responde a una necesidad distinta." : "From a website that builds trust to a platform connecting clients, employees and processes. Each case answers a different need."}
           eyebrow={locale === "es" ? "Proyectos destacados" : "Featured work"}
           locale={locale}
-          title={locale === "es" ? "El portfolio es la prueba." : "The work is the proof."}
+          title={locale === "es" ? "Una solución distinta para cada reto de negocio." : "A different solution for every business challenge."}
         />
         <ProjectGrid locale={locale} projects={featured} />
         <div className="mt-10">
-          <Button href={locale === "es" ? "/es/proyectos" : "/en/work"}>{locale === "es" ? "Explorar todos los proyectos" : "Explore all projects"}</Button>
+          <Button href={locale === "es" ? "/es/proyectos" : "/en/work"}>{locale === "es" ? "Encontrar una solución similar" : "Find a similar solution"}</Button>
         </div>
       </div>
     </section>

@@ -150,7 +150,7 @@ export function ProjectPreviewDialog({
                     alt={imageAlt}
                     className="object-contain p-2 md:p-4"
                     fill
-                    priority
+                    loading="lazy"
                     sizes="(min-width: 1024px) 58vw, 100vw"
                     src={activeImage}
                   />
@@ -256,6 +256,7 @@ export function ProjectPreviewDialog({
                           alt=""
                           className="object-cover"
                           fill
+                          loading="lazy"
                           sizes="7rem"
                           src={image}
                         />

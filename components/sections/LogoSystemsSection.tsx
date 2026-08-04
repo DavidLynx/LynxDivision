@@ -10,7 +10,7 @@ type LogoSystemsSectionProps = {
 
 export function LogoSystemsSection({ locale }: LogoSystemsSectionProps) {
   const visibleLogoSystems = logoSystems.filter(
-    (item) => !["cafe-leonor", "divinitas", "my-astrology-app"].includes(item.slug),
+    (item) => !["divinitas", "my-astrology-app"].includes(item.slug),
   );
 
   return (

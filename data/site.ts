@@ -12,7 +12,20 @@ export const brand = {
     es: "Visión enfocada. Soluciones precisas.",
     en: "Focused vision. Precise solutions.",
   },
-  pillars: ["Design", "Code", "Impact"],
+  pillars: [
+    {
+      label: { es: "Presencia", en: "Presence" },
+      description: { es: "Genere confianza y oportunidades", en: "Build trust and opportunities" },
+    },
+    {
+      label: { es: "Operación", en: "Operations" },
+      description: { es: "Conecte equipo y procesos", en: "Connect teams and processes" },
+    },
+    {
+      label: { es: "Producto", en: "Product" },
+      description: { es: "Convierta ideas en herramientas", en: "Turn ideas into useful tools" },
+    },
+  ],
   logos: {
     full: "/assets/logos/Lynx/LYNX%20FINAL-completo.svg",
     icon: "/assets/logos/Lynx/LYNX%20FINAL-icon.svg",
@@ -22,68 +35,68 @@ export const brand = {
 
 export const seo: Record<Locale, { title: string; description: string }> = {
   es: {
-    title: "Lynx Division - Páginas web, tiendas online y herramientas digitales",
+    title: "Lynx Division - Websites y sistemas digitales para negocios",
     description:
-      "Lynx Division es un estudio web y de software que diseña y desarrolla páginas web, tiendas online, portafolios, herramientas digitales y MVPs para negocios en Colombia e internacional.",
+      "Lynx Division diseña websites, ecommerce, aplicaciones y sistemas operativos que ayudan a negocios a vender, organizar procesos y crecer con una base digital propia.",
   },
   en: {
-    title: "Lynx Division - Websites, Online Stores and Digital Tools",
+    title: "Lynx Division - Websites and Digital Systems for Business",
     description:
-      "Lynx Division is a web and software studio designing and building websites, online stores, portfolios, digital tools and SaaS MVPs for Colombian and international businesses.",
+      "Lynx Division designs websites, ecommerce, applications and operations systems that help businesses sell, organize processes and grow on a digital foundation they own.",
   },
 };
 
 export const siteCopy = {
   brand: brand.name,
   eyebrow: {
-    es: brand.descriptor.es,
-    en: brand.descriptor.en,
+    es: "Soluciones web para negocios que quieren avanzar",
+    en: "Web solutions for businesses ready to move forward",
   },
   hero: {
     title: {
-      es: "Páginas web y productos digitales construidos para funcionar.",
-      en: "Websites and digital products built to work.",
+      es: "Convierta lo que hoy frena su negocio en una solución digital que venda, organice y crezca con usted.",
+      en: "Turn what is holding your business back into a digital solution that sells, organizes and grows with you.",
     },
     description: {
-      es: "Diseñamos y desarrollamos sitios, tiendas y aplicaciones adaptadas a la forma en que su negocio vende, trabaja y crece.",
-      en: "We design and build websites, stores and applications around the way your business sells, operates and grows.",
+      es: "Desde una web que genere confianza y nuevos contactos hasta un sistema que conecte clientes, empleados, agenda y seguimiento. Diseñamos la solución alrededor de su necesidad real.",
+      en: "From a website that builds trust and generates inquiries to a system connecting clients, employees, schedules and follow-up. We design around your real need.",
     },
     primaryCta: {
-      es: "Explorar proyectos",
-      en: "View our work",
+      es: "Ver soluciones en acción",
+      en: "See solutions in action",
     },
     secondaryCta: {
-      es: "Solicitar una propuesta",
-      en: "Request a proposal",
+      es: "Hablar de mi necesidad",
+      en: "Discuss my needs",
     },
   },
   sections: {
     work: {
       eyebrow: {
-        es: "Trabajo seleccionado",
-        en: "Selected work",
+        es: "Problemas convertidos en soluciones",
+        en: "Problems turned into solutions",
       },
       title: {
-        es: "Proyectos reales, productos propios y conceptos de industria.",
-        en: "Real projects, studio products and industry concepts.",
+        es: "Vea cómo una necesidad se convierte en una solución digital clara.",
+        en: "See how a real need becomes a clear digital solution.",
       },
       description: {
-        es: "Cada caso explica qué es, a quién sirve y qué capacidades demuestra. Los demos se identifican con claridad.",
-        en: "Each case explains what it is, who it serves and what it demonstrates. Demos are clearly identified.",
+        es: "Cada caso parte de un reto distinto: vender mejor, generar confianza, ordenar la operación o convertir una idea en producto.",
+        en: "Each case starts with a different challenge: selling better, building trust, organizing operations or turning an idea into a product.",
       },
     },
     services: {
       eyebrow: {
-        es: "Servicios",
-        en: "Services",
+        es: "Soluciones",
+        en: "Solutions",
       },
       title: {
-        es: "Websites, ecommerce, aplicaciones web y productos digitales.",
-        en: "Websites, ecommerce, web applications and digital products.",
+        es: "Empiece por el problema, no por la tecnología.",
+        en: "Start with the problem, not the technology.",
       },
       description: {
-        es: "Se parte de una solución base y se agregan las funciones que el proyecto necesita.",
-        en: "Each project starts with a base solution and adds the features it needs.",
+        es: "Podemos resolver una necesidad puntual hoy y dejar una base preparada para integrar ventas, clientes, empleados, automatización y operación mañana.",
+        en: "We can solve one focused need today and leave a foundation ready for sales, clients, employees, automation and operations tomorrow.",
       },
     },
     pricing: {
@@ -148,12 +161,12 @@ export const siteCopy = {
         en: "The studio",
       },
       title: {
-        es: "Trabajo directo, alcance claro y decisiones con criterio.",
-        en: "Direct collaboration, clear scope and considered decisions.",
+        es: "Un equipo pequeño que conecta su reto de negocio con diseño y desarrollo.",
+        en: "A small team connecting your business challenge with design and development.",
       },
       description: {
-        es: "Lynx Division integra estrategia, dirección visual y desarrollo en un proceso único, con comunicación clara y entregables definidos desde el inicio.",
-        en: "Lynx Division brings strategy, visual direction and development into one process, with clear communication and defined deliverables from the start.",
+        es: "La conversación no se pierde entre capas. Entendemos la necesidad, definimos qué vale la pena construir y mantenemos el alcance visible desde el inicio.",
+        en: "The conversation does not get lost between layers. We understand the need, define what is worth building and keep scope visible from the start.",
       },
     },
     contact: {
@@ -162,12 +175,12 @@ export const siteCopy = {
         en: "Contact",
       },
       title: {
-        es: "Cuente qué necesita construir o mejorar.",
-        en: "Tell us what you need to build or improve.",
+        es: "¿Qué necesita vender, ordenar o mejorar en su negocio?",
+        en: "What does your business need to sell, organize or improve?",
       },
       description: {
-        es: "Puede ser una web más clara, una tienda online, un portafolio, una herramienta interna o una auditoría honesta. La primera respuesta ayuda a ordenar alcance, prioridad y siguiente paso.",
-        en: "It can be a clearer website, an online store, a portfolio, an internal tool or an honest audit. The first reply helps organize scope, priority and next step.",
+        es: "Cuéntenos dónde se está perdiendo tiempo, confianza u oportunidades. Le ayudamos a traducir esa necesidad en un alcance claro y un siguiente paso realista.",
+        en: "Tell us where time, trust or opportunities are being lost. We will help translate that need into a clear scope and a realistic next step.",
       },
     },
   },
@@ -223,8 +236,8 @@ export const siteCopy = {
     ] satisfies Localized[],
   },
   footer: {
-    es: "Lynx Division - Estudio web y de software para sitios, tiendas, herramientas digitales y MVPs.",
-    en: "Lynx Division - Web and software studio for websites, stores, digital tools and MVPs.",
+    es: "Lynx Division — Websites, ecommerce y sistemas digitales diseñados alrededor de necesidades reales de negocio.",
+    en: "Lynx Division — Websites, ecommerce and digital systems designed around real business needs.",
   },
 };
 

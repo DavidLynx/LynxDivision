@@ -19,7 +19,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
   const reduceMotion = useReducedMotion();
   const isLynxLogo = item.slug === "lynx-division";
   const isCommentraLogo = item.slug === "commentra";
-  const isTazaraLogo = item.slug === "tasarasas";
+  const isTasaraLogo = item.slug === "tasarasas";
 
   return (
     <motion.article
@@ -38,7 +38,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
         <div className="mb-6 flex items-center justify-between gap-4">
           <motion.div
             className={
-              isTazaraLogo
+              isTasaraLogo
                 ? "grid size-16 place-items-center overflow-hidden rounded-[1.35rem] border border-white/15 bg-[#050505] p-2 font-mono text-base font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition group-hover:border-[color:var(--logo-accent)]"
                 : "grid size-16 place-items-center rounded-full border border-border bg-surface p-2 font-mono text-base font-semibold text-foreground transition group-hover:border-[color:var(--logo-accent)]"
             }
@@ -51,7 +51,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
                 className={
                   isLynxLogo
                     ? "max-h-[68%] max-w-[68%] -translate-y-1 object-contain"
-                    : isTazaraLogo
+                    : isTasaraLogo
                       ? "max-h-full max-w-full rounded-[0.9rem] object-cover"
                     : "max-h-full max-w-full object-contain"
                 }
@@ -124,7 +124,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
                 </p>
                 <div
                   className={
-                    isTazaraLogo
+                    isTasaraLogo
                       ? "grid min-h-24 place-items-center rounded-[1.5rem] border border-white/10 bg-[#050505] p-4"
                       : "grid min-h-24 place-items-center rounded-xl border border-border bg-background/70 p-4"
                   }
@@ -135,7 +135,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
                       className={
                         isLynxLogo
                           ? "max-h-14 max-w-[72%] -translate-y-1 object-contain"
-                          : isTazaraLogo
+                          : isTasaraLogo
                             ? "max-h-16 max-w-16 rounded-[1rem] object-cover"
                           : "max-h-16 max-w-full object-contain"
                       }
@@ -169,7 +169,7 @@ export function LogoSystemCard({ item, locale }: LogoSystemCardProps) {
                   </p>
                   <div
                     className={
-                      isTazaraLogo
+                      isTasaraLogo
                         ? "grid min-h-24 place-items-center rounded-[1.5rem] border border-white/10 bg-[#050505] p-4"
                         : "grid min-h-24 place-items-center rounded-xl border border-border bg-background/70 p-4"
                     }

@@ -116,7 +116,8 @@ a {
   height: 18rem;
   transition:
     border-color 300ms ease,
-    background-color 300ms ease;
+    background-color 300ms ease,
+    box-shadow 300ms ease;
 }
 
 .lynx-button-primary {
@@ -136,55 +137,32 @@ a {
 }
 
 .project-preview-media {
-  opacity: 0;
-  transform: translateY(0.65rem) scale(0.985);
-  transition:
-    opacity 420ms ease,
-    transform 520ms ease;
-}
-
-.project-preview-cover {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateZ(0) scale(1);
   transition:
-    opacity 320ms ease,
     transform 520ms ease;
-}
-
-.project-preview-meta {
-  opacity: 0;
-  transition: opacity 360ms ease;
 }
 
 .project-preview-trigger[data-preview-open="true"],
 .project-preview-trigger:hover,
 .project-preview-trigger:focus-visible {
   border-color: var(--card-accent);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--card-accent) 20%, transparent);
 }
 
 .project-preview-trigger[data-preview-open="true"] .project-preview-media,
 .project-preview-trigger:hover .project-preview-media,
 .project-preview-trigger:focus-visible .project-preview-media {
-  opacity: 1;
-  transform: translateY(-0.25rem) scale(1.035);
-}
-
-.project-preview-trigger[data-preview-open="true"] .project-preview-cover,
-.project-preview-trigger:hover .project-preview-cover,
-.project-preview-trigger:focus-visible .project-preview-cover {
-  opacity: 0;
-  transform: translateY(-1rem);
-}
-
-.project-preview-trigger[data-preview-open="true"] .project-preview-meta,
-.project-preview-trigger:hover .project-preview-meta,
-.project-preview-trigger:focus-visible .project-preview-meta {
-  opacity: 1;
+  transform: translate3d(0, -0.2rem, 0) scale(1.025);
 }
 
 @media (min-width: 768px) {
   .project-preview-trigger {
     height: 20rem;
+  }
+
+  .project-card-featured .project-preview-trigger {
+    height: 24rem;
   }
 }
 
@@ -194,21 +172,14 @@ a {
     transform: none;
   }
 
-  .project-preview-cover {
-    opacity: 0;
+  .project-preview-trigger:hover .project-preview-media {
     transform: none;
-  }
-
-  .project-preview-meta {
-    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .project-preview-trigger,
-  .project-preview-media,
-  .project-preview-cover,
-  .project-preview-meta {
+  .project-preview-media {
     transition-duration: 0.01ms;
   }
 }

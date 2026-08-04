@@ -25,6 +25,7 @@ export type Service = {
     optional: Localized<string[]>;
   };
   cta: Localized;
+  relatedProjects?: Localized<string[]>;
 };
 
 export const pricingNotice: Localized = {
@@ -730,8 +731,8 @@ export const serviceCategories: Service[] = [
     slug: "websites",
     title: { es: "Websites", en: "Websites" },
     description: {
-      es: "Páginas para presentar servicios, recibir contactos y construir una presencia propia.",
-      en: "Websites for presenting services, generating inquiries and building an owned presence.",
+      es: "Una web clara para dejar de perder confianza y oportunidades cuando alguien busca, compara o intenta contactar su negocio.",
+      en: "A clear website for avoiding lost trust and opportunities when people search, compare or try to contact your business.",
     },
     category: { es: "Sitios web", en: "Websites" },
     idealClient: {
@@ -755,11 +756,12 @@ export const serviceCategories: Service[] = [
       optional: { es: ["Segundo idioma", "CMS o blog", "Agenda", "Analítica", "Copy especializado", "Mantenimiento"], en: ["Second language", "CMS or blog", "Booking", "Analytics", "Specialized copy", "Maintenance"] },
     },
     cta: { es: "Planear un website", en: "Plan a website" },
+    relatedProjects: { es: ["Nido Canino", "Áureo Asesoría"], en: ["Nido Canino", "Áureo Asesoría"] },
   },
   {
     slug: "ecommerce",
     title: { es: "Ecommerce", en: "Ecommerce" },
-    description: { es: "Tiendas online con catálogo, pagos y una experiencia adaptada a la identidad de la marca.", en: "Online stores with catalogs, payments and an experience adapted to the brand." },
+    description: { es: "Una tienda que ayuda a encontrar, entender y comprar sus productos sin fricción innecesaria.", en: "A store that helps people find, understand and buy your products without unnecessary friction." },
     category: { es: "Comercio digital", en: "Digital commerce" },
     idealClient: { es: "Marcas con productos listos para vender o catálogos que necesitan una mejor experiencia.", en: "Brands with products ready to sell or catalogs that need a better experience." },
     problemSolved: { es: "Conecta producto, contenido y compra sin separar la identidad de la operación comercial.", en: "Connects product, content and purchase without separating brand identity from commerce." },
@@ -776,11 +778,34 @@ export const serviceCategories: Service[] = [
       optional: { es: ["Contenido editorial", "Filtros", "Donaciones", "Newsletter", "Automatizaciones", "Shopify headless"], en: ["Editorial content", "Filters", "Donations", "Newsletter", "Automations", "Headless Shopify"] },
     },
     cta: { es: "Definir una tienda", en: "Define a store" },
+    relatedProjects: { es: ["Tasara", "Luna Vera"], en: ["Tasara", "Luna Vera"] },
+  },
+  {
+    slug: "business-systems",
+    title: { es: "Business Systems", en: "Business Systems" },
+    description: { es: "Conecte su web con clientes, empleados, CRM, agenda, ventas y procesos para dejar de operar entre herramientas aisladas.", en: "Connect your website with clients, employees, CRM, schedules, sales and processes instead of operating across isolated tools." },
+    category: { es: "Operación digital", en: "Digital operations" },
+    idealClient: { es: "Negocios que ya venden o prestan servicios, pero operan entre hojas, chats y herramientas desconectadas.", en: "Businesses already selling products or services while operating across sheets, chats and disconnected tools." },
+    problemSolved: { es: "Convierte procesos dispersos en un entorno modular con visibilidad, responsables y seguimiento.", en: "Turns scattered processes into a modular environment with visibility, ownership and follow-up." },
+    pricing: { cop: "Por alcance y fases", usd: "Phased custom scope" },
+    timeline: { es: "Por fases, después de mapear operación, riesgos y prioridades.", en: "Phased, after mapping operations, risks and priorities." },
+    revisions: { es: "Por hitos y criterios de aceptación.", en: "By milestones and acceptance criteria." },
+    details: {
+      what: { es: "Una capa operativa que puede funcionar por separado o integrarse en la web del negocio con portales, CRM, roles, agenda, ventas y flujos internos.", en: "An operations layer that can run separately or integrate into the business website through portals, CRM, roles, scheduling, sales and internal workflows." },
+      forWhom: { es: "Equipos que necesitan ordenar la operación sin adoptar de entrada una plataforma empresarial sobredimensionada.", en: "Teams that need to organize operations without adopting an oversized enterprise platform from day one." },
+      includes: { es: ["Mapa operativo", "Arquitectura modular", "Roles si aplican", "Panel central", "Flujos prioritarios"], en: ["Operations map", "Modular architecture", "Roles when needed", "Central dashboard", "Priority workflows"] },
+      excludes: { es: ["ERP completo", "Compliance especializado", "Soporte 24/7", "Funciones no validadas"], en: ["Full ERP", "Specialized compliance", "24/7 support", "Unvalidated features"] },
+      usefulWhen: { es: "Cuando la web ya no debe ser solo informativa y necesita ofrecer servicios a clientes o empleados mientras conecta la operación interna.", en: "When the website needs to do more than inform and should offer services to clients or employees while connecting internal operations." },
+      deliverables: { es: ["Prototipo operativo", "Módulos acordados", "Modelo de datos si aplica", "Backlog por fases"], en: ["Operational prototype", "Agreed modules", "Data model when needed", "Phased backlog"] },
+      optional: { es: ["Automatizaciones", "Integraciones", "Importación", "Alertas", "Analítica"], en: ["Automations", "Integrations", "Imports", "Alerts", "Analytics"] },
+    },
+    cta: { es: "Mapear la operación", en: "Map the operation" },
+    relatedProjects: { es: ["Lynx Business OS", "BrewFlow", "PulseDesk"], en: ["Lynx Business OS", "BrewFlow", "PulseDesk"] },
   },
   {
     slug: "web-apps",
     title: { es: "Web Apps", en: "Web Apps" },
-    description: { es: "Herramientas internas para organizar inventario, clientes, reservas, tareas y reportes.", en: "Internal tools for organizing inventory, clients, bookings, tasks and reporting." },
+    description: { es: "Convierta una tarea repetitiva o confusa en una herramienta enfocada que ahorre tiempo y facilite decisiones.", en: "Turn a repetitive or confusing task into a focused tool that saves time and supports decisions." },
     category: { es: "Aplicaciones web", en: "Web applications" },
     idealClient: { es: "Equipos que manejan procesos repetidos entre hojas, chats y herramientas desconectadas.", en: "Teams running repeatable processes across sheets, chats and disconnected tools." },
     problemSolved: { es: "Reúne el flujo operativo central en una herramienta enfocada y fácil de consultar.", en: "Brings the core operational workflow into one focused, easy-to-read tool." },
@@ -797,11 +822,12 @@ export const serviceCategories: Service[] = [
       optional: { es: ["Roles", "Archivos", "Alertas", "API", "Importaciones", "Automatizaciones"], en: ["Roles", "Files", "Alerts", "API", "Imports", "Automations"] },
     },
     cta: { es: "Mapear una aplicacion", en: "Map an application" },
+    relatedProjects: { es: ["Life XP", "Commentra", "QR Studio"], en: ["Life XP", "Commentra", "QR Studio"] },
   },
   {
     slug: "digital-products",
     title: { es: "Productos digitales", en: "Digital Products" },
-    description: { es: "MVPs, plataformas y productos interactivos con usuarios, datos y un flujo central listo para validar.", en: "MVPs, platforms and interactive products with users, data and a core flow ready to validate." },
+    description: { es: "Lleve una idea amplia a una primera versión útil que pueda probarse antes de invertir en una plataforma completa.", en: "Take a broad idea into a useful first version that can be tested before investing in a complete platform." },
     category: { es: "Producto", en: "Product" },
     idealClient: { es: "Fundadores y equipos que necesitan convertir una idea amplia en una primera versión útil.", en: "Founders and teams that need to turn a broad idea into a useful first version." },
     problemSolved: { es: "Define y construye el núcleo del producto antes de invertir en una plataforma completa.", en: "Defines and builds the product core before investing in a complete platform." },
@@ -818,6 +844,29 @@ export const serviceCategories: Service[] = [
       optional: { es: ["Pagos", "Suscripciones", "APIs", "Automatizaciones", "Analítica", "Soporte y evolución"], en: ["Payments", "Subscriptions", "APIs", "Automations", "Analytics", "Support and growth"] },
     },
     cta: { es: "Definir un producto", en: "Define a product" },
+    relatedProjects: { es: ["ASTROPUNK", "Lynx Business OS"], en: ["ASTROPUNK", "Lynx Business OS"] },
+  },
+  {
+    slug: "gaming-experiences",
+    title: { es: "Gaming e interfaces interactivas", en: "Gaming & Interactive Interfaces" },
+    description: { es: "Transforme mecánicas, progreso y estados complejos en una experiencia de juego clara, responsive y con personalidad.", en: "Turn mechanics, progression and complex states into a clear, responsive game experience with personality." },
+    category: { es: "Experiencias interactivas", en: "Interactive experiences" },
+    idealClient: { es: "Equipos creativos, productos de entretenimiento y experiencias digitales que necesitan una UI con personalidad.", en: "Creative teams, entertainment products and digital experiences needing a distinctive UI." },
+    problemSolved: { es: "Organiza sistemas, progreso e interacción sin sacrificar legibilidad ni respuesta.", en: "Organizes systems, progression and interaction without sacrificing legibility or feedback." },
+    pricing: { cop: "Por propuesta", usd: "Custom proposal" },
+    timeline: { es: "Según mecánicas, contenido y complejidad técnica.", en: "Based on mechanics, content and technical complexity." },
+    revisions: { es: "Por hitos y pruebas de interacción.", en: "By milestones and interaction testing." },
+    details: {
+      what: { es: "Interfaces de juego, herramientas RPG, sistemas de progresión y experiencias web interactivas.", en: "Game interfaces, RPG tools, progression systems and interactive web experiences." },
+      forWhom: { es: "Productos que necesitan unir dirección visual, estado, respuesta y comportamiento responsive.", en: "Products that need to unite visual direction, state, feedback and responsive behavior." },
+      includes: { es: ["Arquitectura de interacción", "UI responsive", "Estados y feedback", "Prototipo navegable", "Pruebas de controles"], en: ["Interaction architecture", "Responsive UI", "States and feedback", "Navigable prototype", "Control testing"] },
+      excludes: { es: ["Producción AAA", "Arte 3D completo", "Servidores masivos", "Economías no definidas"], en: ["AAA production", "Full 3D art", "Massive servers", "Undefined economies"] },
+      usefulWhen: { es: "Cuando el comportamiento es parte central del producto y no un efecto decorativo.", en: "When behavior is central to the product rather than a decorative effect." },
+      deliverables: { es: ["Sistema de UI", "Flujo interactivo", "Estados clave", "Responsive", "Documentación"], en: ["UI system", "Interactive flow", "Key states", "Responsive behavior", "Documentation"] },
+      optional: { es: ["Persistencia", "Perfiles", "Cloud save", "Audio", "Animación avanzada"], en: ["Persistence", "Profiles", "Cloud save", "Audio", "Advanced animation"] },
+    },
+    cta: { es: "Definir la experiencia", en: "Define the experience" },
+    relatedProjects: { es: ["ASTROPUNK", "Neon Dice", "Nebula Forge"], en: ["ASTROPUNK", "Neon Dice", "Nebula Forge"] },
   },
 ];
 

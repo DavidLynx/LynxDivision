@@ -116,6 +116,19 @@ export function ServicesSection({ locale }: ServicesSectionProps) {
                 <p className="mt-4 rounded-xl border border-border bg-background/60 p-4 text-sm leading-6 text-muted-strong">
                   {selectedService.details.usefulWhen[locale]}
                 </p>
+                {selectedService.relatedProjects ? (
+                  <div className="mt-4 rounded-xl border border-border bg-background/60 p-4">
+                    <p className="font-mono text-[0.65rem] uppercase text-accent">
+                      {locale === "es" ? "Casos relacionados" : "Related cases"}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-muted-strong">
+                      {selectedService.relatedProjects[locale].join(" · ")}
+                    </p>
+                    <a className="mt-3 inline-flex text-sm font-semibold text-foreground underline decoration-accent underline-offset-4 transition hover:text-accent" href={locale === "es" ? "/es/proyectos" : "/en/work"}>
+                      {locale === "es" ? "Explorar proyectos" : "Explore projects"}
+                    </a>
+                  </div>
+                ) : null}
               </div>
 
               <div className="grid gap-4">

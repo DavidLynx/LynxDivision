@@ -28,13 +28,13 @@ export function Header({ locale }: HeaderProps) {
               width={44}
             />
           </span>
-          <span className="hidden h-11 items-center sm:flex">
+          <span className="flex items-center">
             <Image
               alt={siteCopy.brand}
-              className="h-8 w-auto max-w-[16rem] object-contain"
-              height={40}
+              className="h-auto w-[clamp(8.75rem,11vw,11.875rem)] object-contain"
+              height={74}
               src={brand.logos.wordmark}
-              width={260}
+              width={192}
             />
           </span>
         </Link>

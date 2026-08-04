@@ -52,13 +52,16 @@ export function AboutSection({ locale }: AboutSectionProps) {
             width={400}
           />
           <div>
-          <p className="max-w-3xl text-2xl font-semibold leading-tight text-foreground md:text-4xl">
-            {locale === "es"
-              ? "Un estudio independiente que reúne estrategia, dirección visual y desarrollo en un mismo proceso."
-              : "An independent studio bringing strategy, visual direction and development into one process."}
+          <p className="font-mono text-xs uppercase text-accent">
+            {locale === "es" ? "Dirección y equipo" : "Leadership and team"}
           </p>
+          <h3 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight text-foreground md:text-4xl">
+            {locale === "es"
+              ? "Juan David Suárez dirige Lynx Division."
+              : "Juan David Suárez leads Lynx Division."}
+          </h3>
           <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-            {locale === "es" ? "Trabajamos como equipo, con un alcance visible y decisiones documentadas. Las herramientas de IA aceleran investigación y producción; la dirección y la responsabilidad final permanecen en Lynx." : "We work as a studio team, with visible scope and documented decisions. AI tools accelerate research and production; direction and final responsibility remain with Lynx."}
+            {locale === "es" ? "Lynx es un estudio independiente que conecta estrategia, dirección visual y desarrollo para construir soluciones digitales con criterio. El trabajo se apoya en un equipo pequeño de colaboradores entre programadores, perfiles con experiencia en operación, administración empresarial y recursos humanos, y artistas." : "Lynx is an independent studio connecting strategy, visual direction and development to build considered digital solutions. The work is supported by a small team of collaborators spanning programming, business operations, administration and human resources, and the arts."}
           </p>
           <div className="mt-6"><Button href={locale === "es" ? "/es/identidad" : "/en/identity"} variant="secondary">{locale === "es" ? "Conocer la identidad" : "Discover the identity"}</Button></div>
           </div>

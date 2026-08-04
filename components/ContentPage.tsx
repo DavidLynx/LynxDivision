@@ -15,9 +15,9 @@ export type ContentPageKind = "services" | "pricing" | "work" | "about" | "ident
 
 const pageCopy = {
   services: {
-    eyebrow: { es: "Servicios", en: "Services" },
-    title: { es: "Una base clara, con los módulos que el proyecto necesita.", en: "A clear foundation, with the modules your project needs." },
-    description: { es: "Websites, ecommerce, aplicaciones web y productos digitales con alcances que se pueden explicar, cotizar y construir por fases.", en: "Websites, ecommerce, web applications and digital products with scopes that can be explained, priced and built in phases." },
+    eyebrow: { es: "Soluciones", en: "Solutions" },
+    title: { es: "Una solución clara para el problema que hoy limita su negocio.", en: "A clear solution for the problem limiting your business today." },
+    description: { es: "Podemos ayudarle a generar confianza, vender online, organizar procesos o convertir una idea en producto. El alcance se define alrededor de la necesidad, no de una lista genérica de funciones.", en: "We can help you build trust, sell online, organize processes or turn an idea into a product. Scope is shaped around the need, not a generic feature list." },
   },
   pricing: {
     eyebrow: { es: "Precios", en: "Pricing" },
@@ -26,8 +26,8 @@ const pageCopy = {
   },
   work: {
     eyebrow: { es: "Portfolio", en: "Portfolio" },
-    title: { es: "Proyectos construidos y conceptos para sectores concretos.", en: "Built projects and concepts for specific industries." },
-    description: { es: "Cada tarjeta aclara si se trata de un proyecto publicado, un producto propio, un prototipo o una propuesta conceptual.", en: "Every item makes clear whether it is a live project, a studio product, a prototype or a concept proposal." },
+    title: { es: "Casos que muestran cómo una necesidad puede convertirse en una solución útil.", en: "Cases showing how a need can become a useful solution." },
+    description: { es: "Explore ejemplos para vender mejor, generar confianza, ordenar una operación o construir un producto digital. El estado de cada caso indica si está publicado, en evolución o es conceptual.", en: "Explore examples for selling better, building trust, organizing operations or creating a digital product. Each case states whether it is live, evolving or conceptual." },
   },
   about: {
     eyebrow: { es: "Nosotros", en: "About" },
@@ -41,8 +41,8 @@ const pageCopy = {
   },
   contact: {
     eyebrow: { es: "Contacto", en: "Contact" },
-    title: { es: "Cuéntenos qué necesita construir.", en: "Tell us what you need to build." },
-    description: { es: "Comparta el objetivo, el tipo de proyecto y el contexto disponible. La respuesta inicial ayuda a ordenar alcance, tiempos y siguiente paso.", en: "Share the goal, project type and available context. The first reply helps organize scope, timing and the next step." },
+    title: { es: "Empecemos por lo que su negocio necesita resolver.", en: "Let’s start with what your business needs to solve." },
+    description: { es: "No necesita llegar con la solución definida. Comparta el problema, el objetivo y el contexto; le ayudamos a convertirlos en un alcance claro y un siguiente paso realista.", en: "You do not need to arrive with the solution defined. Share the problem, goal and context; we will help turn them into a clear scope and realistic next step." },
   },
 } as const;
 

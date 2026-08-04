@@ -2,6 +2,13 @@ import type { Localized, ProjectStatus } from "./locales";
 
 export type ProjectGroup = "web-app" | "website";
 export type ProjectCollection = "project" | "concept";
+export type ProjectFamily =
+  | "websites"
+  | "ecommerce"
+  | "business-systems"
+  | "web-apps"
+  | "gaming"
+  | "concepts";
 
 export type ProjectCaseStudy = {
   clientType: Localized;
@@ -22,6 +29,7 @@ export type Project = {
   slug: string;
   title: string;
   group: ProjectGroup;
+  families?: ProjectFamily[];
   category: Localized<string[]>;
   status: ProjectStatus;
   description: Localized;
@@ -53,9 +61,78 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "business-os",
+    title: "Lynx Business OS",
+    group: "web-app",
+    families: ["business-systems", "web-apps"],
+    category: {
+      es: ["Business", "Web App", "Plataforma operativa"],
+      en: ["Business", "Web App", "Operations Platform"],
+    },
+    status: "studio-product",
+    description: {
+      es: "Una plataforma modular para negocios que necesitan organizar equipo, clientes, ventas, agenda y seguimiento desde un mismo sistema.",
+      en: "A modular platform for businesses that need to organize teams, clients, sales, schedules and follow-up from one system.",
+    },
+    impact: {
+      es: "Conecta presencia web, operación interna y servicios para clientes o empleados dentro de una arquitectura modular orientada a procesos reales.",
+      en: "Connects web presence, internal operations and services for clients or employees within a modular architecture designed around real processes.",
+    },
+    story: {
+      es: "Producto propio en evolución. Puede funcionar como plataforma independiente o integrarse con la web del negocio para conectar formularios, clientes, empleados, agenda y seguimiento.",
+      en: "A studio product in evolution. It can work as a standalone platform or integrate with a business website to connect forms, clients, employees, schedules and follow-up.",
+    },
+    tags: {
+      es: ["CRM", "Roles", "Operación"],
+      en: ["CRM", "Roles", "Operations"],
+    },
+    accent: "#75a7ff",
+    logoSrc: "/assets/logos/Lynx/LYNX%20FINAL-icon.svg",
+    logoAlt: "Lynx Division icon",
+    coverImage: "/assets/projects/lynx-business-landing.png",
+    previewImage: "/assets/projects/lynx-business-landing.png",
+    galleryImages: [
+      "/assets/projects/lynx-business-landing.png",
+      "/assets/projects/lynx-bussiness-os.png",
+    ],
+    mobileImage: null,
+    imageAlt: {
+      es: "Landing de Lynx Business OS que presenta su propuesta comercial y conexión entre web y operación.",
+      en: "Lynx Business OS landing page presenting its commercial proposition and the connection between website and operations.",
+    },
+    liveUrl: "https://lynx-business-os.vercel.app",
+    repoUrl: null,
+    featured: true,
+    comingSoon: false,
+    caseStudyReady: false,
+    collection: "project",
+    audience: {
+      es: "Negocios que pierden tiempo entre hojas, chats y herramientas desconectadas, o que quieren llevar servicios internos a su propia web.",
+      en: "Businesses losing time across sheets, chats and disconnected tools, or looking to bring internal services into their own website.",
+    },
+    objective: {
+      es: "Dar visibilidad a la operación y conectar la experiencia pública de la web con las tareas que el equipo necesita resolver cada día.",
+      en: "Make operations visible and connect the public website experience with the tasks the team needs to solve every day.",
+    },
+    capabilities: {
+      es: ["CRM", "Roles y equipo", "Agenda", "Ventas", "Pagos", "Inventario"],
+      en: ["CRM", "Roles and teams", "Scheduling", "Sales", "Payments", "Inventory"],
+    },
+    relatedService: {
+      es: "Business Systems",
+      en: "Business Systems",
+    },
+    language: "ES/EN",
+    ctaLabel: {
+      es: "Explorar plataforma",
+      en: "Explore platform",
+    },
+  },
+  {
     slug: "astropunk",
     title: "ASTROPUNK",
     group: "web-app",
+    families: ["gaming", "web-apps"],
     category: {
       es: ["Web App", "Game UI", "Producto complejo"],
       en: ["Web App", "Game UI", "Complex Product"],
@@ -78,8 +155,8 @@ export const projects: Project[] = [
       en: ["Product", "Supabase", "Complex state"],
     },
     accent: "#60a5fa",
-    logoSrc: null,
-    logoAlt: null,
+    logoSrc: "/assets/logos/astropunk/android-chrome-192x192.png",
+    logoAlt: "ASTROPUNK app icon",
     coverImage: "/assets/projects/astropunk.webp",
     previewImage: "/assets/projects/astropunk.webp",
     galleryImages: ["/assets/projects/astropunk.webp"],
@@ -162,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "life-xp",
+    families: ["web-apps"],
     title: "Life XP",
     group: "web-app",
     category: {
@@ -204,6 +282,7 @@ export const projects: Project[] = [
   },
   {
     slug: "neon-dice",
+    families: ["gaming", "web-apps"],
     title: "Neon Dice",
     group: "web-app",
     category: {
@@ -246,6 +325,7 @@ export const projects: Project[] = [
   },
   {
     slug: "qr-studio-generator",
+    families: ["web-apps"],
     title: "QR Studio Generator",
     group: "web-app",
     category: {
@@ -288,6 +368,7 @@ export const projects: Project[] = [
   },
   {
     slug: "commentra",
+    families: ["web-apps"],
     title: "Commentra",
     group: "web-app",
     category: {
@@ -330,6 +411,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sales-radar",
+    families: ["business-systems", "web-apps"],
     title: "Sales Radar",
     group: "website",
     category: {
@@ -372,6 +454,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dark-wallet",
+    families: ["concepts", "gaming"],
     title: "Dark Wallet",
     group: "web-app",
     category: {
@@ -414,6 +497,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nido-canino",
+    families: ["websites"],
     title: "Nido Canino",
     group: "website",
     category: {
@@ -456,24 +540,25 @@ export const projects: Project[] = [
   },
   {
     slug: "cafe-leonor",
+    families: ["concepts"],
     title: "Café Leonor",
     group: "website",
     category: {
-      es: ["Sitio web", "Café", "Marca local"],
-      en: ["Website", "Coffee", "Local Brand"],
+      es: ["Producto dentro de Tasara", "Café", "Identidad local"],
+      en: ["Product within Tasara", "Coffee", "Local Identity"],
     },
     status: "brand-project",
     description: {
-      es: "Sitio web para una marca de café local, pensado para presentar su historia, productos y puntos de contacto con claridad.",
-      en: "A website for a local coffee brand, designed to present its story, products and contact points clearly.",
+      es: "Una identidad de producto de café integrada dentro del ecosistema de Tasara, no una web independiente.",
+      en: "A coffee product identity integrated into the Tasara ecosystem, not a standalone website.",
     },
     impact: {
       es: "Marca local, presencia comercial, catalogo de productos y una base preparada para busqueda local.",
       en: "Local brand, commercial presence, product catalog and a foundation for local search.",
     },
     story: {
-      es: "El sistema organiza identidad, oferta y contenido de una marca cercana sin perder su caracter artesanal.",
-      en: "The system organizes identity, offer and content for a local brand without losing its craft character.",
+      es: "El caso vive en el estudio de identidad y como ejemplo de producto dentro de la aplicación Tasara.",
+      en: "The case belongs in the identity study and as a product example within the Tasara application.",
     },
     tags: {
       es: ["Café", "Local", "Catálogo"],
@@ -495,39 +580,40 @@ export const projects: Project[] = [
   },
   {
     slug: "tasarasas",
-    title: "Tazara",
-    group: "website",
+    families: ["ecommerce", "web-apps"],
+    title: "Tasara",
+    group: "web-app",
     category: {
-      es: ["Sitio web", "Marca", "Proyecto de negocio"],
-      en: ["Website", "Brand", "Business Website"],
+      es: ["Ecommerce", "Productos agrocolombianos", "Café y cacao"],
+      en: ["Ecommerce", "Colombian Agricultural Products", "Coffee and Cacao"],
     },
     status: "live",
     description: {
-      es: "Una tienda de moda con direccion editorial, identidad textil y una experiencia de producto adaptable a nuevas colecciones.",
-      en: "A fashion store with editorial direction, a textile identity and a product experience that adapts to new collections.",
+      es: "Un ecommerce de productos agrocolombianos, con especial protagonismo de café, cacao, chocolate de almendras y otros productos de origen colombiano.",
+      en: "An ecommerce experience for Colombian agricultural products, with a focus on coffee, cacao, almond chocolate and other goods of Colombian origin.",
     },
     impact: {
-      es: "Identidad textil, simbolo adaptable, direccion editorial y sistema modular de marca.",
-      en: "Textile identity, adaptable symbol, editorial direction, and modular brand system.",
+      es: "Organiza un catálogo de productores y sabores colombianos en una experiencia de compra clara, confiable y preparada para crecer.",
+      en: "Organizes a catalog of Colombian producers and flavors into a clear, trustworthy shopping experience built to grow.",
     },
     story: {
-      es: "Apunta a una presencia de marca con textura editorial, simbolo adaptable y lenguaje flexible para producto.",
-      en: "Points toward a brand presence with editorial texture, an adaptable symbol, and flexible product language.",
+      es: "Tasara es la tienda principal para descubrir y comprar productos agrocolombianos. Café Leonor forma parte de su oferta de café y se presenta como producto dentro del ecosistema, no como una web independiente.",
+      en: "Tasara is the main store for discovering and buying Colombian agricultural products. Café Leonor is part of its coffee offering and is presented as a product within the ecosystem, not as a standalone website.",
     },
     tags: {
-      es: ["Marca", "Web", "Revision"],
-      en: ["Brand", "Web", "Review"],
+      es: ["Ecommerce", "Café y cacao", "Origen colombiano"],
+      en: ["Ecommerce", "Coffee and cacao", "Colombian origin"],
     },
     accent: "#fb7185",
     logoSrc: "/assets/logos/tasarasas/favicon.ico",
-    logoAlt: "Símbolo textil de Tazara",
+    logoAlt: "Símbolo de Tasara, ecommerce de productos agrocolombianos",
     coverImage: "/assets/projects/tasara.png",
     previewImage: "/assets/projects/tasara.png",
     galleryImages: ["/assets/projects/tasara.png"],
     mobileImage: null,
     imageAlt: {
-      es: "Captura de Tazara con una dirección visual textil y editorial.",
-      en: "Screenshot of Tazara with textile and editorial visual direction.",
+      es: "Captura de Tasara, ecommerce de café, cacao, chocolate de almendras y productos agrocolombianos.",
+      en: "Screenshot of Tasara, an ecommerce experience for coffee, cacao, almond chocolate and Colombian agricultural products.",
     },
     liveUrl: "https://www.tasarasas.com",
     repoUrl: null,
@@ -537,6 +623,7 @@ export const projects: Project[] = [
   },
   {
     slug: "divinitas",
+    families: ["concepts", "ecommerce"],
     title: "Divinitas",
     group: "website",
     category: {
@@ -576,6 +663,7 @@ export const projects: Project[] = [
   },
   {
     slug: "heliox-xp",
+    families: ["concepts", "gaming"],
     title: "Heliox XP",
     group: "web-app",
     category: {
@@ -615,6 +703,7 @@ export const projects: Project[] = [
   },
   {
     slug: "my-astrology-app",
+    families: ["web-apps"],
     title: "My Astrology App",
     group: "web-app",
     category: {
@@ -657,6 +746,7 @@ export const projects: Project[] = [
   },
   {
     slug: "patapaso",
+    families: ["concepts", "ecommerce"],
     title: "PawStep",
     group: "website",
     category: {
@@ -699,6 +789,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ritual-de-tinta",
+    families: ["concepts", "websites"],
     title: "Ritual de Tinta",
     group: "website",
     category: { es: ["Portafolio", "Estudio de tatuajes", "Demo"], en: ["Portfolio", "Tattoo Studio", "Demo"] },
@@ -729,6 +820,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aureo-asesoria",
+    families: ["concepts", "websites"],
     title: "Áureo Asesoría",
     group: "website",
     category: { es: ["Web corporativa", "Servicios profesionales", "Proyecto conceptual"], en: ["Business Website", "Professional Services", "Concept Project"] },
@@ -759,6 +851,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brewflow",
+    families: ["concepts", "business-systems", "web-apps"],
     title: "BrewFlow",
     group: "web-app",
     category: { es: ["Web App", "Gestion para cafeterias", "Prototipo de producto"], en: ["Web App", "Cafe Operations", "Product Prototype"] },
@@ -789,6 +882,7 @@ export const projects: Project[] = [
   },
   {
     slug: "luna-vera",
+    families: ["concepts", "ecommerce", "websites"],
     title: "Luna Vera",
     group: "website",
     category: { es: ["Portafolio", "Creadora de contenido", "Demo"], en: ["Portfolio", "Content Creator", "Demo"] },
@@ -819,6 +913,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sonrisa-norte",
+    families: ["concepts", "websites"],
     title: "Clínica Sonrisa Norte",
     group: "website",
     category: { es: ["Web corporativa", "Clínica dental", "Concepto de industria"], en: ["Business Website", "Dental Clinic", "Industry Concept"] },
@@ -849,6 +944,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pulsedesk",
+    families: ["concepts", "business-systems", "web-apps"],
     title: "PulseDesk",
     group: "web-app",
     category: { es: ["SaaS MVP", "Gestion de clientes", "Prototipo de producto"], en: ["SaaS MVP", "Client Operations", "Product Prototype"] },
@@ -879,6 +975,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nebula-forge",
+    families: ["concepts", "gaming"],
     title: "Nebula Forge",
     group: "website",
     category: { es: ["Web editorial", "Estudio de videojuegos", "Proyecto conceptual"], en: ["Editorial Website", "Game Studio", "Concept Project"] },

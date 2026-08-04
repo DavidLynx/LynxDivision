@@ -28,6 +28,7 @@ export function ProjectGrid({ projects, locale }: ProjectGridProps) {
       >
         {projects.map((project) => (
           <motion.div
+            className={project.slug === "business-os" ? "md:col-span-2 xl:col-span-2" : undefined}
             key={project.slug}
             transition={editorialTransition}
             variants={fadeUp}

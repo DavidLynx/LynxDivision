@@ -8,10 +8,10 @@ export function HomeServicesSection({ locale }: { locale: Locale }) {
     <section className="section-soft border-t border-border px-5 py-24 md:px-8" id="services">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          description={locale === "es" ? "Cada proyecto parte de una solución base y suma solo los módulos que necesita." : "Each project starts with a clear base and adds only the modules it needs."}
+          description={locale === "es" ? "Empiece con la necesidad más urgente y construya una base que pueda crecer cuando su negocio esté listo." : "Start with the most urgent need and build a foundation that can grow when your business is ready."}
           eyebrow={locale === "es" ? "Servicios" : "Services"}
           locale={locale}
-          title={locale === "es" ? "Cuatro formas de construir lo que su negocio necesita." : "Four ways to build what your business needs."}
+          title={locale === "es" ? "¿Qué necesita resolver primero?" : "What do you need to solve first?"}
         />
         <div className="grid gap-4 md:grid-cols-2">
           {serviceCategories.map((service, index) => (
@@ -26,7 +26,7 @@ export function HomeServicesSection({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="mt-8">
-          <Button href={locale === "es" ? "/es/servicios" : "/en/services"}>{locale === "es" ? "Ver servicios y módulos" : "View services and modules"}</Button>
+          <Button href={locale === "es" ? "/es/servicios" : "/en/services"}>{locale === "es" ? "Comparar soluciones" : "Compare solutions"}</Button>
         </div>
       </div>
     </section>
