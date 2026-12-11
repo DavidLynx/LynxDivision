@@ -4,19 +4,19 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/data/locales";
 import { author } from "@/data/portfolio";
 import { brand } from "@/data/site";
-import { getLocalizedRoute } from "@/lib/routes";
+import { gamesPath, getLocalizedRoute } from "@/lib/routes";
 import { DocumentLanguage } from "@/components/layout/DocumentLanguage";
 import "./editorial.css";
 import "./studio.css";
 
-type Page = "home" | "work" | "about" | "case" | "contact" | "services" | "pricing" | "identity";
+type Page = "home" | "work" | "about" | "games" | "case" | "contact" | "services" | "pricing" | "identity";
 
 export function PortfolioShell({ children, current, locale, pathname }: { children: ReactNode; current: Page; locale: Locale; pathname: string }) {
   const es = locale === "es";
   const nav = [
     { key: "services", href: es ? "/es/servicios" : "/en/services", label: es ? "Servicios" : "Services" },
     { key: "work", href: es ? "/es/proyectos" : "/en/work", label: es ? "Proyectos" : "Projects" },
-    { key: "games", href: `/${locale}#games`, label: es ? "Juegos" : "Games" },
+    { key: "games", href: gamesPath(locale), label: es ? "Juegos" : "Games" },
     { key: "pricing", href: es ? "/es/precios" : "/en/pricing", label: es ? "Precios" : "Pricing" },
     { key: "about", href: es ? "/es/nosotros" : "/en/about", label: es ? "Perfil / CV" : "Profile / CV" },
   ];
@@ -53,7 +53,6 @@ export function PortfolioShell({ children, current, locale, pathname }: { childr
           <nav aria-label={es ? "Enlaces del estudio" : "Studio links"}>
             {nav.map(({ key, href, label }) => <Link key={key} href={href}>{label}</Link>)}
             <Link href={es ? "/es/contacto" : "/en/contact"}>{es ? "Contacto" : "Contact"}</Link>
-            <Link href={es ? "/es/identidad" : "/en/identity"}>{es ? "Identidad" : "Identity"}</Link>
           </nav>
         </div>
       </footer>

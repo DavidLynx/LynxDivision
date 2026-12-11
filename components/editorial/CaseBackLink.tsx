@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Locale } from "@/data/locales";
-import { workPath } from "@/lib/routes";
+import { gamesPath, workPath } from "@/lib/routes";
 
-export function CaseBackLink({ locale }: { locale: Locale }) {
+export function CaseBackLink({ locale, game }: { locale: Locale; game: boolean }) {
   const from = useSearchParams().get("from");
-  const section = from === "web" ? "websites" : from === "product" ? "products" : from === "games" ? "games" : "index";
-  return <Link className="ed-back" href={`${workPath(locale)}#${section}`}><span aria-hidden="true">←</span> {locale === "es" ? "Volver a proyectos" : "Back to projects"}</Link>;
+  const section = from === "web" ? "websites" : from === "product" ? "products" : "index";
+  const es = locale === "es";
+  return <Link className="ed-back" href={game ? gamesPath(locale) : `${workPath(locale)}#${section}`}><span aria-hidden="true">←</span> {game ? (es ? "Volver a juegos" : "Back to games") : (es ? "Volver a proyectos" : "Back to projects")}</Link>;
 }

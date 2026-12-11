@@ -5,6 +5,7 @@ const routePairs = [
   ["/es/servicios", "/en/services"],
   ["/es/precios", "/en/pricing"],
   ["/es/proyectos", "/en/work"],
+  ["/es/juegos", "/en/games"],
   ["/es/nosotros", "/en/about"],
   ["/es/identidad", "/en/identity"],
   ["/es/contacto", "/en/contact"],
@@ -26,6 +27,10 @@ export const publicRoutes = routePairs;
 
 export function workPath(locale: Locale) {
   return locale === "es" ? "/es/proyectos" : "/en/work";
+}
+
+export function gamesPath(locale: Locale) {
+  return locale === "es" ? "/es/juegos" : "/en/games";
 }
 
 export function projectPath(locale: Locale, slug: string) {

@@ -116,6 +116,38 @@
 .studio-game-skills dd { font-size: .92rem; }
 .studio-education > div + div { margin-top: 1rem; }
 
+.studio-service-band { border-block: 1px solid var(--ed-line); background: #161d27; }
+.studio-service-inner, .studio-pricing-close { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(1.35rem, 5vw, 6rem); }
+.studio-service-inner { padding-block: clamp(1.8rem, 4vw, 4rem); }
+.studio-service-inner .studio-funnel-heading, .studio-pricing-close .studio-funnel-heading { margin-bottom: 0; }
+.studio-service-inner .studio-funnel-heading h2 { font-size: clamp(1.9rem, 3.4vw, 3.3rem); }
+.studio-service-band .studio-offers summary { font-size: clamp(.98rem, 1.45vw, 1.3rem); letter-spacing: -.025em; min-height: 44px; padding-block: .28rem; }
+.studio-service-band .studio-summary-icon { width: 1.8rem; height: 1.8rem; font-size: 1.1rem; }
+.studio-service-band .studio-offer-body { gap: .65rem 1.2rem; font-size: .9rem; }
+.studio-spotlight { padding-block: clamp(2.5rem, 6vw, 5.75rem); }
+.studio-spotlight-explorer { padding-block: clamp(1.8rem, 4vw, 3.5rem) 0; }
+.studio-spotlight .studio-funnel-heading { margin-bottom: 1.15rem; }
+.studio-spotlight-switch { display: flex; flex-wrap: wrap; gap: .15rem .95rem; margin-bottom: .75rem; }
+.studio-spotlight-switch button { min-height: 44px; border-bottom: 2px solid transparent; color: var(--ed-muted); padding: .35rem .2rem; cursor: pointer; font-size: .9rem; }
+.studio-spotlight-switch button:hover, .studio-spotlight-switch button[aria-pressed="true"] { color: var(--ed-text); border-color: var(--ed-accent); }
+.studio-spotlight-frame, .studio-game-feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3.75rem); }
+.studio-spotlight-frame { background: #1b2431; padding: clamp(.65rem, 1.5vw, 1.4rem); border: 1px solid #435168; border-radius: .6rem; }
+.studio-spotlight-image, .studio-game-poster { position: relative; display: block; overflow: hidden; aspect-ratio: 1.6; border-radius: .35rem; background: #101720; }
+.studio-spotlight-image img { object-fit: cover; object-position: center top; animation: studio-scene 320ms ease-out both; }
+.studio-spotlight-copy { padding: .75rem clamp(.3rem, 1.6vw, 1.65rem) .75rem 0; animation: ed-enter 220ms ease both; }
+.studio-spotlight-copy h3, .studio-game-detail h2 { margin-block: .4rem .85rem; font-size: clamp(1.65rem, 3.35vw, 3.6rem); font-weight: 650; line-height: 1.03; letter-spacing: -.055em; text-wrap: balance; }
+.studio-spotlight-copy > p:not(.studio-project-label), .studio-game-detail > p:not(.studio-project-label) { margin-bottom: 1rem; color: var(--ed-muted); line-height: 1.62; }
+.studio-games-page { padding-bottom: clamp(2.5rem, 6vw, 6rem); }
+.studio-game-list { display: grid; gap: clamp(1.5rem, 5vw, 4.5rem); margin-block: clamp(1.5rem, 5vw, 4rem); }
+.studio-game-feature { padding-block: clamp(.7rem, 2vw, 1.6rem); border-bottom: 1px solid var(--ed-line); }
+.studio-game-poster img { object-fit: contain; transition: transform 420ms ease; }
+.studio-game-poster:hover img, .studio-game-poster:focus-visible img { transform: scale(1.025); }
+.studio-game-feature.studio-item-aftertown .studio-game-poster { background: radial-gradient(ellipse, #473020, #101720 75%); }
+.studio-collection-search { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .75rem; margin-block: .6rem 1rem; color: var(--ed-muted); font-size: .83rem; }
+.studio-collection-search input { width: min(100%, 16rem); min-height: 44px; padding: .35rem .6rem; border: 1px solid #576477; border-radius: .3rem; background: var(--ed-panel); color: var(--ed-text); }
+.studio-collection-search + .studio-rail-navigation { margin-top: 0; }
+.studio-empty { color: var(--ed-muted); padding-block: .75rem; }
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     @keyframes studio-banner-arrival {
@@ -201,6 +233,7 @@
   .showcase-tools .studio-item:first-child { grid-row: auto; }
   .showcase-tools-compact .studio-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .studio-offer-body, .studio-signoff, .studio-tools-story, .studio-games-story, .studio-identity-inner { grid-template-columns: minmax(0, 1fr); }
+  .studio-service-inner, .studio-pricing-close, .studio-spotlight-frame, .studio-game-feature { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
@@ -222,7 +255,10 @@
   .lynx-editorial .studio-feature-caption,
   .lynx-editorial .studio-project-dialog[open],
   .lynx-editorial .studio-offer-body,
-  .lynx-editorial .studio-identity-mark { animation: none !important; }
+  .lynx-editorial .studio-identity-mark,
+  .lynx-editorial .studio-spotlight-copy,
+  .lynx-editorial .studio-spotlight-image img { animation: none !important; }
   .studio-story-art:hover img, .studio-story-art:focus-visible img { transform: none; }
+  .studio-game-poster:hover img, .studio-game-poster:focus-visible img { transform: none; }
   .studio-project:hover .studio-project-image img, .studio-project:focus-visible .studio-project-image img { transform: none; }
 }

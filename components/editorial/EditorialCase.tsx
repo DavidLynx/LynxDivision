@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { statusLabels, type Locale } from "@/data/locales";
 import { contributions, portfolioCategory, portfolioProjects } from "@/data/portfolio";
 import type { Project } from "@/data/projects";
-import { projectPath, workPath } from "@/lib/routes";
+import { gamesPath, projectPath, workPath } from "@/lib/routes";
 import { CaseGallery } from "./CaseGallery";
 import { CaseBackLink } from "./CaseBackLink";
 import { PortfolioShell } from "./PortfolioShell";
@@ -20,10 +20,10 @@ export function EditorialCase({ locale, project }: { locale: Locale; project: Pr
   }));
 
   return (
-    <PortfolioShell current="case" locale={locale} pathname={projectPath(locale, project.slug)}>
+    <PortfolioShell current={game ? "games" : "case"} locale={locale} pathname={projectPath(locale, project.slug)}>
       <article className={`ed-width ed-case ed-case-${project.slug}`}>
-        <Suspense fallback={<Link className="ed-back" href={`${workPath(locale)}#index`}>← {es ? "Volver a proyectos" : "Back to projects"}</Link>}>
-          <CaseBackLink locale={locale} />
+        <Suspense fallback={<Link className="ed-back" href={game ? gamesPath(locale) : `${workPath(locale)}#index`}>← {game ? (es ? "Volver a juegos" : "Back to games") : (es ? "Volver a proyectos" : "Back to projects")}</Link>}>
+          <CaseBackLink locale={locale} game={game} />
         </Suspense>
         <header className="ed-intro ed-case-intro">
           <div>

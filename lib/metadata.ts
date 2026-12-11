@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/data/locales";
 import { brand, siteUrl } from "@/data/site";
 
-export type MetadataPage = "home" | "services" | "pricing" | "work" | "about" | "identity" | "contact";
+export type MetadataPage = "home" | "services" | "pricing" | "work" | "games" | "about" | "identity" | "contact";
 
 const pages = {
   home: {
@@ -24,6 +24,11 @@ const pages = {
     path: { es: "/es/proyectos", en: "/en/work" },
     title: { es: "Portfolio de proyectos web y productos digitales", en: "Web and digital product portfolio" },
     description: { es: "Proyectos publicados, productos propios y conceptos de industria construidos por Lynx Division.", en: "Live projects, studio products and industry concepts built by Lynx Division." },
+  },
+  games: {
+    path: { es: "/es/juegos", en: "/en/games" },
+    title: { es: "Juegos y diseño interactivo", en: "Games and interactive design" },
+    description: { es: "Explora los juegos de Juan David Suárez, sus interfaces, mundos y decisiones de diseño.", en: "Explore Juan David Suárez’s games and the design behind their interfaces and worlds." },
   },
   about: {
     path: { es: "/es/nosotros", en: "/en/about" },

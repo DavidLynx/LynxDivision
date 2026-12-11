@@ -18,7 +18,7 @@ export type ShowcaseItem = {
   url: string | null;
 };
 
-export function Showcase({ locale, title, intro, items, layout, id, children }: {
+export function Showcase({ locale, title, intro, items, layout, id, children, searchable = false }: {
   locale: Locale;
   title: string;
   intro: string;
@@ -26,6 +26,7 @@ export function Showcase({ locale, title, intro, items, layout, id, children }: 
   layout: "wide" | "tools" | "tools-compact" | "games";
   id: string;
   children?: ReactNode;
+  searchable?: boolean;
 }) {
   const es = locale === "es";
   const rail = useRef<HTMLUListElement>(null);
@@ -33,6 +34,10 @@ export function Showcase({ locale, title, intro, items, layout, id, children }: 
   const opener = useRef<HTMLAnchorElement>(null);
   const dialogTitle = useId();
   const [selected, setSelected] = useState<ShowcaseItem | null>(null);
+  const [query, setQuery] = useState("");
+  const normalise = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const needle = normalise(query.trim());
+  const visible = needle ? items.filter((item) => normalise(`${item.title} ${item.label} ${item.description}`).includes(needle)) : items;
   const from = layout === "wide" ? "web" : layout === "games" ? "games" : "product";
   const hasControls = layout === "wide" || layout === "games";
 
@@ -60,12 +65,19 @@ export function Showcase({ locale, title, intro, items, layout, id, children }: 
         </div>
       </div>
       {children}
+      {searchable ? (
+        <div className="studio-collection-search">
+          <label htmlFor={`${id}-search`}>{es ? "Buscar en esta galería" : "Search this gallery"}</label>
+          <input id={`${id}-search`} type="search" value={query} onChange={(event) => { setQuery(event.target.value); rail.current?.scrollTo({ left: 0, behavior: "instant" }); }} placeholder={es ? "Nombre o tipo de proyecto" : "Project name or type"} />
+          <span role="status">{es ? `${visible.length} de ${items.length}` : `${visible.length} of ${items.length}`}</span>
+        </div>
+      ) : null}
       {hasControls ? <div className="studio-rail-controls studio-rail-navigation">
           <button type="button" aria-controls={`${id}-rail`} aria-label={es ? `Anterior en ${title}` : `Previous in ${title}`} onClick={() => scroll(-1)}>←</button>
           <button type="button" aria-controls={`${id}-rail`} aria-label={es ? `Siguiente en ${title}` : `Next in ${title}`} onClick={() => scroll(1)}>→</button>
       </div> : null}
       <ul className="studio-rail" ref={rail} id={`${id}-rail`}>
-        {items.map((item) => (
+        {visible.map((item) => (
           <li key={item.slug} className={`studio-item studio-item-${item.slug}`}>
             <Link className="studio-project" href={projectPath(locale, item.slug)} onClick={(event) => open(event, item)} prefetch={false} aria-haspopup="dialog">
               <div className="studio-project-image">
@@ -83,6 +95,7 @@ export function Showcase({ locale, title, intro, items, layout, id, children }: 
           </li>
         ))}
       </ul>
+      {visible.length === 0 ? <p className="studio-empty">{es ? "Prueba con otro nombre o tipo de proyecto." : "Try another project name or type."}</p> : null}
       <dialog className="studio-project-dialog" ref={dialog} aria-labelledby={selected ? dialogTitle : undefined}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
         onClose={() => { setSelected(null); opener.current?.focus({ preventScroll: true }); }}>

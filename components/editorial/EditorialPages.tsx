@@ -1,16 +1,14 @@
 import Link from "next/link";
 import type { Locale } from "@/data/locales";
 import { author, featuredProjects, getPortfolioProject, portfolioCategory, portfolioProjects } from "@/data/portfolio";
-import { logoSystems } from "@/data/logos";
 import type { Project } from "@/data/projects";
-import { projectPath, workPath } from "@/lib/routes";
+import { gamesPath, projectPath, workPath } from "@/lib/routes";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { PortfolioShell } from "./PortfolioShell";
 import { Showcase, type ShowcaseItem } from "./Showcase";
 import { StudioHero } from "./StudioHero";
 import { StudioFunnel } from "./StudioFunnel";
-import { IdentityPreview } from "./IdentityPreview";
-import { GamesStory, ToolsStory } from "./StudioStories";
+import { ProjectSpotlight } from "./ProjectSpotlight";
 
 function showcaseItem(project: Project, locale: Locale): ShowcaseItem {
   return {
@@ -28,36 +26,27 @@ function WebCollections({ locale, isHome = false }: { locale: Locale; isHome?: b
     : portfolioProjects.filter((item) => portfolioCategory(item) === "product" && item.slug !== "neon-dice").sort((a, b) => Number(a.slug === "life-xp") - Number(b.slug === "life-xp"));
   return (
     <div className="ed-width studio-collections" id="index">
-      <Showcase locale={locale} id="websites" layout="wide" title={es ? "Sitios y tiendas" : "Websites and stores"}
+      <Showcase locale={locale} id="websites" layout="wide" searchable={!isHome} title={es ? "Sitios y tiendas" : "Websites and stores"}
         intro={es ? "Casos para explicar servicios, generar confianza o abrir un nuevo canal de venta." : "Projects that explain services, build trust or open a new sales channel."} items={websites.map((item) => showcaseItem(item, locale))} />
-      {isHome ? <ToolsStory locale={locale} /> : null}
-      <Showcase locale={locale} id="products" layout={isHome ? "tools-compact" : "tools"} title={es ? "Herramientas digitales" : "Digital tools"}
+      <Showcase locale={locale} id="products" layout={isHome ? "tools-compact" : "tools"} searchable={!isHome} title={es ? "Herramientas digitales" : "Digital tools"}
         intro={es ? "Ejemplos de cómo una herramienta puede ordenar un proceso, medir qué está fallando o ahorrar trabajo manual." : "Examples of tools that organise a workflow, identify what needs fixing or reduce manual work."} items={tools.map((item) => showcaseItem(item, locale))} />
     </div>
   );
 }
 
-function GamesCollection({ locale }: { locale: Locale }) {
-  const es = locale === "es";
-  const games = portfolioProjects.filter((item) => portfolioCategory(item) === "games").map((item) => showcaseItem(item, locale));
-  return (
-    <div className="studio-game-chapter">
-      <div className="ed-width studio-funnel-section">
-        <Showcase locale={locale} id="games" layout="games" title={es ? "Juegos que desarrollo" : "Games I’m building"}
-          intro={es ? "Proyectos de narrativa, simulación y estrategia. Selecciona un juego para ver su premisa y abrir la demo cuando esté disponible." : "Narrative, simulation and strategy projects. Select a game to read its premise and open the demo when available."}
-          items={games}>
-          <GamesStory locale={locale} />
-        </Showcase>
-      </div>
-    </div>
-  );
-}
+const exampleCopy = [
+  { slug: "nido-canino", heading: { es: "De explicar un servicio a recibir una consulta", en: "From explaining a service to receiving an enquiry" }, decision: { es: "En Nido Canino, el logo, la paleta y las ilustraciones dan continuidad a la marca. La página organiza planes y servicios para que una persona pueda comparar opciones y sepa cómo pedir una cotización.", en: "Nido Canino’s logo, palette and illustrations carry the brand into the website. The page organises plans and services so visitors can compare options and know how to request a quote." } },
+  { slug: "tasarasas", heading: { es: "Una tienda que permite conocer el origen", en: "A store that lets customers discover the source" }, decision: { es: "Tasara reúne café, cacao, chocolate de almendras y otros productos agrocolombianos. La experiencia conecta el catálogo con historias de origen como la de Café Leonor, dentro de la misma tienda.", en: "Tasara brings together coffee, cacao, almond chocolate and other Colombian agricultural products. The store connects its catalogue with origin stories such as Café Leonor’s." } },
+  { slug: "business-os", heading: { es: "Del formulario al seguimiento comercial", en: "From form submission to sales follow-up" }, decision: { es: "Una consulta o un pedido desde la web puede pasar al mismo sistema que usa tu equipo. Lynx Business OS puede funcionar por separado o integrarse con formularios, agenda, CRM y accesos por rol para clientes y empleados.", en: "Website enquiries and orders can flow into the system your team already uses. Lynx Business OS can run on its own or connect to your site with forms, scheduling, a CRM and role-based access for customers and staff." } },
+  { slug: "yeff-style", heading: { es: "Del lenguaje visual a la cita", en: "From visual identity to booking" }, decision: { es: "La propuesta en revisión lleva la identidad del estudio a su tipografía, fotografía y ritmo de página. Desde allí, la persona puede conocer los servicios y solicitar una valoración.", en: "The proposal under review brings the studio’s identity into its typography, photography and layout. Visitors can explore the services and request a consultation." } },
+];
 
-const identitySamples = ["lynx-division", "nido-canino", "tasarasas", "cafe-leonor"].flatMap((slug) => {
-  const entry = logoSystems.find((logo) => logo.slug === slug);
-  const image = entry?.wordmarkSrc ?? entry?.logoSrc ?? entry?.markSrc;
-  return entry && image ? [{ slug, name: slug === "cafe-leonor" ? "Café Leonor" : entry.name, image, inverted: slug === "lynx-division" }] : [];
-});
+function examples(locale: Locale) {
+  return exampleCopy.flatMap(({ slug, heading, decision }) => {
+    const project = getPortfolioProject(slug);
+    return project ? [{ ...showcaseItem(project, locale), heading: heading[locale], decision: decision[locale] }] : [];
+  });
+}
 
 export function EditorialHome({ locale }: { locale: Locale }) {
   const lead = ["business-os", "nido-canino", "tasarasas", "yeff-style"].flatMap((slug) => {
@@ -77,9 +66,7 @@ export function EditorialHome({ locale }: { locale: Locale }) {
     <PortfolioShell current="home" locale={locale} pathname={`/${locale}`}>
       <StudioHero locale={locale} items={lead} />
       <WebCollections locale={locale} isHome />
-      <StudioFunnel locale={locale} />
-      <IdentityPreview locale={locale} samples={identitySamples} />
-      <GamesCollection locale={locale} />
+      <StudioFunnel locale={locale}><ProjectSpotlight locale={locale} items={examples(locale)} /></StudioFunnel>
     </PortfolioShell>
   );
 }
@@ -91,16 +78,16 @@ export function EditorialWork({ locale }: { locale: Locale }) {
       <div className="ed-width">
         <section className="ed-intro ed-work-intro" aria-labelledby="work-title">
           <h1 id="work-title">{es ? "Proyectos" : "Projects"}<em>.</em></h1>
-          <div className="ed-intro-aside"><p>{es ? "Sitios, productos digitales y juegos. Explora las decisiones y el trabajo detrás de cada pieza." : "Websites, digital products and games. Explore the decisions and work behind each piece."}</p></div>
+          <div className="ed-intro-aside"><p>{es ? "Explora sitios, tiendas y herramientas. Cada caso explica qué necesitaba resolver y cómo se diseñó la experiencia." : "Explore websites, stores and tools. Each case explains what needed solving and how the experience was designed."}</p></div>
         </section>
         <nav className="studio-jumps" aria-label={es ? "Explorar por disciplina" : "Browse by discipline"}>
           <a href="#websites">{es ? "Sitios y tiendas" : "Websites and stores"}</a>
           <a href="#products">{es ? "Productos digitales" : "Digital products"}</a>
-          <a href="#games">{es ? "Juegos" : "Games"}</a>
+          <Link href={gamesPath(locale)}>{es ? "Juegos" : "Games"}</Link>
         </nav>
       </div>
+      <ProjectSpotlight locale={locale} items={examples(locale)} explorer />
       <WebCollections locale={locale} />
-      <GamesCollection locale={locale} />
       <div className="ed-width studio-section-actions"><Link className="ed-button ed-primary" href={es ? "/es/contacto" : "/en/contact"}>{es ? "Hablemos de tu proyecto" : "Talk about your project"}</Link></div>
     </PortfolioShell>
   );
@@ -126,7 +113,7 @@ export function EditorialProfile({ locale }: { locale: Locale }) {
             <p>{es ? "También tengo experiencia desarrollando y optimizando herramientas de trabajo como Timekeeper y sistemas para centros de contacto, con registro de usuarios y gestión de datos." : "I also have experience developing and improving workplace tools such as Timekeeper and contact centre systems, including user records and data management."}</p>
           </section>
           <section><h2>{es ? "Diseño interactivo" : "Interactive design"}</h2><p>{es ? "Me especializo en concept art y UI/UX para videojuegos. Trabajo con Unity, Unreal, Blender, WebGL, edición gráfica y sonora, y bases de datos para experiencias online." : "I specialise in concept art and UI/UX for games. My work involves Unity, Unreal, Blender, WebGL, graphics and sound editing, and databases for online experiences."}</p>
-            <ul><li><Link href={`/${locale}#games`}>{es ? "Explorar mis juegos" : "Explore my games"}</Link></li><li><Link href={`/${locale}#logos`}>{es ? "Ver mis trabajos de identidad" : "See my identity work"}</Link></li></ul>
+            <ul><li><Link href={gamesPath(locale)}>{es ? "Explorar mis juegos" : "Explore my games"}</Link></li><li><Link href={`/${locale}#logos`}>{es ? "Ver identidad aplicada a la web" : "See identity applied to the web"}</Link></li></ul>
           </section>
           <section><h2>{es ? "Proyectos seleccionados" : "Selected projects"}</h2><ul>{featuredProjects.slice(0, 5).map((item) => <li key={item.slug}><Link href={projectPath(locale, item.slug)}>{item.title} ↗</Link></li>)}</ul></section>
           <section><h2>{es ? "Contacto profesional" : "Professional contact"}</h2><p>Colombia · Español / English</p><Link className="ed-button" href={es ? "/es/contacto" : "/en/contact"}>{es ? "Escríbeme" : "Get in touch"} <span aria-hidden="true">↗</span></Link></section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Locale } from "@/data/locales";
 import { pricingNotice, serviceCategories, services } from "@/data/services";
 import { author } from "@/data/portfolio";
@@ -6,7 +7,7 @@ import { processSteps } from "@/data/site";
 
 const startingPlans = ["lynx-launch", "custom-landing-page", "business-website", "shopify-starter", "maintenance-support"];
 
-export function StudioFunnel({ locale }: { locale: Locale }) {
+export function StudioFunnel({ locale, children }: { locale: Locale; children: ReactNode }) {
   const es = locale === "es";
   const contact = es ? "/es/contacto" : "/en/contact";
   const servicePath = es ? "/es/servicios" : "/en/services";
@@ -15,11 +16,15 @@ export function StudioFunnel({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="studio-paper" id="services" aria-labelledby="studio-services-title">
-        <div className="ed-width studio-funnel-section">
+      <section className="studio-service-band" id="services" aria-labelledby="studio-services-title">
+        <div className="ed-width studio-service-inner">
           <header className="studio-funnel-heading">
-            <h2 id="studio-services-title">{es ? "¿Qué necesita resolver tu negocio?" : "What does your business need to solve?"}</h2>
-            <p>{es ? "Elige por dónde empezar. Cada servicio tiene un alcance distinto y puede crecer según tu operación." : "Choose a starting point. Each service has a different scope and can expand with your operations."}</p>
+            <h2 id="studio-services-title">{es ? "Cómo te puedo ayudar" : "How I can help"}</h2>
+            <p>{es ? "Un sitio para explicar tus servicios, una tienda para vender o un sistema para conectar la operación." : "A website to explain your services, a store to sell, or a system to connect your operations."}</p>
+            <div className="ed-actions studio-section-actions">
+              <Link className="ed-button" href={servicePath}>{es ? "Ver servicios y alcances" : "See services and scope"}</Link>
+              <a className="ed-button" href="#logos">{es ? "Ver ejemplos" : "See examples"} ↓</a>
+            </div>
           </header>
           <div className="studio-offers">
             {serviceCategories.map((service) => (
@@ -35,25 +40,9 @@ export function StudioFunnel({ locale }: { locale: Locale }) {
               </details>
             ))}
           </div>
-          <div className="ed-actions studio-section-actions">
-            <Link className="ed-button" href={servicePath}>{es ? "Ver servicios y alcances" : "See services and scope"}</Link>
-            <a className="ed-button" href="#pricing">{es ? "Comparar precios" : "Compare pricing"} ↓</a>
-          </div>
         </div>
       </section>
-      <section className="ed-width studio-funnel-section" id="pricing" aria-labelledby="studio-prices-title">
-        <header className="studio-funnel-heading">
-          <h2 id="studio-prices-title">{es ? "Un punto de partida para invertir." : "A starting point for your investment."}</h2>
-          <p>{pricingNotice[locale]}</p>
-        </header>
-        <dl className="studio-prices">
-          {plans.map((plan) => <div key={plan.slug}><dt>{plan.title[locale]}</dt><dd>{plan.pricing.cop}<span>{plan.pricing.usd}</span></dd></div>)}
-        </dl>
-        <div className="ed-actions studio-section-actions">
-          <Link className="ed-button ed-primary" href={pricePath}>{es ? "Ver todos los planes" : "See all plans"}</Link>
-          <Link className="ed-button" href={contact}>{es ? "Solicitar una propuesta" : "Request a proposal"}</Link>
-        </div>
-      </section>
+      {children}
       <section className="studio-process" id="process" aria-labelledby="studio-process-title">
         <div className="ed-width studio-funnel-section">
           <header className="studio-funnel-heading">
@@ -64,6 +53,21 @@ export function StudioFunnel({ locale }: { locale: Locale }) {
             <span className="studio-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div><h3>{step.label[locale]}</h3><p>{step.description[locale]}</p></div>
           </li>)}</ol>
+        </div>
+      </section>
+      <section className="ed-width studio-funnel-section studio-pricing-close" id="pricing" aria-labelledby="studio-prices-title">
+        <header className="studio-funnel-heading">
+          <h2 id="studio-prices-title">{es ? "Un punto de partida para invertir." : "A starting point for your investment."}</h2>
+          <p>{pricingNotice[locale]}</p>
+        </header>
+        <div>
+          <dl className="studio-prices">
+            {plans.map((plan) => <div key={plan.slug}><dt>{plan.title[locale]}</dt><dd>{plan.pricing.cop}<span>{plan.pricing.usd}</span></dd></div>)}
+          </dl>
+          <div className="ed-actions studio-section-actions">
+            <Link className="ed-button ed-primary" href={pricePath}>{es ? "Ver todos los planes" : "See all plans"}</Link>
+            <Link className="ed-button" href={contact}>{es ? "Solicitar una propuesta" : "Request a proposal"}</Link>
+          </div>
         </div>
       </section>
       <section className="ed-width studio-signoff" aria-labelledby="studio-about-title">
