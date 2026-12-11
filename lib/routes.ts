@@ -11,6 +11,8 @@ const routePairs = [
 ] as const;
 
 export function getLocalizedRoute(pathname: string, targetLocale: Locale) {
+  const caseMatch = /^\/(?:es\/proyectos|en\/work)\/([a-z0-9-]+)\/?$/.exec(pathname);
+  if (caseMatch) return projectPath(targetLocale, caseMatch[1]);
   const pair = routePairs.find(([es, en]) => pathname === es || pathname === en);
 
   if (!pair) {
@@ -21,3 +23,11 @@ export function getLocalizedRoute(pathname: string, targetLocale: Locale) {
 }
 
 export const publicRoutes = routePairs;
+
+export function workPath(locale: Locale) {
+  return locale === "es" ? "/es/proyectos" : "/en/work";
+}
+
+export function projectPath(locale: Locale, slug: string) {
+  return `${workPath(locale)}/${slug}`;
+}

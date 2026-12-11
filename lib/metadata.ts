@@ -7,8 +7,8 @@ export type MetadataPage = "home" | "services" | "pricing" | "work" | "about" | 
 const pages = {
   home: {
     path: { es: "/es", en: "/en" },
-    title: { es: "Lynx Division | Diseño web, ecommerce y aplicaciones", en: "Lynx Division | Websites, ecommerce and web applications" },
-    description: { es: "Estudio web y de software para websites, ecommerce, aplicaciones web y productos digitales en Colombia y mercados internacionales.", en: "Web and software studio building websites, ecommerce, web applications and digital products for Colombian and international businesses." },
+    title: { es: "Juan David Suárez — Diseño y desarrollo web | Lynx Division", en: "Juan David Suárez — Web Design & Development | Lynx Division" },
+    description: { es: "Portafolio de Juan David Suárez. Diseño y desarrollo de sitios web, productos digitales y juegos para navegador con enfoque en producto y marketing.", en: "Juan David Suárez’s portfolio of websites, digital products and browser games, with a focus on product and marketing." },
   },
   services: {
     path: { es: "/es/servicios", en: "/en/services" },
@@ -27,8 +27,8 @@ const pages = {
   },
   about: {
     path: { es: "/es/nosotros", en: "/en/about" },
-    title: { es: "Nosotros y proceso de trabajo", en: "About the studio and our process" },
-    description: { es: "Conozca el enfoque de Lynx Division para definir, diseñar, desarrollar, probar y lanzar productos digitales.", en: "Learn how Lynx Division defines, designs, builds, tests and launches digital products." },
+    title: { es: "Juan David Suárez — Perfil y CV", en: "Juan David Suárez — Profile and CV" },
+    description: { es: "Perfil de Juan David Suárez, desarrollador web con más de tres años de experiencia en Lynx Division.", en: "Profile of Juan David Suárez, a web developer with more than three years of experience and the portfolio behind Lynx Division." },
   },
   identity: {
     path: { es: "/es/identidad", en: "/en/identity" },

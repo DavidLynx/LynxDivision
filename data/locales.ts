@@ -12,6 +12,7 @@ export const localeNames: Localized = {
 };
 
 export const statusLabels = {
+  "in-review": { es: "Propuesta en revisión", en: "Proposal under review" },
   live: {
     es: "En vivo",
     en: "Live",

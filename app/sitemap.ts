@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/site";
-import { publicRoutes } from "@/lib/routes";
+import { portfolioProjects } from "@/data/portfolio";
+import { projectPath, publicRoutes } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicRoutes.flatMap(([esPath, enPath], index) => {
+  const paths = [...publicRoutes, ...portfolioProjects.map(({ slug }) => [projectPath("es", slug), projectPath("en", slug)] as const)];
+  return paths.flatMap(([esPath, enPath], index) => {
     const alternates = {
       "es-CO": `${siteUrl}${esPath}`,
       "en-US": `${siteUrl}${enPath}`,
