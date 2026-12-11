@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useRef, useState, type MouseEvent } from "react";
+import { useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { statusLabels, type Locale } from "@/data/locales";
 import { projectPath } from "@/lib/routes";
 
@@ -18,13 +18,14 @@ export type ShowcaseItem = {
   url: string | null;
 };
 
-export function Showcase({ locale, title, intro, items, layout, id }: {
+export function Showcase({ locale, title, intro, items, layout, id, children }: {
   locale: Locale;
   title: string;
   intro: string;
   items: ShowcaseItem[];
-  layout: "wide" | "tools" | "games";
+  layout: "wide" | "tools" | "tools-compact" | "games";
   id: string;
+  children?: ReactNode;
 }) {
   const es = locale === "es";
   const rail = useRef<HTMLUListElement>(null);
@@ -32,7 +33,8 @@ export function Showcase({ locale, title, intro, items, layout, id }: {
   const opener = useRef<HTMLAnchorElement>(null);
   const dialogTitle = useId();
   const [selected, setSelected] = useState<ShowcaseItem | null>(null);
-  const from = layout === "wide" ? "web" : layout === "tools" ? "product" : "games";
+  const from = layout === "wide" ? "web" : layout === "games" ? "games" : "product";
+  const hasControls = layout === "wide" || layout === "games";
 
   function open(event: MouseEvent<HTMLAnchorElement>, item: ShowcaseItem) {
     if (!dialog.current || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -56,11 +58,12 @@ export function Showcase({ locale, title, intro, items, layout, id }: {
           <h2 id={`${id}-title`}>{title}</h2>
           <p>{intro}</p>
         </div>
-        {layout !== "tools" ? <div className="studio-rail-controls">
+      </div>
+      {children}
+      {hasControls ? <div className="studio-rail-controls studio-rail-navigation">
           <button type="button" aria-controls={`${id}-rail`} aria-label={es ? `Anterior en ${title}` : `Previous in ${title}`} onClick={() => scroll(-1)}>←</button>
           <button type="button" aria-controls={`${id}-rail`} aria-label={es ? `Siguiente en ${title}` : `Next in ${title}`} onClick={() => scroll(1)}>→</button>
-        </div> : null}
-      </div>
+      </div> : null}
       <ul className="studio-rail" ref={rail} id={`${id}-rail`}>
         {items.map((item) => (
           <li key={item.slug} className={`studio-item studio-item-${item.slug}`}>
