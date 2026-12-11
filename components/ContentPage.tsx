@@ -1,5 +1,5 @@
 import type { Locale } from "@/data/locales";
-import { StudioShell } from "@/components/StudioShell";
+import { PortfolioShell } from "@/components/editorial/PortfolioShell";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { PricingSection } from "@/components/sections/PricingSection";
@@ -36,11 +36,13 @@ export function ContentPage({ kind, locale }: { kind: ContentPageKind; locale: L
   const copy = pageCopy[kind];
 
   return (
-    <StudioShell locale={locale}>
-      <PageIntro description={copy.description[locale]} eyebrow={copy.eyebrow[locale]} locale={locale} title={copy.title[locale]} />
-      {kind === "services" ? <><ServicesSection locale={locale} /><ProcessSection locale={locale} /><TechnologySection locale={locale} /></> : null}
-      {kind === "pricing" ? <PricingSection locale={locale} /> : null}
-      {kind === "identity" ? <><IdentitySection locale={locale} /><LogoSystemsSection locale={locale} /></> : null}
-    </StudioShell>
+    <PortfolioShell current={kind} locale={locale} pathname={kind === "services" ? (locale === "es" ? "/es/servicios" : "/en/services") : kind === "pricing" ? (locale === "es" ? "/es/precios" : "/en/pricing") : (locale === "es" ? "/es/identidad" : "/en/identity")}>
+      <div className="studio-commercial">
+        <PageIntro description={copy.description[locale]} eyebrow={copy.eyebrow[locale]} locale={locale} title={copy.title[locale]} />
+        {kind === "services" ? <><ServicesSection locale={locale} /><ProcessSection locale={locale} /><TechnologySection locale={locale} /></> : null}
+        {kind === "pricing" ? <PricingSection locale={locale} /> : null}
+        {kind === "identity" ? <><IdentitySection locale={locale} /><LogoSystemsSection locale={locale} /></> : null}
+      </div>
+    </PortfolioShell>
   );
 }

@@ -1,53 +1,62 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import type { Locale } from "@/data/locales";
-import { author, featuredProjects, portfolioCategory, portfolioFilters, portfolioProjects } from "@/data/portfolio";
+import { author, featuredProjects, getPortfolioProject, portfolioCategory, portfolioProjects, type PortfolioFilter } from "@/data/portfolio";
+import type { Project } from "@/data/projects";
 import { projectPath, workPath } from "@/lib/routes";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { PortfolioIndex } from "./PortfolioIndex";
 import { PortfolioShell } from "./PortfolioShell";
-import { PortfolioTile } from "./PortfolioTile";
+import { Showcase, type ShowcaseItem } from "./Showcase";
+import { StudioHero } from "./StudioHero";
+import { StudioFunnel } from "./StudioFunnel";
+
+function showcaseItem(project: Project, locale: Locale): ShowcaseItem {
+  return {
+    slug: project.slug, title: project.title, status: project.status, label: project.category[locale][0],
+    description: project.description[locale], impact: project.impact[locale], image: project.coverImage,
+    alt: project.imageAlt?.[locale] ?? project.title, url: project.liveUrl,
+  };
+}
+
+function StudioCollections({ locale }: { locale: Locale }) {
+  const es = locale === "es";
+  const items = (category: PortfolioFilter) => portfolioProjects.filter((item) => portfolioCategory(item) === category).map((item) => showcaseItem(item, locale));
+  return (
+    <div className="ed-width studio-collections" id="index">
+      <Showcase locale={locale} id="websites" layout="wide" title={es ? "Sitios y tiendas" : "Websites and stores"}
+        intro={es ? "Casos para explicar servicios, generar confianza o abrir un nuevo canal de venta." : "Projects that explain services, build trust or open a new sales channel."} items={items("web")} />
+      <Showcase locale={locale} id="products" layout="tools" title={es ? "Herramientas y productos digitales" : "Tools and digital products"}
+        intro={es ? "Software para organizar el trabajo, probar una idea o simplificar una tarea diaria." : "Software to organise work, test an idea or simplify a daily task."} items={items("product")} />
+      <Showcase locale={locale} id="games" layout="games" title={es ? "Juegos que desarrollo" : "Games I’m building"}
+        intro={es ? "Juego con la narrativa, la simulación y los sistemas de interfaz. Selecciona un juego para ver de qué trata y abrir su demo." : "I work with narrative, simulation and interface systems. Select a game to read about it and open its demo."} items={items("games")} />
+    </div>
+  );
+}
 
 export function EditorialHome({ locale }: { locale: Locale }) {
-  const es = locale === "es";
+  const lead = ["business-os", "nido-canino", "tasarasas", "yeff-style"].flatMap((slug) => {
+    const item = getPortfolioProject(slug);
+    if (!item) return [];
+    const scene = showcaseItem(item, locale);
+    if (slug === "business-os") {
+      return [{
+        ...scene,
+        image: "/assets/projects/lynx-bussiness-os.png",
+        alt: locale === "es" ? "Panel de Lynx Business OS con agenda, clientes, ventas e inventario." : "Lynx Business OS dashboard with scheduling, clients, sales and inventory.",
+      }];
+    }
+    return [scene];
+  });
   return (
     <PortfolioShell current="home" locale={locale} pathname={`/${locale}`}>
-      <div className="ed-width">
-        <section className="ed-intro ed-home-intro" aria-labelledby="home-title">
-          <div>
-            <p className="ed-kicker">{es ? "PORTAFOLIO PERSONAL" : "PERSONAL PORTFOLIO"} <span> / </span> {author}</p>
-            <h1 id="home-title">{es ? <>Diseño y desarrollo <em>web.</em></> : <>Web design <em>& development.</em></>}</h1>
-          </div>
-          <div className="ed-intro-aside">
-            <p>{es ? "Soy Juan David. Diseño y construyo sitios, productos digitales y juegos para navegador. Mi enfoque combina experiencia de usuario, producto y marketing." : "I’m Juan David. I design and build websites, digital products and browser games, with a focus on user experience, product and marketing."}</p>
-            <div className="ed-actions">
-              <Link className="ed-button ed-primary" href={workPath(locale)}>{es ? "Explorar proyectos" : "Explore projects"} <span aria-hidden="true">↗</span></Link>
-              <Link className="ed-button" href={es ? "/es/nosotros" : "/en/about"}>{es ? "Ver CV" : "View CV"}</Link>
-            </div>
-          </div>
-        </section>
-        <section aria-labelledby="selected-title">
-          <div className="ed-section-heading"><h2 id="selected-title">{es ? "Trabajo seleccionado" : "Selected work"}</h2><Link href={`${workPath(locale)}#index`}>{es ? "Ver índice" : "View index"} <span aria-hidden="true">↘</span></Link></div>
-          <div className="ed-front-grid">
-            {featuredProjects.slice(0, 2).map((project, index) => <PortfolioTile key={project.slug} project={project} locale={locale} lead={index === 0} />)}
-          </div>
-          <div className="ed-secondary-grid">
-            {featuredProjects.slice(2).map((project) => <PortfolioTile key={project.slug} project={project} locale={locale} />)}
-          </div>
-        </section>
-        <div className="ed-endline"><Link className="ed-button" href={workPath(locale)}>{es ? "Todos los proyectos" : "All projects"} <span aria-hidden="true">↗</span></Link></div>
-      </div>
+      <StudioHero locale={locale} items={lead} />
+      <StudioCollections locale={locale} />
+      <StudioFunnel locale={locale} />
     </PortfolioShell>
   );
 }
 
-const indexEntries = portfolioProjects.map((project) => ({
-  slug: project.slug, title: project.title, category: portfolioCategory(project), label: project.category, status: project.status,
-}));
-
 export function EditorialWork({ locale }: { locale: Locale }) {
   const es = locale === "es";
-  const results = indexEntries.map(({ label, ...entry }) => ({ ...entry, label: label[locale][0] }));
   return (
     <PortfolioShell current="work" locale={locale} pathname={workPath(locale)}>
       <div className="ed-width">
@@ -55,16 +64,14 @@ export function EditorialWork({ locale }: { locale: Locale }) {
           <h1 id="work-title">{es ? "Proyectos" : "Projects"}<em>.</em></h1>
           <div className="ed-intro-aside"><p>{es ? "Sitios, productos digitales y juegos. Explora las decisiones y el trabajo detrás de cada pieza." : "Websites, digital products and games. Explore the decisions and work behind each piece."}</p></div>
         </section>
-        <nav className="ed-filters ed-quick-filters" aria-label={es ? "Explorar por disciplina" : "Browse by discipline"}>
-          {Object.entries(portfolioFilters).map(([key, label]) => <Link key={key} href={`${workPath(locale)}${key === "all" ? "" : `?type=${key}`}#index`}>{label[locale]} <span aria-hidden="true">↘</span></Link>)}
+        <nav className="studio-jumps" aria-label={es ? "Explorar por disciplina" : "Browse by discipline"}>
+          <a href="#websites">{es ? "Sitios y tiendas" : "Websites and stores"}</a>
+          <a href="#products">{es ? "Productos digitales" : "Digital products"}</a>
+          <a href="#games">{es ? "Juegos" : "Games"}</a>
         </nav>
-        <div className="ed-front-grid">
-          {featuredProjects.slice(0, 2).map((project, index) => <PortfolioTile key={project.slug} project={project} locale={locale} lead={index === 0} />)}
-        </div>
-        <Suspense fallback={<section id="index" className="ed-index"><div className="ed-section-heading"><h2>{es ? "Índice de proyectos" : "Project index"}</h2></div><ul className="ed-index-list">{results.map((item) => <li key={item.slug}><Link href={projectPath(locale, item.slug)}><strong>{item.title}</strong><span>{item.label}</span></Link></li>)}</ul></section>}>
-          <PortfolioIndex locale={locale} filters={portfolioFilters} results={results} />
-        </Suspense>
       </div>
+      <StudioCollections locale={locale} />
+      <div className="ed-width studio-section-actions"><Link className="ed-button ed-primary" href={es ? "/es/contacto" : "/en/contact"}>{es ? "Hablemos de tu proyecto" : "Talk about your project"}</Link></div>
     </PortfolioShell>
   );
 }

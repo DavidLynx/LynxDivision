@@ -16,13 +16,13 @@ export function EditorialCase({ locale, project }: { locale: Locale; project: Pr
   const related = portfolioProjects.filter((item) => item.slug !== project.slug && portfolioCategory(item) === portfolioCategory(project)).slice(0, 2);
   const images = [...new Set([project.coverImage, ...project.galleryImages, project.mobileImage].filter((src): src is string => Boolean(src)))].map((src, index) => ({
     src,
-    alt: index === 0 && project.imageAlt ? project.imageAlt[locale] : es ? `Captura ${index + 1} de ${project.title}` : `${project.title} screenshot ${index + 1}`,
+    alt: index === 0 && project.imageAlt ? project.imageAlt[locale] : es ? `Imagen ${index + 1} de ${project.title}` : `${project.title} image ${index + 1}`,
   }));
 
   return (
     <PortfolioShell current="case" locale={locale} pathname={projectPath(locale, project.slug)}>
-      <article className="ed-width ed-case">
-        <Suspense fallback={<Link className="ed-back" href={`${workPath(locale)}#index`}>← {es ? "Volver al índice" : "Back to the index"}</Link>}>
+      <article className={`ed-width ed-case ed-case-${project.slug}`}>
+        <Suspense fallback={<Link className="ed-back" href={`${workPath(locale)}#index`}>← {es ? "Volver a proyectos" : "Back to projects"}</Link>}>
           <CaseBackLink locale={locale} />
         </Suspense>
         <header className="ed-intro ed-case-intro">
@@ -43,7 +43,9 @@ export function EditorialCase({ locale, project }: { locale: Locale; project: Pr
           {caseStudy ? <section><h2>{es ? "Resultado" : "Outcome"}</h2><p>{caseStudy.result[locale]}</p></section> : null}
           {game && project.liveUrl ? <section><h2>{es ? "Cómo abrirlo" : "How to open it"}</h2><p>{es ? "Abre el juego en una pestaña aparte. Si usa WebGL, prueba un navegador de escritorio con aceleración gráfica. Consulta los controles en la pantalla del juego." : "Open the game in a separate tab. If it uses WebGL, try a desktop browser with graphics acceleration. See the game screen for controls."}</p>{project.slug === "factory-protocol" ? <p><a href="https://d3db3oii6pb4ri.cloudfront.net/factory-pro/plan.html" target="_blank" rel="noreferrer">{es ? "Plan de trabajo de Factory Protocol" : "Factory Protocol development plan"} ↗</a></p> : null}</section> : null}
         </div>
-        <section className="ed-related"><h2>{es ? "Explorar otros proyectos" : "Explore other projects"}</h2>{related.map((item) => <Link key={item.slug} href={projectPath(locale, item.slug)}>{item.title} <span aria-hidden="true">→</span></Link>)}</section>
+        <section className="ed-related"><h2>{es ? "Explorar otros proyectos" : "Explore other projects"}</h2>{related.map((item) => <Link key={item.slug} href={projectPath(locale, item.slug)}>{item.title} <span aria-hidden="true">→</span></Link>)}
+          {!game ? <Link className="ed-button ed-primary" href={es ? "/es/contacto" : "/en/contact"}>{es ? "Hablemos de tu proyecto" : "Talk about your project"}</Link> : null}
+        </section>
       </article>
     </PortfolioShell>
   );

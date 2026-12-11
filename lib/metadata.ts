@@ -7,8 +7,8 @@ export type MetadataPage = "home" | "services" | "pricing" | "work" | "about" | 
 const pages = {
   home: {
     path: { es: "/es", en: "/en" },
-    title: { es: "Juan David Suárez — Diseño y desarrollo web | Lynx Division", en: "Juan David Suárez — Web Design & Development | Lynx Division" },
-    description: { es: "Portafolio de Juan David Suárez. Diseño y desarrollo de sitios web, productos digitales y juegos para navegador con enfoque en producto y marketing.", en: "Juan David Suárez’s portfolio of websites, digital products and browser games, with a focus on product and marketing." },
+    title: { es: "Lynx Division | Diseño web, tiendas y software para negocios", en: "Lynx Division | Web Design, Ecommerce & Business Software" },
+    description: { es: "Estudio de Juan David Suárez. Diseñamos sitios web, tiendas y sistemas para negocios. Explora los proyectos, compara servicios y solicita una propuesta.", en: "Juan David Suárez’s studio builds websites, ecommerce and business systems. Explore the projects, compare services and request a proposal." },
   },
   services: {
     path: { es: "/es/servicios", en: "/en/services" },

@@ -27,9 +27,9 @@ const newCases: Array<Pick<Project, "slug" | "title" | "description" | "story" |
     slug: "skyway-rush", title: "Skyway Rush", type: "gaming", status: "prototype",
     description: bilingual("Un juego de desplazamiento con hoverboard por circuitos elevados.", "A hoverboard game set on elevated tracks."),
     story: bilingual("El circuito pone el foco en leer la trayectoria y anticipar la siguiente maniobra.", "The course asks the player to read the track and anticipate the next manoeuvre."),
-    impact: bilingual("La imagen corresponde a una captura del nivel inicial incluida en el material de desarrollo.", "The image is an early-level capture from the development materials."),
+    impact: bilingual("El menú presenta Nexus Relay 07 y da acceso a la campaña, al modo Endless y a Skyway Radio.", "The Nexus Relay 07 menu brings the campaign, Endless mode and Skyway Radio together."),
     liveUrl: "https://d3db3oii6pb4ri.cloudfront.net/Skyway-Rush/index.html", coverImage: "/assets/projects/skyway-rush.webp",
-    alt: bilingual("Captura del nivel inicial de Skyway Rush.", "An early-level capture from Skyway Rush."),
+    alt: bilingual("Menú de Skyway Rush con la piloto y su hoverboard en Nexus Relay 07.", "Skyway Rush menu with the rider and her hoverboard at Nexus Relay 07."),
   },
   {
     slug: "electrix", title: "Electrix", type: "gaming", status: "prototype",
@@ -44,14 +44,17 @@ const newCases: Array<Pick<Project, "slug" | "title" | "description" | "story" |
     description: bilingual("Un juego narrativo donde las decisiones marcan el recorrido por El Valle.", "A narrative game where decisions shape the journey through El Valle."),
     story: bilingual("La experiencia parte de situaciones que se desarrollan según las decisiones del jugador.", "The experience follows situations that unfold through the player’s decisions."),
     impact: bilingual("El prototipo explora cómo comunicar una elección y sus consecuencias en pantalla.", "The prototype explores how to convey a decision and its consequences on screen."),
-    liveUrl: "https://d3db3oii6pb4ri.cloudfront.net/aftertown/index.html", coverImage: null,
+    liveUrl: "https://d3db3oii6pb4ri.cloudfront.net/aftertown/index.html", coverImage: "/assets/projects/aftertown.webp",
+    alt: bilingual("Berta aparece en el dispositivo de Aftertown junto al diario, mapa y recursos de la colonia.", "Berta appears on the Aftertown device beside the diary, map and colony resources."),
   },
   {
-    slug: "divinitas", title: "Divinita Shoes", type: "websites", status: "in-review",
-    description: bilingual("Propuesta de catálogo de calzado con pedidos asistidos e historias vinculadas al producto.", "A footwear catalogue proposal with assisted ordering and stories linked to the products."),
+    slug: "divinitas", title: "Divinita Shoes", type: "websites", status: "in-progress",
+    description: bilingual("Catálogo en desarrollo para una marca de calzado para mujeres adultas, con pedidos asistidos e historias vinculadas a cada referencia.", "An in-development catalogue for a footwear brand for adult women, with assisted ordering and stories linked to each style."),
     story: bilingual("La propuesta organiza el catálogo de Divinita alrededor de referencias, tallas y disponibilidad, con espacio para conocer al animal que da nombre a cada modelo.", "The proposal organises Divinita’s catalogue around styles, sizes and availability, with space to learn about the animal behind each style’s name."),
-    impact: bilingual("La ficha conecta la elección de talla con la solicitud del pedido y permite volver al zapato desde la historia del animal.", "The product page connects size selection to an order enquiry and links back to the shoe from the animal’s story."),
-    liveUrl: null, coverImage: null,
+    impact: bilingual("La dirección editorial prioriza el calzado puesto, los materiales y las tallas. Las fotografías del proyecto documentan el producto y su relación con los animales. La nueva web está pendiente de publicación.", "The editorial direction prioritises on-foot photography, materials and sizing. The project photography documents the footwear and its connection to the animals. The new site is awaiting publication."),
+    liveUrl: null, coverImage: "/assets/projects/divinita-shoes.webp",
+    alt: bilingual("Fotografía del catálogo Divinita Shoes con tenis blancos puestos junto a un perro.", "Divinita Shoes catalogue photograph showing white trainers worn beside a dog."),
+    galleryImages: ["/assets/projects/divinita-shoes-editorial.webp"],
   },
 ];
 
@@ -66,8 +69,30 @@ function bilingualList(es: string, en: string): Localized<string[]> {
   return { es: [es], en: [en] };
 }
 
-const selection = ["yeff-style", "skyway-rush", "nido-canino", "tasarasas", "business-os", "factory-protocol", "astropunk"];
-const available = [...additions, ...projects.filter((project) => project.coverImage && project.families?.length && !project.comingSoon)];
+const selection = ["nido-canino", "tasarasas", "yeff-style", "divinitas", "business-os", "skyway-rush", "electrix", "aftertown", "factory-protocol", "astropunk"];
+const refreshedCovers: Record<string, string> = {
+  "business-os": "business-os-current",
+  "nido-canino": "nido-canino-current",
+  tasarasas: "tasara-current",
+  astropunk: "astropunk-current",
+  commentra: "commentra-current",
+  "dark-wallet": "dark-wallet-current",
+  "life-xp": "life-xp-current",
+  "neon-dice": "neon-dice-current",
+  "qr-studio-generator": "qr-studio-current",
+  "sales-radar": "sales-radar-current",
+};
+const existing = projects.filter((project) => project.coverImage && project.families?.length && !project.comingSoon)
+  .map((project) => {
+    const file = refreshedCovers[project.slug];
+    if (!file) return project;
+    const cover = `/assets/projects/${file}.webp`;
+    const imageAlt = project.slug === "astropunk"
+      ? bilingual("Mapa regional de ASTROPUNK con objetivos, misiones y preparación de flota.", "ASTROPUNK regional map with objectives, missions and fleet preparation.")
+      : project.imageAlt;
+    return { ...project, coverImage: cover, previewImage: cover, imageAlt, galleryImages: project.galleryImages.filter((image) => image !== project.coverImage) };
+  });
+const available = [...additions, ...existing];
 const bySlug = new Map(available.map((project) => [project.slug, project]));
 
 export const portfolioProjects = [
@@ -88,8 +113,8 @@ export const portfolioFilters = {
 export type PortfolioFilter = keyof typeof portfolioFilters;
 
 export function portfolioCategory(project: Project): Exclude<PortfolioFilter, "all"> {
-  if (project.families?.includes("gaming")) return "games";
-  if (project.families?.some((family) => family === "ecommerce" || family === "websites")) return "web";
+  if (project.group === "website" || project.families?.includes("ecommerce")) return project.slug === "sales-radar" ? "product" : "web";
+  if (project.families?.includes("gaming") && project.slug !== "neon-dice") return "games";
   return "product";
 }
 
