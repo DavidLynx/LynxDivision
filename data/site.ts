@@ -1,6 +1,6 @@
 import type { Locale, Localized } from "./locales";
 
-export const siteUrl = "https://lynxvisualdivision.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lynx-division.vercel.app";
 
 export const brand = {
   name: "Lynx Division",

@@ -1,11 +1,14 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore, useState, Suspense } from "react";
 import type { Locale } from "@/data/locales";
 import { maintenancePlans } from "@/data/content";
 import { pricingNotice, serviceCategories } from "@/data/services";
-import { siteCopy } from "@/data/site";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { projectPath } from "@/lib/routes";
+import { getPortfolioProject } from "@/data/portfolio";
 
 type PricingSectionProps = {
   locale: Locale;
@@ -17,7 +20,17 @@ const pricingMarketKey = "lynx-pricing-market";
 const pricingMarketEvent = "lynx-pricing-market-change";
 
 export function PricingSection({ locale }: PricingSectionProps) {
-  const highlightedServices = serviceCategories;
+  return <Suspense fallback={<h1>{locale==="es"?"Precios":"Pricing"}</h1>}><PriceExplorer locale={locale} /></Suspense>;
+}
+
+function PriceExplorer({locale}: PricingSectionProps) {
+  const es = locale==="es";
+  const query = useSearchParams();
+  const [picked, pick] = useState<string>();
+  const index = Math.max(0,serviceCategories.findIndex(s=>s.slug===(picked ?? query.get("plan"))));
+  const service = serviceCategories[index];
+  const labels = es ? ["Sitio web","Tienda en línea","Sistema interno","Aplicación web","Producto digital","Juego interactivo"] : ["Website","Online store","Business system","Web app","Digital product","Interactive game"];
+  const example = getPortfolioProject(["nido-canino","tasarasas","business-os","pliego","lynx-beats","skyway-rush"][index]);
   const defaultMarket: PricingMarket = locale === "es" ? "cop" : "usd";
   const subscribe = useCallback((onStoreChange: () => void) => {
     window.addEventListener("storage", onStoreChange);
@@ -43,15 +56,10 @@ export function PricingSection({ locale }: PricingSectionProps) {
   }
 
   return (
-    <section className="border-t border-border px-5 py-24 md:px-8" id="pricing">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          description={siteCopy.sections.pricing.description[locale]}
-          eyebrow={siteCopy.sections.pricing.eyebrow[locale]}
-          locale={locale}
-          title={siteCopy.sections.pricing.title[locale]}
-        />
-
+    <section className="quote ed-width" id="pricing">
+      <div>
+        <h1>{es?"¿Cuánto cuesta tu proyecto?":"What will your project cost?"}</h1>
+        <p>{es?"Elige el tipo de proyecto y el mercado para ver precios de referencia. Confirmamos el presupuesto antes de empezar.":"Choose your project and market for an indicative price. We confirm the quote before work begins."}</p>
         <div
           aria-label={locale === "es" ? "Mercado de precios" : "Pricing market"}
           className="mb-5 inline-flex rounded-lg border border-border bg-surface p-1"
@@ -59,7 +67,7 @@ export function PricingSection({ locale }: PricingSectionProps) {
         >
           {([
             ["cop", "Colombia"],
-            ["usd", "International"],
+            ["usd", es?"Internacional":"International"],
           ] as const).map(([value, label]) => (
             <button
               aria-pressed={market === value}
@@ -77,37 +85,21 @@ export function PricingSection({ locale }: PricingSectionProps) {
           ))}
         </div>
 
-        <p className="mb-8 max-w-3xl rounded-lg border border-border bg-accent-soft p-4 text-sm leading-6 text-muted-strong">
-          {pricingNotice[locale]}
-        </p>
-
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {highlightedServices.map((service) => (
-            <article
-              className="rounded-[0.85rem] border border-border bg-surface/88 p-5 shadow-[var(--shadow-soft)]"
-              key={service.slug}
-            >
-              <p className="font-mono text-[0.65rem] uppercase text-accent">
-                {service.category[locale]}
-              </p>
-              <h3 className="mt-4 text-xl font-semibold">{service.title[locale]}</h3>
-              <dl className="mt-5 text-sm">
-                <div className="rounded-lg border border-border bg-background/60 p-4">
-                  <dt className="font-mono text-[0.62rem] uppercase text-muted">
-                    {market === "cop" ? "Colombia" : "International"}
-                  </dt>
-                  <dd className="mt-2 font-semibold text-foreground">
-                    {service.pricing[market]}
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-4 text-sm leading-6 text-muted">
-                {service.idealClient[locale]}
-              </p>
-            </article>
-          ))}
+        <div className="quote-panel">
+          <div className="quote-options">{serviceCategories.map((s,i)=><button key={s.slug} aria-pressed={index===i} onClick={()=>pick(s.slug)}>{labels[i]}</button>)}</div>
+          <div className="quote-detail" aria-live="polite">
+            <h2>{labels[index]}</h2>
+            <strong>{service.pricing[market].replace(/^From |^Desde /,es?"Desde ":"From ").replace("Phased custom scope",es?"Por alcance y fases":"Phased custom scope").replace("Custom proposal",es?"Por propuesta":"Custom proposal").replace("Por propuesta",es?"Por propuesta":"Custom proposal").replace("Por alcance y fases",es?"Por alcance y fases":"Phased custom scope")}</strong>
+            <p>{service.idealClient[locale]}</p>
+            <ul>{service.details.includes[locale].map(line=><li key={line}>{line}</li>)}</ul>
+            <Link className="ed-button ed-primary" href={(es?"/es/contacto":"/en/contact")+"?plan="+service.slug}>{es?"Pedir una propuesta":"Request a proposal"} ↗</Link>
+          </div>
+          {example?.coverImage && <Link className="quote-example" href={projectPath(locale,example.slug)}>
+            <Image key={example.slug} src={example.slug==="skyway-rush"?"/assets/edition/skyway-rush-endless.webp":example.coverImage} width={900} height={620} unoptimized alt="" />
+            {es?"Ver ejemplo: ":"View example: "}{example.title} ↗
+          </Link>}
         </div>
-
+        <p>{pricingNotice[locale]}</p>
         <div className="mt-12 border-t border-border pt-8">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>

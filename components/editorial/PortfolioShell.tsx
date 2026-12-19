@@ -8,8 +8,10 @@ import { gamesPath, getLocalizedRoute } from "@/lib/routes";
 import { DocumentLanguage } from "@/components/layout/DocumentLanguage";
 import "./editorial.css";
 import "./studio.css";
+import "./edition.css";
+import "./interaction.css";
 
-type Page = "home" | "work" | "about" | "games" | "case" | "contact" | "services" | "pricing" | "identity";
+type Page = "home" | "work" | "about" | "games" | "case" | "contact" | "services" | "pricing" | "identity" | "privacy" | "terms" | "accessibility";
 
 export function PortfolioShell({ children, current, locale, pathname }: { children: ReactNode; current: Page; locale: Locale; pathname: string }) {
   const es = locale === "es";
@@ -23,14 +25,14 @@ export function PortfolioShell({ children, current, locale, pathname }: { childr
   const alternate = es ? "en" : "es";
 
   return (
-    <div className="lynx-editorial" lang={locale}>
+    <div className="lynx-editorial" data-page={current} lang={locale}>
       <DocumentLanguage locale={locale} />
       <a className="ed-skip" href="#main-content">{es ? "Saltar al contenido" : "Skip to content"}</a>
       <header className="ed-header">
         <div className="ed-width ed-header-inner">
           <Link className="ed-brand" href={`/${locale}`} aria-label={es ? "Lynx Division, inicio" : "Lynx Division, home"}>
             <Image src={brand.logos.icon} alt="" width={29} height={29} />
-            <span>LYNX <span>DIVISION</span></span>
+            <span>LYNX <b aria-hidden="true">/</b> <span>DIVISION</span></span>
           </Link>
           <nav aria-label={es ? "Navegación principal" : "Main navigation"}>
             {nav.map(({ key, href, label }) => (
@@ -53,6 +55,9 @@ export function PortfolioShell({ children, current, locale, pathname }: { childr
           <nav aria-label={es ? "Enlaces del estudio" : "Studio links"}>
             {nav.map(({ key, href, label }) => <Link key={key} href={href}>{label}</Link>)}
             <Link href={es ? "/es/contacto" : "/en/contact"}>{es ? "Contacto" : "Contact"}</Link>
+            <Link href={es ? "/es/accesibilidad" : "/en/accessibility"}>{es ? "Accesibilidad" : "Accessibility"}</Link>
+            <Link href={es ? "/es/privacidad" : "/en/privacy"}>{es ? "Privacidad y cookies" : "Privacy and cookies"}</Link>
+            <Link href={es ? "/es/terminos" : "/en/terms"}>{es ? "Términos de uso" : "Terms of use"}</Link>
           </nav>
         </div>
       </footer>

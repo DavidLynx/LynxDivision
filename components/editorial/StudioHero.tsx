@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { motion, useReducedMotion, useSpring } from "motion/react";
 import type { Locale } from "@/data/locales";
 import { projectPath } from "@/lib/routes";
 import type { ShowcaseItem } from "./Showcase";
@@ -11,31 +12,55 @@ export function StudioHero({ locale, items }: { locale: Locale; items: ShowcaseI
   const es = locale === "es";
   const [active, setActive] = useState(0);
   const item = items[active];
-  const contact = es ? "/es/contacto" : "/en/contact";
-  const headline = es ? "Diseño y desarrollo web" : "Web design & development";
-  const subtitle = es ? "para vender y operar mejor." : "to sell and operate better.";
-
+  const reduced = useReducedMotion();
+  const tilt = useSpring(0, { stiffness: 135, damping: 21 });
+  const path = projectPath(locale, item.slug);
   return (
-    <section className="studio-hero" aria-labelledby="home-title">
-      <div className="ed-width studio-hero-inner">
-        <div className="studio-hero-copy">
-          <h1 id="home-title">{headline}<span className="studio-type">{subtitle}</span></h1>
-          <p>{es ? "Si tus clientes no entienden qué ofreces o tu equipo trabaja entre herramientas sueltas, podemos construir la web, la tienda o el sistema que necesitas." : "When customers struggle to understand your offer or your team juggles disconnected tools, we can build the website, store or system you need."}</p>
+    <>
+      <section className="edition-cover" aria-labelledby="home-title">
+        <Image src="/assets/edition/lynx.webp" fill unoptimized preload alt="" />
+        <div className="ed-width">
+          <h1 id="home-title">{es ? "Diseño y código." : "Design and code."}
+            <strong>{es ? "Para tu negocio." : "For your business."}</strong>
+          </h1>
+          <p>{es ? "Somos un estudio de diseño y desarrollo web. Creamos sitios, tiendas y aplicaciones en español e inglés para que tus clientes entiendan qué ofreces y tu equipo pueda atenderlos mejor." : "We’re a web design and development studio. We build websites, stores and apps in English and Spanish so customers understand your offer and your team can serve them better."}</p>
           <div className="ed-actions">
-            <Link className="ed-button ed-primary" href={contact}>{es ? "Hablemos de tu proyecto" : "Talk about your project"}</Link>
-            <a className="ed-button" href="#websites">{es ? "Explorar proyectos" : "Explore projects"} ↓</a>
+            <a className="edition-link" href="#featured">{es ? "Explorar proyectos" : "Explore projects"} <span aria-hidden="true">↓</span></a>
+            <Link className="edition-link" href={es ? "/es/contacto" : "/en/contact"}>{es ? "Hablemos de tu proyecto" : "Talk about your project"} <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-        <div className="studio-feature">
-          <Link href={projectPath(locale, item.slug)} className={`studio-feature-scene studio-item-${item.slug}`} aria-label={es ? `Ver caso de ${item.title}` : `View the ${item.title} case`}>
-            {item.image ? <Image key={item.image} src={item.image} alt={item.alt} fill sizes="(max-width: 850px) 95vw, 57vw" preload={active === 0} /> : null}
-            <div className="studio-feature-caption" key={item.slug}><span>{item.label}</span><strong>{item.title}</strong></div>
-          </Link>
+      </section>
+      <section className="edition-feature" id="featured" aria-labelledby="featured-title">
+        <div className="ed-width">
+          <div className="edition-line">
+            <h2 id="featured-title">{es ? "Selección del estudio" : "Selected work"}</h2>
+            <div className="studio-rail-controls">
+              <span aria-hidden="true">{active + 1} / {items.length}</span>
+              {[-1, 1].map(step => <button key={step} type="button" aria-label={step < 0 ? (es ? "Proyecto anterior" : "Previous project") : (es ? "Proyecto siguiente" : "Next project")} onClick={() => setActive((active + step + items.length) % items.length)}>{step < 0 ? "←" : "→"}</button>)}
+            </div>
+          </div>
+          <div className="edition-lead" aria-live="polite">
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <Link className="edition-link" href={path}>{es ? "Ver caso completo" : "Read the full case"} <span aria-hidden="true">↗</span></Link>
+            </div>
+            <Link href={path} className="edition-screen" aria-label={es ? "Ver " + item.title : "View " + item.title}
+              onPointerMove={event => {
+                if (reduced || event.pointerType !== "mouse") return;
+                const box = event.currentTarget.getBoundingClientRect();
+                tilt.set(((event.clientX - box.left) / box.width - .5) * 12);
+              }} onPointerLeave={() => tilt.set(0)}>
+              <motion.div key={item.slug} initial={reduced ? false : { opacity: .65, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .38, ease: "easeOut" }} style={{ rotateY: reduced ? 0 : tilt }}>
+                {item.image && <Image src={item.image} alt={item.alt} width={1440} height={900} unoptimized />}
+              </motion.div>
+            </Link>
+          </div>
           <div className="studio-feature-picker" role="group" aria-label={es ? "Cambiar proyecto destacado" : "Change featured project"}>
-            {items.map((entry, index) => <button type="button" key={entry.slug} aria-pressed={index === active} onClick={() => setActive(index)}>{entry.title}</button>)}
+            {items.map((entry, index) => <button type="button" key={entry.slug} aria-pressed={index === active} onClick={() => setActive(index)}>{entry.image && <Image src={entry.image} unoptimized alt="" width={70} height={44} />}{entry.title}</button>)}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

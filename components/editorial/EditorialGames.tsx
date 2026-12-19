@@ -1,3 +1,5 @@
+import { GameReel } from "./GameReel";
+import { projectViews } from "@/data/projectViews";
 import Image from "next/image";
 import Link from "next/link";
 import { statusLabels, type Locale } from "@/data/locales";
@@ -22,9 +24,7 @@ export function EditorialGames({ locale }: { locale: Locale }) {
         <div className="studio-game-list">
           {games.map((game, index) => (
             <article className={`studio-game-feature studio-item-${game.slug}`} id={`game-${game.slug}`} key={game.slug}>
-              <Link className="studio-game-poster" href={projectPath(locale, game.slug)} aria-label={es ? `Ver caso de ${game.title}` : `View the ${game.title} case`}>
-                {game.coverImage ? <Image src={game.coverImage} alt={game.imageAlt?.[locale] ?? game.title} fill sizes="(max-width: 760px) 94vw, 61vw" preload={index === 0} /> : null}
-              </Link>
+              <GameReel locale={locale} slug={game.slug} title={game.title} cover={game.coverImage} first={index===0} />
               <div className="studio-game-detail">
                 <p className="studio-project-label">{statusLabels[game.status][locale]}</p>
                 <h2>{game.title}</h2>
@@ -38,6 +38,16 @@ export function EditorialGames({ locale }: { locale: Locale }) {
             </article>
           ))}
         </div>
+        <section className="game-wall">
+          <h2>{es ? "Dentro de los juegos" : "Inside the games"}</h2>
+          <div>{[1,2,0].flatMap(i=>games.map(game=>{
+            const view = projectViews(game.slug,locale)[i];
+            return view && <Link key={view.src} href={projectPath(locale,game.slug)}>
+              <Image src={view.src} width={480} height={300} alt={game.title + ": " + view.caption} unoptimized />
+              <span>{game.title}</span>
+            </Link>;
+          }))}</div>
+        </section>
         <GamesStory locale={locale} />
       </div>
     </PortfolioShell>

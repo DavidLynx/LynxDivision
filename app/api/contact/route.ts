@@ -3,7 +3,12 @@ import { NextResponse } from "next/server";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
-  const payload = (await request.json()) as Record<string, unknown>;
+  const payload = request.headers.get("content-type")?.includes("application/json")
+    ? await request.json().catch(() => null)
+    : await request.formData().then(data => Object.fromEntries(data)).catch(() => null);
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
+  }
   const text = (key: string, max = 3000) => typeof payload[key] === "string" ? payload[key].trim().slice(0, max) : "";
   const name = text("name", 160);
   const email = text("email", 254);

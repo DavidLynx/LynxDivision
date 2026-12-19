@@ -1,4 +1,6 @@
+import { Guide } from "./Guide";
 import Link from "next/link";
+import { AccessibleDesign } from "./AccessibleDesign";
 import type { ReactNode } from "react";
 import type { Locale } from "@/data/locales";
 import { pricingNotice, serviceCategories, services } from "@/data/services";
@@ -17,10 +19,12 @@ export function StudioFunnel({ locale, children }: { locale: Locale; children: R
   return (
     <>
       <section className="studio-service-band" id="services" aria-labelledby="studio-services-title">
+        <div className="ed-width"><Guide locale={locale} /></div>
         <div className="ed-width studio-service-inner">
           <header className="studio-funnel-heading">
-            <h2 id="studio-services-title">{es ? "Cómo te puedo ayudar" : "How I can help"}</h2>
+            <h2 id="studio-services-title">{es ? "Qué incluye cada servicio" : "What each service includes"}</h2>
             <p>{es ? "Un sitio para explicar tus servicios, una tienda para vender o un sistema para conectar la operación." : "A website to explain your services, a store to sell, or a system to connect your operations."}</p>
+            <a href="#accessibility" className="edition-link">{es ? "Accesibilidad y manejo de datos" : "Accessibility and data handling"} ↓</a>
             <div className="ed-actions studio-section-actions">
               <Link className="ed-button" href={servicePath}>{es ? "Ver servicios y alcances" : "See services and scope"}</Link>
               <a className="ed-button" href="#logos">{es ? "Ver ejemplos" : "See examples"} ↓</a>
@@ -52,9 +56,11 @@ export function StudioFunnel({ locale, children }: { locale: Locale; children: R
           <ol className="studio-process-list">{processSteps.map((step, index) => <li key={step.label.en}>
             <span className="studio-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div><h3>{step.label[locale]}</h3><p>{step.description[locale]}</p></div>
-          </li>)}</ol>
+          </li>)}
+          <li><Link className="edition-link" href={contact}>{es ? "Empecemos por tu idea" : "Start with your idea"} ↗</Link></li></ol>
         </div>
       </section>
+      <AccessibleDesign locale={locale} />
       <section className="ed-width studio-funnel-section studio-pricing-close" id="pricing" aria-labelledby="studio-prices-title">
         <header className="studio-funnel-heading">
           <h2 id="studio-prices-title">{es ? "Un punto de partida para invertir." : "A starting point for your investment."}</h2>

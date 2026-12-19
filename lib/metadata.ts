@@ -2,9 +2,24 @@ import type { Metadata } from "next";
 import type { Locale } from "@/data/locales";
 import { brand, siteUrl } from "@/data/site";
 
-export type MetadataPage = "home" | "services" | "pricing" | "work" | "games" | "about" | "identity" | "contact";
+export type MetadataPage = keyof typeof pages;
 
 const pages = {
+  privacy: {
+    path: { es: "/es/privacidad", en: "/en/privacy" },
+    title: { es: "Privacidad y cookies", en: "Privacy and cookies" },
+    description: { es: "Cómo funciona el formulario, qué se almacena y cómo ejercer tus derechos.", en: "How enquiries work, what is stored and how to exercise your rights." },
+  },
+  terms: {
+    path: { es: "/es/terminos", en: "/en/terms" },
+    title: { es: "Términos de uso", en: "Terms of use" },
+    description: { es: "Uso del portafolio, materiales, demos y propuestas de Lynx Division.", en: "Using the portfolio, materials, demos and proposals from Lynx Division." },
+  },
+  accessibility: {
+    path: { es: "/es/accesibilidad", en: "/en/accessibility" },
+    title: { es: "Accesibilidad", en: "Accessibility" },
+    description: { es: "Criterios de diseño accesible, navegación y reporte de barreras.", en: "Accessible design, navigation and reporting barriers." },
+  },
   home: {
     path: { es: "/es", en: "/en" },
     title: { es: "Lynx Division | Diseño web, tiendas y software para negocios", en: "Lynx Division | Web Design, Ecommerce & Business Software" },

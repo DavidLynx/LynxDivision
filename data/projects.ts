@@ -248,15 +248,15 @@ export const projects: Project[] = [
     },
     status: "prototype",
     description: {
-      es: "Una app de habitos y ciclos que convierte progreso personal en una experiencia visual, gamificada y facil de leer.",
+      es: "Una app de hábitos y ciclos que convierte el progreso personal en una experiencia visual, gamificada y fácil de leer.",
       en: "A habit and cycle app that turns personal progress into a visual, gamified, easy-to-read experience.",
     },
     impact: {
-      es: "Gamified UX, sistemas de habitos, onboarding y logica de dashboard personal.",
-      en: "Gamified UX, habit systems, onboarding, and personal dashboard logic.",
+      es: "La configuración inicial organiza la rutina. El panel diario reúne hábitos, recordatorios y progreso para que sepas qué queda por hacer.",
+      en: "Set up a routine, then see habits, reminders and progress together in a daily view that makes the next action clear.",
     },
     story: {
-      es: "Demuestra como progreso, rutina y estado personal pueden convertirse en una interfaz de producto con energia de juego sin perder claridad.",
+      es: "Demuestra cómo integrar progreso, rutina y estado personal en una interfaz con la energía de un juego sin perder claridad.",
       en: "Shows how progress, routine, and personal state can become a product interface with game energy without losing clarity.",
     },
     tags: {
@@ -338,11 +338,11 @@ export const projects: Project[] = [
       en: "A QR tool for creating, customizing, and exporting simple assets that work for business and brand contexts.",
     },
     impact: {
-      es: "Herramienta utilitaria, flujo de exportacion e interaccion lista para negocio.",
-      en: "Utility tool, export flow, and business-ready interaction.",
+      es: "El destino y los colores se ajustan junto a la vista previa. El código estático se descarga como PNG sin añadir redirecciones de seguimiento.",
+      en: "Adjust the destination and colours alongside a live preview. Download the static code as a PNG without adding tracking redirects.",
     },
     story: {
-      es: "Convierte una tarea simple en un flujo claro para crear, ajustar y compartir activos digitales utiles.",
+      es: "Un menú impreso necesita un código que lleve al sitio correcto y se reconozca como parte de la marca.",
       en: "Turns a simple task into a clear flow for creating, adjusting, and sharing useful digital assets.",
     },
     tags: {
@@ -377,16 +377,16 @@ export const projects: Project[] = [
     },
     status: "prototype",
     description: {
-      es: "Una utilidad de comentarios y contenido social para producir respuestas mas rapidas, claras y listas para publicar.",
-      en: "A social comment and content utility for producing faster, clearer, platform-ready responses.",
+      es: "Un editor de mockups de comentarios para probar cómo se vería una conversación en una propuesta de campaña.",
+      en: "A comment mockup editor for trying out a conversation in a campaign proposal.",
     },
     impact: {
-      es: "Workflow de contenido, apoyo IA y utilidad social para creadores.",
-      en: "Content workflow, AI support, and social utility for creators.",
+      es: "El editor permite alternar entre estilos de TikTok e Instagram, ver el resultado mientras escribes y exportarlo como PNG transparente.",
+      en: "Switch between TikTok and Instagram styles, preview changes as you type and export a transparent PNG.",
     },
     story: {
-      es: "Enfoca la produccion social como un sistema de respuestas claras, rapidas y adaptadas al contexto del creador.",
-      en: "Frames social production as a system for clear, fast responses adapted to a creator's context.",
+      es: "Para presentar una idea antes de publicarla, el equipo creativo puede preparar una muestra sin recrear cada comentario en un programa de diseño.",
+      en: "Creative teams can present a draft before publication without rebuilding every comment in a design tool.",
     },
     tags: {
       es: ["Creadores", "Contenido", "IA asistida"],
@@ -420,15 +420,15 @@ export const projects: Project[] = [
     },
     status: "concept",
     description: {
-      es: "Un concepto de herramienta comercial para leer oportunidades, organizar auditorias y priorizar señales de prospeccion.",
-      en: "A sales workflow concept for reading opportunities, organizing audits, and prioritizing prospecting signals.",
+      es: "Una herramienta de diagnóstico para detectar en qué parte del recorrido comercial se pierden oportunidades.",
+      en: "A diagnostic tool for spotting where opportunities are lost in the sales journey.",
     },
     impact: {
-      es: "Dashboard comercial, prospeccion, lectura rapida y señales de oportunidad.",
-      en: "Business dashboard, prospecting, fast reading, and opportunity signals.",
+      es: "El cuestionario distingue entre tiendas y servicios digitales. El radar organiza las respuestas por áreas para decidir qué revisar primero.",
+      en: "The questionnaire distinguishes stores from digital services. A radar organises responses by area to help decide what to review first.",
     },
     story: {
-      es: "Explora como una herramienta comercial puede ordenar señales, auditorias y oportunidades sin fingir ser un CRM completo.",
+      es: "Explora cómo organizar señales, auditorías y oportunidades comerciales sin tener que implementar un CRM completo.",
       en: "Explores how a business tool can organize signals, audits, and opportunities without pretending to be a full CRM.",
     },
     tags: {
@@ -463,15 +463,15 @@ export const projects: Project[] = [
     },
     status: "concept",
     description: {
-      es: "Un experimento de interfaz ficticia que explora atmosfera, UI modular y lenguaje visual inspirado en productos digitales de ficcion.",
+      es: "Un experimento de interfaz ficticia que explora atmósfera, diseño modular y lenguaje visual de videojuegos.",
       en: "A fictional interface experiment exploring atmosphere, modular UI, and the visual language of imagined digital products.",
     },
     impact: {
-      es: "Interfaz ficticia, UI atmosferica, worldbuilding visual y producto conceptual.",
-      en: "Fictional interface, atmospheric UI, visual worldbuilding, and concept product.",
+      es: "El panel del operador, la red de Grid y las tiradas de Scraproll comparten iconos y saldos simulados. El objetivo es mantener la orientación al cambiar de modo.",
+      en: "The operator dashboard, Grid network and Scraproll dice share icons and simulated balances so players can find their way across modes.",
     },
     story: {
-      es: "Un laboratorio visual para probar atmosfera, jerarquia y lenguaje de producto ficticio sin presentarlo como servicio financiero real.",
+      es: "Un laboratorio visual para probar atmósfera y jerarquía en un mundo ficticio. No es un servicio financiero.",
       en: "A visual lab for testing atmosphere, hierarchy, and fictional product language without presenting it as a real financial service.",
     },
     tags: {
@@ -510,12 +510,12 @@ export const projects: Project[] = [
       en: "A pet care website focused on trust, clear services, local structure, and a calm decision-making experience.",
     },
     impact: {
-      es: "Sitio de negocio, confianza, claridad de servicios y posicionamiento local.",
-      en: "Business website, trust-building, service clarity, and local brand positioning.",
+      es: "La galería muestra el entorno, los planes explican el cuidado y la solicitud recoge el perfil de la mascota antes de cotizar. Enviar la solicitud no confirma un cupo.",
+      en: "The gallery shows the setting, plans explain the care on offer and the enquiry records the pet’s profile before a quote. A request does not confirm a place.",
     },
     story: {
-      es: "Muestra como una marca local puede ganar estructura con servicios claros, tono confiable y navegacion tranquila.",
-      en: "Shows how a local brand can gain structure through clear services, a trusted tone, and calm navigation.",
+      es: "Antes de confiar su perro a otra persona, una familia necesita saber dónde estará, cómo será su rutina y si el servicio se adapta a él.",
+      en: "Before trusting someone with their dog, a family needs to see where the dog will stay, what the routine looks like and whether the service fits.",
     },
     tags: {
       es: ["Negocio local", "Servicios", "Bienestar"],
@@ -712,15 +712,15 @@ export const projects: Project[] = [
     },
     status: "prototype",
     description: {
-      es: "Una aplicacion de astrologia y estilo de vida basada en APIs, pensada como experiencia reflexiva y de entretenimiento.",
+      es: "Una aplicación de astrología y estilo de vida basada en APIs, pensada como experiencia de reflexión y entretenimiento.",
       en: "An API-based astrology and lifestyle app designed as a reflective entertainment experience.",
     },
     impact: {
-      es: "Concepto basado en API, experiencia lifestyle personalizada y UI reflexiva.",
-      en: "API-based concept, personalized lifestyle experience, and reflective UI.",
+      es: "La vista pasa de los datos de entrada a una carta circular y un desglose por planetas y puntos. Las capturas usan un ejemplo ficticio.",
+      en: "The form leads to a circular chart and a breakdown by planet and point. The screenshots use fictional sample data.",
     },
     story: {
-      es: "Plantea una experiencia personalizada de entretenimiento y reflexion, con cuidado de no prometer decisiones deterministas.",
+      es: "Plantea una experiencia personalizada de entretenimiento y reflexión, sin presentar la interpretación como una predicción.",
       en: "Frames a personalized entertainment and reflection experience while avoiding deterministic claims.",
     },
     tags: {

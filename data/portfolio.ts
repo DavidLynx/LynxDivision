@@ -1,5 +1,6 @@
 import type { Localized } from "./locales";
 import { projects, type Project } from "./projects";
+import { projectViews } from "./projectViews";
 
 export const author = "Juan David Suárez";
 
@@ -92,7 +93,38 @@ const existing = projects.filter((project) => project.coverImage && project.fami
       : project.imageAlt;
     return { ...project, coverImage: cover, previewImage: cover, imageAlt, galleryImages: project.galleryImages.filter((image) => image !== project.coverImage) };
   });
-const available = [...additions, ...existing];
+const beats: Project = {
+  slug: "lynx-beats", title: "Lynx Beats", group: "web-app", families: ["web-apps"],
+  category: bilingualList("Reproductor web instalable", "Installable web player"), status: "live",
+  description: bilingual("Una biblioteca musical para descubrir mezclas, ordenar la cola y volver al instante exacto de una canción.", "A music library for exploring mixes, arranging the queue and returning to a particular moment in a track."),
+  story: bilingual("¿Cómo explorar otro álbum sin perder el hilo de lo que estás escuchando? En Lynx Beats la reproducción sigue activa mientras pasas de la búsqueda a tu biblioteca.", "How do you explore another album without losing your place? Lynx Beats keeps the current track playing as you move between search and your library."),
+  impact: bilingual("En escritorio, la cola se ve junto al catálogo. En el celular, el minirreproductor abre una vista dedicada. Puedes cambiar la velocidad y guardar fragmentos de 15, 30 o 60 segundos para repetirlos.", "On desktop, the queue sits beside the catalogue. On mobile, the mini player opens a dedicated view. Change playback speed or save 15, 30 or 60 seconds to play on repeat."),
+  tags: { es: ["React", "Vite", "PWA", "Media Session"], en: ["React", "Vite", "PWA", "Media Session"] },
+  accent: "#ff745c", logoSrc: null, logoAlt: null, coverImage: "/assets/edition/lynx-beats-home.webp",
+  previewImage: "/assets/edition/lynx-beats-home.webp", galleryImages: [], mobileImage: null,
+  imageAlt: bilingual("Lynx Beats con la selección Punk Mixtapes y la cola de reproducción.", "Lynx Beats showing Punk Mixtapes and the play queue."),
+  liveUrl: "https://d6cu0quady6qm.cloudfront.net/", repoUrl: null, featured: true, comingSoon: false, caseStudyReady: true,
+  ctaLabel: bilingual("Escuchar la demo", "Listen to the demo"),
+};
+const pliego: Project = {
+  imageAlt: bilingual("Pliego con el primer tomo de Nana destacado.", "Pliego featuring the first volume of Nana."),
+  slug: "pliego", title: "Pliego", group: "web-app", families: ["web-apps"], status: "live",
+  category: bilingualList("Biblioteca digital", "Digital library"),
+  description: bilingual("Explora manga, cómics y libros de arte, compara ediciones y guarda tu próxima lectura.", "Explore manga, comics and art books, compare editions and save your next read."),
+  story: bilingual("¿Por dónde empezar cuando una serie tiene varios tomos? El catálogo permite filtrar por formato y abrir una ficha con las ediciones disponibles.", "Where do you start with a multi-volume series? Filter the catalogue by format and open a title to see its available editions."),
+  impact: bilingual("Desde la ficha puedes elegir un tomo, empezar a leer o guardarlo en tu biblioteca. Si no tienes un título en mente, Miga te recomienda uno.", "Pick a volume, start reading or save it to your library. If you don’t have a title in mind, Miga can suggest one."),
+  tags: { es: ["Catálogo", "Lectura"], en: ["Catalogue", "Reading"] },
+  accent: "#ff745c", logoSrc: null, logoAlt: null, coverImage: "/assets/edition/pliego-home.webp",
+  previewImage: "/assets/edition/pliego-home.webp", galleryImages: [], mobileImage: null,
+  liveUrl: "https://d3db3oii6pb4ri.cloudfront.net/pliego/#/", repoUrl: null, featured: false, comingSoon: false, caseStudyReady: true,
+  ctaLabel: bilingual("Explorar Pliego", "Explore Pliego"),
+};
+const available = [beats, pliego, ...additions, ...existing].map((project) => {
+  const cover = projectViews(project.slug, "es")[0];
+  if (!cover || project.families?.includes("gaming")) return project;
+  return { ...project, coverImage: cover.src, previewImage: cover.src,
+    imageAlt: bilingual(project.title + ": " + cover.caption, project.title + ": " + projectViews(project.slug, "en")[0].caption) };
+});
 const bySlug = new Map(available.map((project) => [project.slug, project]));
 
 export const portfolioProjects = [
@@ -101,7 +133,7 @@ export const portfolioProjects = [
 ];
 
 export const getPortfolioProject = (slug: string) => bySlug.get(slug);
-export const featuredProjects = portfolioProjects.slice(0, 6);
+export const featuredProjects = [beats, ...portfolioProjects.slice(0, 5)];
 
 export const portfolioFilters = {
   all: bilingual("Todos", "All"),
@@ -119,5 +151,6 @@ export function portfolioCategory(project: Project): Exclude<PortfolioFilter, "a
 }
 
 export const contributions: Record<string, Localized> = {
+  "lynx-beats": bilingual("Diseñé la navegación y el reproductor y conecté las vistas de React a un único motor de audio. Cada perfil conserva en el navegador sus listas, favoritos y punto de escucha. La demo pública usa cortes originales.", "I designed the navigation and player and connected the React views to a single audio engine. Each profile keeps playlists, favourites and playback position in the browser. The public demo uses original clips."),
   "yeff-style": bilingual("Propuesta de identidad y experiencia web, con un recorrido desde el descubrimiento del servicio hasta la valoración.", "Identity and web experience proposal, with a journey from service discovery to consultation."),
 };

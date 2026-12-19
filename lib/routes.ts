@@ -9,6 +9,9 @@ const routePairs = [
   ["/es/nosotros", "/en/about"],
   ["/es/identidad", "/en/identity"],
   ["/es/contacto", "/en/contact"],
+  ["/es/privacidad", "/en/privacy"],
+  ["/es/terminos", "/en/terms"],
+  ["/es/accesibilidad", "/en/accessibility"],
 ] as const;
 
 export function getLocalizedRoute(pathname: string, targetLocale: Locale) {
