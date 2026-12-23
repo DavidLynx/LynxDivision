@@ -76,7 +76,7 @@
 @media(prefers-reduced-motion:no-preference){
 .signal svg {animation:flick .42s ease-out}
 .game-reel .studio-game-poster img,.quote-example img {animation:switch-frame .33s ease-out}
-.studio-service-band {background-size:130% auto;animation:beam 4s ease-out both;background-color:#57574e}
+.studio-service-band {background-size:cover;background-repeat:no-repeat;animation:beam 4s ease-out both;background-color:#57574e}
 }
 @media(max-width:1000px){
 .quote-panel {grid-template-columns:1fr 1fr;padding:1.5rem}

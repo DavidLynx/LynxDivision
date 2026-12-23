@@ -1,0 +1,67 @@
+.lynx-editorial .studio-project-dialog {width:min(96vw,1780px);max-width:96vw;max-height:95dvh}
+html:has(.studio-project-dialog[open]) {overflow:hidden}
+.studio-project-dialog .studio-dialog-inner {grid-template-columns:minmax(0,2.4fr) minmax(320px,1fr)}
+.studio-project-dialog .studio-dialog-copy {padding:4.3rem 1.8rem 2rem}
+.studio-project-dialog .studio-dialog-copy h2 {font:800 clamp(2.4rem,4vw,5rem)/1 var(--display);letter-spacing:-.03em}
+.media-viewer {display:flex;flex-direction:column;justify-content:center;background:#10110f;color:var(--paper);min-width:0;--ed-accent:var(--lime)}
+.media-stage {height:min(78dvh,59vw);min-height:320px}
+.media-stage video,.media-stage button,.edition-full button,.media-stage img,.edition-full button img {width:100%;height:100%;object-fit:contain}
+.media-stage button,.edition-full button {display:block;overflow:auto;cursor:zoom-in}
+.media-stage .zoomed,.edition-full .zoomed {cursor:zoom-out}
+.media-stage .zoomed img,.edition-full .zoomed img {width:max(150%,1000px);height:auto;max-width:none}
+.media-nav {display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem 1rem;border-top:1px solid #444}
+.media-nav button {width:48px;height:46px;background:var(--lime);color:var(--ink);font-size:1.6rem;cursor:pointer;flex-shrink:0}
+.media-nav span {text-align:center}
+.edition-plates.story-plates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.edition-plates.story-plates button:nth-child(n) {grid-column:auto}
+.edition-plates.story-plates button:nth-child(n) .edition-picture {flex:none;aspect-ratio:1;max-height:none}
+.ed-case-qr-studio-generator .story-plates button:nth-child(n) .edition-picture {aspect-ratio:16/9}
+.story-plates button:hover img {transform:none}
+.app-cinema {padding:clamp(1rem,3vw,3rem) 0}
+.cinema-frame {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:3vw;background:#1d1e1b;padding:2vw}
+.cinema-frame h2 {font:800 clamp(3rem,5.8vw,7rem)/.94 var(--display);letter-spacing:-.035em}
+.cinema-frame p {margin:1rem 0 1.4rem;color:var(--ed-muted);line-height:1.55}
+.cinema-frame video {width:100%;aspect-ratio:16/10;object-fit:contain;background:#080908}
+.cinema-list {display:flex;overflow:auto;gap:1rem;scroll-snap-type:x proximity;padding:1rem .25rem}
+.cinema-list button {flex:0 0 clamp(150px,16vw,270px);scroll-snap-align:start;text-align:left;padding-bottom:.6rem;border-bottom:3px solid transparent;cursor:pointer}
+.cinema-list button[aria-pressed=true] {border-color:var(--lime);color:var(--lime)}
+.cinema-list img {width:100%;aspect-ratio:1.7;object-fit:cover;object-position:top;margin-bottom:.55rem;opacity:.68}
+.cinema-list :is(button:hover,button[aria-pressed=true]) img {opacity:1}
+@media(max-width:820px){
+.studio-project-dialog .studio-dialog-inner,.cinema-frame,.edition-plates.story-plates {grid-template-columns:minmax(0,1fr)}
+.studio-project-dialog .studio-dialog-inner .studio-dialog-copy {padding:1.3rem}
+.studio-project-dialog .studio-dialog-close {position:sticky;top:0;justify-self:end;right:0}
+.media-stage {min-height:0;height:min(90vw,48dvh)}
+.cinema-frame {padding:1rem;gap:1rem}
+.cinema-frame video {grid-row:1}
+.media-nav {padding:.35rem;font-size:.86rem}
+.edition-video video {aspect-ratio:auto;max-height:70dvh}
+}
+
+.service-sample {display:grid;gap:.5rem;margin-block:1rem;font-size:.94rem}
+.service-sample img {width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top}
+.service-sample:hover b {text-decoration:underline}
+.studio-games-page {background:radial-gradient(#ffffff15 .8px,transparent .9px) 0 0/8px 8px}
+.game-lab {display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:6vw;background:#181917 url(/assets/edition/stage.webp) center/cover no-repeat;background-blend-mode:multiply;padding:4vw;margin-bottom:2rem}
+.game-lab svg {width:100%;color:var(--lime);transform:rotate(-9deg);transition:transform .35s}
+.game-lab:focus-within svg,.game-lab:hover svg {transform:rotate(4deg)}
+.game-lab h2 {font:800 clamp(2.2rem,4vw,5rem)/1 var(--display)}
+.game-lab p {color:#deddd7;max-width:60ch;margin:.85rem 0}
+.game-lab details {border-top:1px solid #66675f;padding:.85rem 0}
+.game-lab summary {cursor:pointer;font-size:1.15rem;font-weight:650}
+.game-lab a {color:var(--lime)}
+.game-lab .edition-link {margin-top:1rem}
+@media(max-width:720px){.game-lab {grid-template-columns:1fr;padding:1.25rem}.game-lab svg {width:36%;justify-self:center}}
+@media(prefers-reduced-motion:reduce){.game-lab svg,.game-lab:hover svg,.game-lab:focus-within svg {transform:none;transition:none}}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+.edition-stage:has(.edition-phone) .edition-phone {animation:float-phone 3s ease-in-out}
+@keyframes float-phone {50% {transform:rotate(-2deg) translateY(-6%)}}
+}
+.cinema-controls {display:flex;gap:.65rem;align-items:center;margin-top:1rem}
+.cinema-controls span {margin-right:auto}
+.cinema-controls button {background:var(--lime);color:var(--ink);cursor:pointer;width:48px;height:46px;font-size:1.4rem}
+.edition-full button:focus-visible,.media-stage button:focus-visible {outline-offset:-4px}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+  .edition-screen img {animation:touch-in 2.6s ease-out}
+  @keyframes touch-in {from {transform:perspective(1400px) rotateY(9deg) rotateX(-4deg) rotateZ(2deg)}}
+}

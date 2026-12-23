@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  ...(process.env.LYNX_STATIC === "1" ? { robots: { index: false, follow: false } } : {}),
   metadataBase: new URL(siteUrl),
   title: {
     default: seo.es.title,

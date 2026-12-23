@@ -1,3 +1,4 @@
+import { AppCinema } from "./Media";
 import Link from "next/link";
 import type { Locale } from "@/data/locales";
 import { author, featuredProjects, getPortfolioProject, portfolioCategory, portfolioProjects } from "@/data/portfolio";
@@ -80,6 +81,10 @@ export function EditorialWork({ locale }: { locale: Locale }) {
           <Link href={gamesPath(locale)}>{es ? "Juegos" : "Games"}</Link>
         </nav>
       </div></div>
+      <AppCinema locale={locale} items={["commentra","divinitas","pliego","business-os","yeff-style","my-astrology-app","qr-studio-generator","life-xp","lynx-beats"].flatMap(slug=>{
+        const project = getPortfolioProject(slug);
+        return project ? [showcaseItem(project,locale)] : [];
+      })} />
       <ProjectSpotlight locale={locale} items={examples(locale)} explorer />
       <WebCollections locale={locale} />
       <div className="ed-width studio-section-actions"><Link className="ed-button ed-primary" href={es ? "/es/contacto" : "/en/contact"}>{es ? "Hablemos de tu proyecto" : "Talk about your project"}</Link></div>

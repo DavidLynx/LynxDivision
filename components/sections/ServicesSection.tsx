@@ -1,5 +1,10 @@
 "use client";
 
+import { serviceExamples } from "@/data/stories";
+import { getPortfolioProject } from "@/data/portfolio";
+import { projectPath } from "@/lib/routes";
+import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { Locale } from "@/data/locales";
@@ -39,6 +44,7 @@ export function ServicesSection({ locale }: ServicesSectionProps) {
     });
   }, [hasInteracted, reduceMotion, selectedServiceId]);
 
+  const example = getPortfolioProject(serviceExamples[selectedService.slug]);
   return (
     <section className="section-soft border-t border-border px-5 py-24 md:px-8" id="services">
       <div className="mx-auto max-w-7xl">
@@ -105,6 +111,11 @@ export function ServicesSection({ locale }: ServicesSectionProps) {
                 <p className="mt-4 text-sm leading-6 text-muted">
                   {selectedService.details.what[locale]}
                 </p>
+                {example?.coverImage && <Link className="service-sample" href={projectPath(locale,example.slug)}>
+                  <Image src={example.coverImage} width={600} height={375} alt="" unoptimized />
+                  <b>{locale==="es"?"Ver ejemplo: ":"See example: "}{example.title} ↗</b>
+                  <span>{example.description[locale]}</span>
+                </Link>}
                 <div className="mt-4 grid gap-2 text-sm">
                   <span className="rounded-xl border border-border bg-background/60 p-3 text-muted-strong">
                     Colombia: {selectedService.pricing.cop}

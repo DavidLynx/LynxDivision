@@ -1,5 +1,6 @@
 "use client";
 
+import { MediaViewer } from "./Media";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -110,7 +111,7 @@ export function Showcase({ locale, title, intro, items, layout, id, children, se
         {selected ? (
           <div className="studio-dialog-inner">
             <button type="button" className="studio-dialog-close" ref={(button) => { button?.focus({ preventScroll: true }); }} onClick={() => dialog.current?.close()}>{es ? "Cerrar" : "Close"} <span aria-hidden="true">×</span></button>
-            {selected.image ? <div className={`studio-dialog-media studio-item-${selected.slug}`}><Image src={selected.image} alt={selected.alt} fill sizes="(max-width: 700px) 95vw, 640px" /></div> : null}
+            <MediaViewer item={selected} locale={locale} />
             <div className="studio-dialog-copy">
               <p className="studio-project-label">{selected.label} · {statusLabels[selected.status][locale]}</p>
               <h2 id={dialogTitle}>{selected.title}</h2>

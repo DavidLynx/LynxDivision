@@ -47,10 +47,10 @@ export function StudioHero({ locale, items }: { locale: Locale; items: ShowcaseI
             </div>
             <Link href={path} className="edition-screen" aria-label={es ? "Ver " + item.title : "View " + item.title}
               onPointerMove={event => {
-                if (reduced || event.pointerType !== "mouse") return;
+                if (reduced) return;
                 const box = event.currentTarget.getBoundingClientRect();
                 tilt.set(((event.clientX - box.left) / box.width - .5) * 12);
-              }} onPointerLeave={() => tilt.set(0)}>
+              }} onPointerUp={() => tilt.set(0)} onPointerCancel={() => tilt.set(0)} onPointerLeave={() => tilt.set(0)}>
               <motion.div key={item.slug} initial={reduced ? false : { opacity: .65, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .38, ease: "easeOut" }} style={{ rotateY: reduced ? 0 : tilt }}>
                 {item.image && <Image src={item.image} alt={item.alt} width={1440} height={900} unoptimized />}
               </motion.div>

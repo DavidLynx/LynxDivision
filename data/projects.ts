@@ -240,7 +240,7 @@ export const projects: Project[] = [
   {
     slug: "life-xp",
     families: ["web-apps"],
-    title: "Life XP",
+    title: "LifeXP",
     group: "web-app",
     category: {
       es: ["Web App", "Productividad gamificada", "Habitos / ciclos"],
@@ -265,14 +265,14 @@ export const projects: Project[] = [
     },
     accent: "#b7ff7a",
     logoSrc: "/assets/logos/life-xp/lifexp_app_icon.svg",
-    logoAlt: "Life XP app icon",
+    logoAlt: "LifeXP app icon",
     coverImage: "/assets/projects/lifexp.png",
     previewImage: "/assets/projects/lifexp.png",
     galleryImages: ["/assets/projects/lifexp.png"],
     mobileImage: null,
     imageAlt: {
-      es: "Captura de la interfaz de Life XP con progreso gamificado.",
-      en: "Screenshot of the Life XP interface with gamified progress.",
+      es: "Captura de la interfaz de LifeXP con progreso gamificado.",
+      en: "Screenshot of the LifeXP interface with gamified progress.",
     },
     liveUrl: "https://livexp.vercel.app/",
     repoUrl: "https://github.com/DavidLynx/lifexp",
@@ -326,7 +326,7 @@ export const projects: Project[] = [
   {
     slug: "qr-studio-generator",
     families: ["web-apps"],
-    title: "QR Studio Generator",
+    title: "QR Studio",
     group: "web-app",
     category: {
       es: ["Web App", "Herramienta utilitaria", "Herramienta de negocio"],
@@ -334,8 +334,8 @@ export const projects: Project[] = [
     },
     status: "prototype",
     description: {
-      es: "Una herramienta QR para crear, personalizar y exportar piezas simples que sirven en contextos de negocio y marca.",
-      en: "A QR tool for creating, customizing, and exporting simple assets that work for business and brand contexts.",
+      es: "Crea códigos QR estáticos para empaques, menús y promociones con los colores de tu marca.",
+      en: "Create static QR codes for packaging, menus and promotions in your brand colours.",
     },
     impact: {
       es: "El destino y los colores se ajustan junto a la vista previa. El código estático se descarga como PNG sin añadir redirecciones de seguimiento.",
@@ -357,8 +357,8 @@ export const projects: Project[] = [
     galleryImages: ["/assets/projects/QR.png"],
     mobileImage: null,
     imageAlt: {
-      es: "Captura de QR Studio Generator con una herramienta de generacion QR.",
-      en: "Screenshot of QR Studio Generator with a QR generation tool.",
+      es: "Captura de QR Studio con una herramienta de generacion QR.",
+      en: "Screenshot of QR Studio with a QR generation tool.",
     },
     liveUrl: "https://qrstudio-generator.vercel.app/",
     repoUrl: null,
@@ -369,7 +369,7 @@ export const projects: Project[] = [
   {
     slug: "commentra",
     families: ["web-apps"],
-    title: "Commentra",
+    title: "Comentra",
     group: "web-app",
     category: {
       es: ["Web App", "Herramienta para creadores", "Contenido social"],
@@ -381,8 +381,8 @@ export const projects: Project[] = [
       en: "A comment mockup editor for trying out a conversation in a campaign proposal.",
     },
     impact: {
-      es: "El editor permite alternar entre estilos de TikTok e Instagram, ver el resultado mientras escribes y exportarlo como PNG transparente.",
-      en: "Switch between TikTok and Instagram styles, preview changes as you type and export a transparent PNG.",
+      es: "Puedes diseñar una conversación, ajustar cuándo aparece cada respuesta y exportarla como imagen o animación.",
+      en: "Design a conversation, time each reply and export a still image or animation.",
     },
     story: {
       es: "Para presentar una idea antes de publicarla, el equipo creativo puede preparar una muestra sin recrear cada comentario en un programa de diseño.",
@@ -394,14 +394,14 @@ export const projects: Project[] = [
     },
     accent: "#f9a8d4",
     logoSrc: "/assets/logos/commentra/icon.svg",
-    logoAlt: "Commentra logo",
+    logoAlt: "Comentra logo",
     coverImage: "/assets/projects/commentra.png",
     previewImage: "/assets/projects/commentra.png",
     galleryImages: ["/assets/projects/commentra.png"],
     mobileImage: null,
     imageAlt: {
-      es: "Captura de Commentra con una interfaz de generacion de comentarios.",
-      en: "Screenshot of Commentra with a comment generation interface.",
+      es: "Captura de Comentra con una interfaz de generacion de comentarios.",
+      en: "Screenshot of Comentra with a comment generation interface.",
     },
     liveUrl: "https://comentra.vercel.app/es",
     repoUrl: null,

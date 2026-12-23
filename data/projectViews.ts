@@ -1,3 +1,4 @@
+import { storyPages } from "./stories";
 import type { Locale } from "./locales";
 
 const views: Record<string, string[]> = {
@@ -80,6 +81,8 @@ const labels: Record<string, [string, string]> = {
 };
 
 export function projectViews(slug: string, locale: Locale) {
+  const pages = storyPages(slug, locale);
+  if (pages.length) return pages;
   return (views[slug] ?? []).map(view => ({
     src: `/assets/edition/${slug}-${view}.webp`,
     caption: slug === "pliego" && view === "explore" ? (locale === "es" ? "Catálogo" : "Catalogue") : labels[view][locale === "es" ? 0 : 1],

@@ -17,7 +17,7 @@ export function ToolsStory({ locale }: { locale: Locale }) {
         </div>
       </div>
       <Link className="studio-story-art studio-tools-art" href={projectPath(locale, "business-os")} aria-label={es ? "Ver caso de Lynx Business OS" : "View the Lynx Business OS case"}>
-        <Image src="/assets/edition/business-os-dashboard.webp" alt={es ? "Panel de operación de Lynx Business OS con clientes, ventas y agenda." : "Lynx Business OS operations dashboard with customers, sales and scheduling."} fill unoptimized />
+        <Image src="/assets/stories/business-os.webp" alt={es ? "Panel de operación de Lynx Business OS con clientes, ventas y agenda." : "Lynx Business OS operations dashboard with customers, sales and scheduling."} fill unoptimized />
       </Link>
     </div>
   );

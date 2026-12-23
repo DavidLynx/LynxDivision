@@ -9,16 +9,17 @@ export type GalleryImage = { src: string; alt: string; caption: string; mobile: 
 
 export function CaseGallery({ images, locale, title }: { images: GalleryImage[]; locale: Locale; title: string }) {
   const [active, setActive] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const touch = useRef<number | null>(null);
   const es = locale === "es";
   const reduced = useReducedMotion();
   const image = active === null ? null : images[active];
-  const move = (step: number) => setActive(i => ((i ?? 0) + step + images.length) % images.length);
+  const move = (step: number) => { setZoom(false); setActive(i => ((i ?? 0) + step + images.length) % images.length); };
 
   return (
     <section className="edition-proof" aria-label={es ? "Imágenes de " + title : title + " images"}>
-      <div className="ed-width edition-plates">
+      <div className={images[0]?.src.startsWith("/assets/stories/") ? "ed-width edition-plates story-plates" : "ed-width edition-plates"}>
         {images.map((shot, index) => (
           <button type="button" key={shot.src} className={shot.mobile ? "is-portrait" : ""} aria-haspopup="dialog"
             onClick={() => { setActive(index); dialog.current?.showModal(); }}>
@@ -30,12 +31,12 @@ export function CaseGallery({ images, locale, title }: { images: GalleryImage[];
         ))}
       </div>
       <dialog ref={dialog} className="ed-lightbox" aria-label={title}
-        onClose={() => setActive(null)}
+        onClose={() => {setZoom(false);setActive(null)}}
         onKeyDown={event => {
           if (event.key === "ArrowRight") move(1);
           if (event.key === "ArrowLeft") move(-1);
         }}
-        onTouchStart={e => { touch.current = e.touches.length === 1 ? e.touches[0].clientX : null; }}
+        onTouchStart={e => { touch.current = !zoom && e.touches.length === 1 ? e.touches[0].clientX : null; }}
         onTouchEnd={e => {
           if (touch.current === null || e.touches.length) return;
           const dx = e.changedTouches[0].clientX - touch.current;
@@ -44,7 +45,7 @@ export function CaseGallery({ images, locale, title }: { images: GalleryImage[];
         }}>
         <button type="button" className="ed-lightbox-close" onClick={() => dialog.current?.close()}>{es ? "Cerrar" : "Close"} ×</button>
         {image && <motion.div className="edition-full" key={image.src} initial={reduced ? false : { opacity: .45, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .23 }}>
-          <Image src={image.src} alt={image.alt} fill unoptimized />
+          <button type="button" aria-pressed={zoom} className={zoom?"zoomed":""} aria-label={es?"Ampliar imagen":"Zoom image"} onClick={()=>setZoom(!zoom)}><Image src={image.src} alt={image.alt} width={1600} height={1600} unoptimized /></button>
         </motion.div>}
         <div className="ed-gallery-nav">
           {images.length > 1 && <button type="button" onClick={() => move(-1)} aria-label={es ? "Imagen anterior" : "Previous image"}>←</button>}

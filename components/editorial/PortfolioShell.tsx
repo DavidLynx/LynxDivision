@@ -10,6 +10,7 @@ import "./editorial.css";
 import "./studio.css";
 import "./edition.css";
 import "./interaction.css";
+import "./media.css";
 
 type Page = "home" | "work" | "about" | "games" | "case" | "contact" | "services" | "pricing" | "identity" | "privacy" | "terms" | "accessibility";
 

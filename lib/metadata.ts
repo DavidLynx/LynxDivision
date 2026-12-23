@@ -33,7 +33,7 @@ const pages = {
   pricing: {
     path: { es: "/es/precios", en: "/en/pricing" },
     title: { es: "Precios para websites, ecommerce y apps", en: "Pricing for websites, ecommerce and apps" },
-    description: { es: "Precios desde en COP para Colombia y en USD para proyectos internacionales, con alcances y mantenimiento definidos.", en: "Starting prices in COP for Colombia and USD for international projects, with defined scopes and maintenance." },
+    description: { es: "Precios de referencia en COP para Colombia y en USD para proyectos internacionales, con alcances y mantenimiento definidos.", en: "Starting prices in COP for Colombia and USD for international projects, with defined scopes and maintenance." },
   },
   work: {
     path: { es: "/es/proyectos", en: "/en/work" },
@@ -43,7 +43,7 @@ const pages = {
   games: {
     path: { es: "/es/juegos", en: "/en/games" },
     title: { es: "Juegos y diseño interactivo", en: "Games and interactive design" },
-    description: { es: "Explora los juegos de Juan David Suárez, sus interfaces, mundos y decisiones de diseño.", en: "Explore Juan David Suárez’s games and the design behind their interfaces and worlds." },
+    description: { es: "Explora prototipos, diseño de personajes, interfaces y automatización de videojuegos de Juan David Suárez.", en: "Explore game prototypes, character design, interfaces and gameplay automation by Juan David Suárez." },
   },
   about: {
     path: { es: "/es/nosotros", en: "/en/about" },

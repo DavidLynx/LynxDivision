@@ -1,3 +1,5 @@
+import { Clip } from "./Media";
+import { demo } from "@/data/stories";
 import Image from "next/image";
 import { projectViews } from "@/data/projectViews";
 import Link from "next/link";
@@ -20,7 +22,7 @@ export function EditorialCase({ locale, project }: { locale: Locale; project: Pr
   const related = [...collection.slice(start), ...collection.slice(0, start)].slice(0, 2);
   const views = projectViews(project.slug, locale);
   const original = [project.coverImage, ...project.galleryImages, project.mobileImage].filter((src): src is string => !!src);
-  const extras = views.length ? (game || project.slug === "divinitas" ? original.slice(0, 1) : []) : original;
+  const extras = views.length ? (game ? original.slice(0, 1) : []) : original;
   const images = [
     ...views.map(view => ({ ...view, alt: project.title + ": " + view.caption })),
     ...[...new Set(extras)].filter(src => !views.some(v => v.src === src)).map((src, i) => ({
@@ -66,6 +68,10 @@ export function EditorialCase({ locale, project }: { locale: Locale; project: Pr
           {game && project.liveUrl ? <section><h2>{es ? "Cómo abrirlo" : "How to open it"}</h2><p>{es ? "Abre el juego en una pestaña aparte. Si usa WebGL, prueba un navegador de escritorio con aceleración gráfica. Consulta los controles en la pantalla del juego." : "Open the game in a separate tab. If it uses WebGL, try a desktop browser with graphics acceleration. See the game screen for controls."}</p>{project.slug === "factory-protocol" ? <p><a href="https://d3db3oii6pb4ri.cloudfront.net/factory-pro/plan.html" target="_blank" rel="noreferrer">{es ? "Plan de trabajo de Factory Protocol" : "Factory Protocol development plan"} ↗</a></p> : null}</section> : null}
         </div>
         </div>
+        {demo(project.slug) && project.slug !== "lynx-beats" && <figure className="ed-width edition-video">
+          <figcaption><h2>{es?"En movimiento":"In motion"}</h2><p>{project.impact[locale]}</p></figcaption>
+          <Clip item={{slug:project.slug,title:project.title,image:project.coverImage}} locale={locale} />
+        </figure>}
         {images.length > 0 && <CaseGallery images={images} locale={locale} title={project.title} />}
         {project.slug === "lynx-beats" && <figure className="ed-width edition-video">
           <figcaption><h2>{es ? "Sin pausar la música" : "Keep the music playing"}</h2>

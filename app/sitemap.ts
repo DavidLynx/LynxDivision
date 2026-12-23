@@ -3,6 +3,8 @@ import { siteUrl } from "@/data/site";
 import { portfolioProjects } from "@/data/portfolio";
 import { projectPath, publicRoutes } from "@/lib/routes";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [...publicRoutes, ...portfolioProjects.map(({ slug }) => [projectPath("es", slug), projectPath("en", slug)] as const)];
   return paths.flatMap(([esPath, enPath], index) => {

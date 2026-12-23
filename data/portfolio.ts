@@ -49,12 +49,12 @@ const newCases: Array<Pick<Project, "slug" | "title" | "description" | "story" |
     alt: bilingual("Berta aparece en el dispositivo de Aftertown junto al diario, mapa y recursos de la colonia.", "Berta appears on the Aftertown device beside the diary, map and colony resources."),
   },
   {
-    slug: "divinitas", title: "Divinita Shoes", type: "websites", status: "in-progress",
+    slug: "divinitas", title: "Divinitas", type: "websites", status: "in-progress",
     description: bilingual("Catálogo en desarrollo para una marca de calzado para mujeres adultas, con pedidos asistidos e historias vinculadas a cada referencia.", "An in-development catalogue for a footwear brand for adult women, with assisted ordering and stories linked to each style."),
-    story: bilingual("La propuesta organiza el catálogo de Divinita alrededor de referencias, tallas y disponibilidad, con espacio para conocer al animal que da nombre a cada modelo.", "The proposal organises Divinita’s catalogue around styles, sizes and availability, with space to learn about the animal behind each style’s name."),
+    story: bilingual("La propuesta organiza el catálogo de Divinitas alrededor de referencias, tallas y disponibilidad, con espacio para conocer al animal que da nombre a cada modelo.", "The proposal organises Divinita’s catalogue around styles, sizes and availability, with space to learn about the animal behind each style’s name."),
     impact: bilingual("La dirección editorial prioriza el calzado puesto, los materiales y las tallas. Las fotografías del proyecto documentan el producto y su relación con los animales. La nueva web está pendiente de publicación.", "The editorial direction prioritises on-foot photography, materials and sizing. The project photography documents the footwear and its connection to the animals. The new site is awaiting publication."),
     liveUrl: null, coverImage: "/assets/projects/divinita-shoes.webp",
-    alt: bilingual("Fotografía del catálogo Divinita Shoes con tenis blancos puestos junto a un perro.", "Divinita Shoes catalogue photograph showing white trainers worn beside a dog."),
+    alt: bilingual("Fotografía del catálogo Divinitas con tenis blancos puestos junto a un perro.", "Divinitas catalogue photograph showing white trainers worn beside a dog."),
     galleryImages: ["/assets/projects/divinita-shoes-editorial.webp"],
   },
 ];
@@ -122,7 +122,8 @@ const pliego: Project = {
 const available = [beats, pliego, ...additions, ...existing].map((project) => {
   const cover = projectViews(project.slug, "es")[0];
   if (!cover || project.families?.includes("gaming")) return project;
-  return { ...project, coverImage: cover.src, previewImage: cover.src,
+  const src = cover.src.startsWith("/assets/stories/") ? `/assets/stories/${project.slug}.webp` : cover.src;
+  return { ...project, coverImage: src, previewImage: src,
     imageAlt: bilingual(project.title + ": " + cover.caption, project.title + ": " + projectViews(project.slug, "en")[0].caption) };
 });
 const bySlug = new Map(available.map((project) => [project.slug, project]));
